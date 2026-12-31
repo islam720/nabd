@@ -1,8 +1,13 @@
 const tabs=[['quiz','التدريب','BookOpen'],['bank','بنك الأسئلة','Layers'],['stars','المحفوظات','Bookmark'],['stats','تقدّمي','ChartNoAxesColumn'],['insights','الموضوعات','Lightbulb'],['cases','الحالات','HeartPulse'],['notes','الملخصات','LibraryBig'],['personalnotes','ملاحظاتي','PencilLine']]
+const mobilePrimary=new Set(['quiz','bank','insights','stats'])
+let moreNavOpen=false
 function render(){
+ const secondaryActive=!mobilePrimary.has(view)
+ const secondaryTabs=tabs.filter(([id])=>!mobilePrimary.has(id))
  $('header').innerHTML=`<div class="container topbar">
  <button class="logo" data-do="view:quiz">${$('logo').innerHTML}<span>نَبض</span></button>
- <nav>${tabs.map(([id,title,ic])=>act('view:'+id,title,view===id?'tab active':'tab',ic,view===id?'aria-current="page"':'')).join('')}</nav>
+ <nav>${tabs.map(([id,title,ic])=>act('view:'+id,title,(view===id?'tab active':'tab')+(mobilePrimary.has(id)?'':' tabExtra'),ic,view===id?'aria-current="page"':'')).join('')}${act('moreNav','المزيد','tab tabMore'+(secondaryActive||moreNavOpen?' active':''),'LayoutGrid','aria-expanded="'+moreNavOpen+'"')}</nav>
+ ${moreNavOpen?`<div class="moreMenuBackdrop" data-do="closeMore"></div><div class="moreMenu" role="menu" aria-label="أقسام إضافية">${secondaryTabs.map(([id,title,ic])=>act('view:'+id,title,'moreItem'+(view===id?' active':''),ic,view===id?'aria-current="page"':'')).join('')}</div>`:''}
  <div class="tools">${ib('Share2','share','مشاركة الأسئلة')}${act('add','إضافة أسئلة','primary','Plus')}</div>
  </div>`
  app.className='container'
@@ -20,14 +25,17 @@ function render(){
  }
 }
 function navigate(where){
- close();query='';topic='';concept='';caseIds=null;caseLabel='';pageNo=0;filter=where==='bank'?'fullreview':'';view=where;render();window.scrollTo(0,0)
+ moreNavOpen=false;close();query='';topic='';concept='';caseIds=null;caseLabel='';pageNo=0;filter=where==='bank'?'fullreview':'';view=where;render();window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('.moreMenuBackdrop')){moreNavOpen=false;return render()}
  const btn=e.target.closest('button[data-do]')
  if(!btn||btn.disabled)return
  if(sess.exam&&!sess.done&&Date.now()>=sess.deadline)return finish(true)
  const [a,v]=btn.dataset.do.split(':')
  switch(a){
+  case 'moreNav':moreNavOpen=!moreNavOpen;return render()
+  case 'closeMore':moreNavOpen=false;return render()
   case 'lang':return setExplanationLanguage(v)
   case 'terms':return setExplanationLanguage('toggle')
   case 'view':if(v==='insights')topicFocus='';if(v==='cases'){conditionFocus='';conditionQuery='';conditionKind=''};if(v==='notes'){notesQuery='';notesPage=0};return navigate(v)
