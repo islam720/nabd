@@ -18,9 +18,9 @@ function render(){
  $('header').innerHTML=`<div class="container topbar">
  <button class="logo" data-do="view:quiz">${$('logo').innerHTML}<span>نَبض</span></button>
  <nav>${tabs.map(([id,title,ic])=>act('view:'+id,title,(view===id?'tab active':'tab')+(mobilePrimary.has(id)?'':' tabExtra'),ic,view===id?'aria-current="page"':'')).join('')}${act('moreNav','المزيد','tab tabMore'+(secondaryActive||moreNavOpen?' active':''),'LayoutGrid','aria-expanded="'+moreNavOpen+'"')}</nav>
- ${moreNavOpen?`<div class="moreMenuBackdrop" data-do="closeMore"></div><div class="moreMenu" role="menu" aria-label="أقسام إضافية">${secondaryTabs.map(([id,title,ic])=>act('view:'+id,title,'moreItem'+(view===id?' active':''),ic,view===id?'aria-current="page"':'')).join('')}</div>`:''}
  <div class="tools">${act('toggleTheme',icon(dark?'Sun':'Moon',20),'ib themeToggleBtn'+(dark?' on':''),'','id="themeToggle" aria-pressed="'+dark+'" title="'+themeLbl+'" aria-label="'+themeLbl+'"')}${ib('Share2','share','مشاركة الأسئلة')}${act('add','إضافة أسئلة','primary','Plus')}</div>
  </div>`
+ if($('moreHost'))$('moreHost').innerHTML=moreNavOpen?`<div class="moreMenuBackdrop" data-do="closeMore"></div><div class="moreMenu" role="menu" aria-label="أقسام إضافية">${secondaryTabs.map(([id,title,ic])=>act('view:'+id,title,'moreItem'+(view===id?' active':''),ic,view===id?'aria-current="page"':'')).join('')}${act('toggleTheme',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي','moreItem moreThemeItem',dark?'Sun':'Moon','aria-pressed="'+dark+'"')}</div>`:''
  app.className='container'
  app.innerHTML=view==='quiz'?quiz():view==='stats'?progressView():view==='insights'?insightsView():view==='cases'?conditionView():view==='notes'?notesView():view==='personalnotes'?personalNotesView():bank()
  if($('rows'))rows()
