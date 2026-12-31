@@ -1,9 +1,9 @@
 {
   "type": "nabd-manifest-1",
-  "version": "nabd-language-v27-20261230-respiratory",
-  "updatedAt": "2026-12-30T18:13:45.031Z",
-  "unique": 3011,
-  "ready": 2184,
-  "verifiedReady": 907,
-  "bilingualExplanations": 167
+  "version": "nabd-language-v28-20261231-gi",
+  "updatedAt": "2026-12-31T08:10:04.114Z",
+  "unique": 3005,
+  "ready": 2160,
+  "verifiedReady": 944,
+  "bilingualExplanations": 204
 }
