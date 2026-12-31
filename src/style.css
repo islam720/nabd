@@ -341,3 +341,198 @@ nav{overflow-y:hidden;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
   .moreItem.active{background:#e6f6f3;border-color:#9dd6cc;color:var(--deep)}
 }
 
+/* UI Milestone 3: Clinical Academic Redesign (AMBOSS-inspired) + Night-Shift Dark Mode */
+:root{
+  --ink:#0F172A;
+  --muted:#475569;
+  --stroke:#DCE4EE;
+  --bg:#F8FAFC;
+  --panel:#FFFFFF;
+  --navy:#0F2942;
+  --accent:#0284C7;
+  --deep:#0369A1;
+  --mint:#E0F2FE;
+  --emerald:#059669;
+  --red:#E11D48;
+  --gold:#D97706;
+  --shadow:0 6px 24px rgba(15,41,66,.06),0 1px 3px rgba(15,41,66,.04);
+  --font:"Plus Jakarta Sans","IBM Plex Sans Arabic",Nabd,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rtl:"IBM Plex Sans Arabic",Nabd,system-ui,-apple-system,Tahoma,sans-serif;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--rtl);-webkit-font-smoothing:antialiased}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.drop:focus-within{outline:3px solid rgba(2,132,199,.45);outline-offset:2px}
+#header{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--stroke);position:sticky;top:0;z-index:15}
+.logo{color:var(--navy);font-weight:800;letter-spacing:-.02em}
+.tab{color:#475569}
+.tab.active,.tab:hover{color:var(--navy)}
+.tab.active:after{background:var(--accent)}
+.primary{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(15,41,66,.16)}
+.primary:hover:not(:disabled){background:#163B5E}
+.secondary,.ib{border-color:var(--stroke);background:#fff;color:#1E293B}
+.secondary:hover:not(:disabled),.ib:hover,.plain:hover{background:#F1F5F9;border-color:#CBD5E1;color:var(--navy)}
+.ib.on{background:var(--mint);border-color:#7DD3FC;color:var(--deep)}
+.panel{background:var(--panel);border-color:var(--stroke);box-shadow:var(--shadow)}
+.banner,.clinicalHero{background:radial-gradient(ellipse at 0 95%,rgba(56,189,248,.22) 0%,transparent 72%),linear-gradient(128deg,#0B1F36 0%,#0F2942 56%,#143A5E 100%);color:#F8FAFC;box-shadow:0 14px 36px rgba(15,41,66,.18)}
+.banner h1,.clinicalHero h2{color:#FFFFFF;text-shadow:none}
+.mode,.clinicalEyebrow{color:#7DD3FC}
+.banner .ghost{border-color:rgba(186,230,253,.35);background:rgba(255,255,255,.08);color:#F8FAFC}
+.banner .ghost:hover{background:rgba(255,255,255,.16)}
+.progress{background:#E2E8F0}
+.progress div{background:linear-gradient(90deg,#0284C7,#0EA5E9)}
+.num{background:#F8FAFC;border-color:var(--stroke);color:#334155}
+.num.current{background:var(--navy);border-color:var(--navy);color:#fff}
+.num.right{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.num.wrong{background:#FFF1F2;color:#BE123C;border-color:#FECDD3}
+.num.chosen{background:#E0F2FE;color:#0369A1;border-color:#BAE6FD}
+.badge{background:#E0F2FE;color:#0369A1}
+.badge.rose,.rose{background:#FFE4E6;color:#BE123C}
+.badge.amber,.amber,.notice.warn{background:#FEF3C7;color:#92400E}
+.stem{color:#0F172A;line-height:1.58}
+.option{border-color:var(--stroke);color:#1E293B;background:#FFFFFF}
+@media(hover:hover){.option:not(:disabled):not(.picked):hover{border-color:#7DD3FC;background:#F0F9FF}}
+.option.picked{border-color:var(--accent);background:#F0F9FF;box-shadow:inset 0 0 0 .5px var(--accent)}
+.option.picked b,.option.picked i{background:var(--accent);border-color:var(--accent);color:#fff}
+.option.correct{border-color:var(--emerald);background:#ECFDF5;box-shadow:inset 0 0 0 .5px var(--emerald)}
+.option.correct b,.option.correct i{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.option.incorrect{border-color:var(--red);background:#FFF1F2}
+.option.incorrect b,.option.incorrect i{background:var(--red);border-color:var(--red);color:#fff}
+.feedback{background:#ECFDF5;border:1px solid #A7F3D0;color:#0F172A}
+.feedback strong{color:#047857}
+.feedback.bad{background:#FFF1F2;border-color:#FECDD3}
+.feedback.bad strong{color:#BE123C}
+.explainChoice{background:#FFFFFF;border-color:var(--stroke)}
+.explainRight{border-inline-start:4px solid var(--emerald);background:#F0FDF4}
+.explainWrong{border-inline-start:4px solid var(--red);background:#FFF5F6}
+.priorityBox{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
+.keywordBox{background:#F8FAFC;border-color:var(--stroke);color:#334155}
+.keywordChips span{background:#E0F2FE;border-color:#BAE6FD;color:#0369A1}
+.languageBar{background:#FFFFFF;border-color:var(--stroke)}
+.languageButtons{background:#F1F5F9;border-color:var(--stroke)}
+.langBtn.active{background:var(--navy);color:#fff}
+.langTerms{border-color:var(--stroke);color:var(--navy)}
+.langTerms[aria-pressed="true"]{background:var(--mint);border-color:#7DD3FC}
+.metrics div{background:#F1F5F9;color:#475569}
+.metrics div:first-child{background:#E0F2FE;color:#0369A1}
+.scoreRing{background:conic-gradient(var(--accent) var(--p),#E2E8F0 var(--p))}
+.scoreRing bdi{color:var(--navy)}
+.studyOverview,.conceptHint{background:#F0F9FF;border-color:#BAE6FD}
+.caseCard{background:linear-gradient(155deg,#FFFFFF,#F8FAFC);border-color:var(--stroke)}
+.modeIconSmall{background:#E0F2FE;color:var(--deep)}
+.clinicalBadge{background:#E0F2FE;color:#0369A1}
+.clinicalStep,.clinicalDecision{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalStep span,.clinicalNumber{background:var(--navy)}
+.clinicalClue{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalClue bdi{color:var(--deep)}
+.clinicalTransfer{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalTransfer summary{color:var(--navy)}
+.examBack{background:#E0F2FE;color:var(--navy)}
+.moreMenu{background:#FFFFFF;border-color:var(--stroke);box-shadow:0 14px 36px rgba(15,41,66,.2)}
+.moreItem{background:#F8FAFC;border-color:var(--stroke);color:#1E293B}
+.moreItem.active{background:#E0F2FE;border-color:#7DD3FC;color:var(--navy)}
+#toast{background:var(--navy);color:#F8FAFC}
+@media(max-width:780px){
+  .tab.active{background:#E0F2FE;color:var(--navy)}
+  .tools{gap:6px}
+  .tools .ib{width:38px;height:38px}
+  .tools .primary{padding:0 11px;min-height:38px;font-size:.82rem}
+}
+@media(max-width:420px){
+  .logo{font-size:1.35rem}
+  .logo svg{width:34px;height:34px}
+  .tools .primary{padding:0 9px;font-size:.78rem;gap:4px}
+}
+
+/* Night-Shift Dark Mode (Calm Deep Navy-Slate for Long Clinical Study) */
+html[data-theme="dark"]{
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --stroke:#1E2D42;
+  --bg:#0B1220;
+  --panel:#111B2E;
+  --navy:#38BDF8;
+  --accent:#38BDF8;
+  --deep:#7DD3FC;
+  --mint:#0F2942;
+  --emerald:#34D399;
+  --red:#FB7185;
+  --gold:#FBBF24;
+  --shadow:0 10px 30px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] #header{background:rgba(11,18,32,.95);border-bottom-color:var(--stroke)}
+html[data-theme="dark"] .logo{color:#F8FAFC}
+html[data-theme="dark"] .tab{color:#94A3B8}
+html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab:hover{color:#38BDF8}
+html[data-theme="dark"] .primary{background:#0284C7;color:#FFFFFF;box-shadow:0 2px 10px rgba(2,132,199,.32)}
+html[data-theme="dark"] .primary:hover:not(:disabled){background:#0EA5E9}
+html[data-theme="dark"] .secondary,html[data-theme="dark"] .ib{background:#16233A;border-color:#263954;color:#E2E8F0}
+html[data-theme="dark"] .secondary:hover:not(:disabled),html[data-theme="dark"] .ib:hover,html[data-theme="dark"] .plain:hover{background:#1E2F4C;border-color:#38537A;color:#FFFFFF}
+html[data-theme="dark"] .ib.on{background:#0C2D4D;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .ib[data-do^="flag"].on{background:#422006;border-color:#B45309;color:#FBBF24}
+html[data-theme="dark"] .plain{color:#CBD5E1}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .languageBar,html[data-theme="dark"] .clinicalPart,html[data-theme="dark"] .questionFigure{background:var(--panel);border-color:var(--stroke);color:var(--ink)}
+html[data-theme="dark"] .banner,html[data-theme="dark"] .clinicalHero{background:radial-gradient(ellipse at 0 95%,rgba(56,189,248,.16) 0%,transparent 72%),linear-gradient(128deg,#0D1E36 0%,#122A48 100%);border:1px solid #1E3A5F}
+html[data-theme="dark"] .qtop,html[data-theme="dark"] .actions{border-color:var(--stroke)}
+html[data-theme="dark"] .stem,html[data-theme="dark"] .entry h3{color:#F8FAFC}
+html[data-theme="dark"] .option{background:#142138;border-color:#243652;color:#E2E8F0}
+@media(hover:hover){html[data-theme="dark"] .option:not(:disabled):not(.picked):hover{background:#1A2B47;border-color:#38BDF8}}
+html[data-theme="dark"] .option b{background:#1D2E4A;color:#CBD5E1}
+html[data-theme="dark"] .option i{border-color:#475569}
+html[data-theme="dark"] .option.picked{background:#0D2742;border-color:#38BDF8;box-shadow:inset 0 0 0 .5px #38BDF8}
+html[data-theme="dark"] .option.picked b,html[data-theme="dark"] .option.picked i{background:#0284C7;border-color:#38BDF8;color:#fff}
+html[data-theme="dark"] .option.correct{background:#062F24;border-color:#10B981;box-shadow:inset 0 0 0 .5px #10B981}
+html[data-theme="dark"] .option.correct b,html[data-theme="dark"] .option.correct i{background:#059669;border-color:#10B981;color:#fff}
+html[data-theme="dark"] .option.incorrect{background:#3B0F1B;border-color:#F43F5E}
+html[data-theme="dark"] .option.incorrect b,html[data-theme="dark"] .option.incorrect i{background:#E11D48;border-color:#F43F5E;color:#fff}
+html[data-theme="dark"] .feedback{background:#082A20;border-color:#065F46;color:#E2E8F0}
+html[data-theme="dark"] .feedback strong{color:#34D399}
+html[data-theme="dark"] .feedback.bad{background:#360F1A;border-color:#881337}
+html[data-theme="dark"] .feedback.bad strong{color:#FDA4AF}
+html[data-theme="dark"] .explainChoice{background:#132036;border-color:#233550;color:#E2E8F0}
+html[data-theme="dark"] .explainRight{background:#072A21;border-inline-start-color:#10B981}
+html[data-theme="dark"] .explainWrong{background:#310E18;border-inline-start-color:#F43F5E}
+html[data-theme="dark"] .priorityBox,html[data-theme="dark"] .clinicalWarnings{background:#2D1E08;border-color:#92400E;color:#FDE68A}
+html[data-theme="dark"] .translationPending{background:#2D1E08;border-color:#92400E;color:#FDE68A}
+html[data-theme="dark"] .keywordBox{background:#0E182A;border-color:var(--stroke);color:#CBD5E1}
+html[data-theme="dark"] .keywordChips span{background:#0F2942;border-color:#1D4E7A;color:#7DD3FC}
+html[data-theme="dark"] .badge{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .badge.rose,html[data-theme="dark"] .rose{background:#4C0519;color:#FDA4AF}
+html[data-theme="dark"] .badge.amber,html[data-theme="dark"] .amber,html[data-theme="dark"] .notice.warn{background:#451A03;color:#FCD34D}
+html[data-theme="dark"] .languageButtons{background:#0D1626;border-color:var(--stroke)}
+html[data-theme="dark"] .langBtn.active{background:#0284C7;color:#fff}
+html[data-theme="dark"] .langTerms{background:#16233A;border-color:#263954;color:#E2E8F0}
+html[data-theme="dark"] .langTerms[aria-pressed="true"]{background:#0F2942;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .progress{background:#1E293B}
+html[data-theme="dark"] .num{background:#152238;border-color:#243652;color:#CBD5E1}
+html[data-theme="dark"] .num.current{background:#0284C7;border-color:#38BDF8;color:#fff}
+html[data-theme="dark"] .num.right{background:#064E3B;border-color:#059669;color:#A7F3D0}
+html[data-theme="dark"] .num.wrong{background:#4C0519;border-color:#E11D48;color:#FDA4AF}
+html[data-theme="dark"] .num.chosen{background:#0F2942;border-color:#0284C7;color:#7DD3FC}
+html[data-theme="dark"] .num.held{background:#451A03;color:#FCD34D}
+html[data-theme="dark"] .metrics div{background:#152238;color:#94A3B8}
+html[data-theme="dark"] .metrics div:first-child{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .metrics bdi{color:#F8FAFC}
+html[data-theme="dark"] .scoreRing{background:conic-gradient(#38BDF8 var(--p),#1E293B var(--p))}
+html[data-theme="dark"] .scoreRing bdi{background:var(--panel);color:#38BDF8}
+html[data-theme="dark"] .caseCard{background:linear-gradient(155deg,#132036,#0E182B);border-color:var(--stroke)}
+html[data-theme="dark"] .studyOverview,html[data-theme="dark"] .conceptHint,html[data-theme="dark"] .notice{background:#0E2138;border-color:#1D4066;color:#E2E8F0}
+html[data-theme="dark"] .clinicalStep,html[data-theme="dark"] .clinicalDecision,html[data-theme="dark"] .clinicalClue,html[data-theme="dark"] .clinicalTransfer{background:#142138;border-color:#243652}
+html[data-theme="dark"] .clinicalStep span,html[data-theme="dark"] .clinicalNumber{background:#0284C7;color:#fff}
+html[data-theme="dark"] .clinicalClue bdi,html[data-theme="dark"] .clinicalTransfer summary,html[data-theme="dark"] .englishSubtitle{color:#7DD3FC}
+html[data-theme="dark"] .sourceTable{background:#132036;border-color:#243652}
+html[data-theme="dark"] .sourceTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .sourceTable th,html[data-theme="dark"] .sourceTable td{border-color:#263A59}
+html[data-theme="dark"] dialog{background:var(--panel);color:var(--ink);border:1px solid var(--stroke)}
+html[data-theme="dark"] select,html[data-theme="dark"] input:not([type=checkbox],[type=radio]),html[data-theme="dark"] textarea{background:#0D1626;border-color:#263954;color:#F1F5F9}
+html[data-theme="dark"] .drop{background:#0E2138;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .examBack{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .count,html[data-theme="dark"] .mapbox>.secondary{color:#CBD5E1}
+html[data-theme="dark"] .qtop .ib{background:#16233A}
+html[data-theme="dark"] #toast{background:#0284C7;color:#FFFFFF}
+@media(max-width:780px){
+  html[data-theme="dark"] nav{background:rgba(11,18,32,.96)!important;border-top-color:var(--stroke)!important;box-shadow:0 -4px 20px rgba(0,0,0,.45)!important}
+  html[data-theme="dark"] .tab.active{background:#0F2942;color:#38BDF8}
+  html[data-theme="dark"] .moreMenu{background:#111B2E;border-color:#243652;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+  html[data-theme="dark"] .moreItem{background:#16233A;border-color:#243652;color:#E2E8F0}
+  html[data-theme="dark"] .moreItem.active{background:#0F2942;border-color:#38BDF8;color:#7DD3FC}
+}
+

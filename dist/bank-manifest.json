@@ -1,9 +1,9 @@
 {
   "type": "nabd-manifest-1",
-  "version": "nabd-language-v28-20261231-gi",
-  "updatedAt": "2026-12-31T08:10:04.114Z",
-  "unique": 3005,
-  "ready": 2160,
-  "verifiedReady": 944,
-  "bilingualExplanations": 204
+  "version": "nabd-language-v29-20261231-mental-health",
+  "updatedAt": "2026-12-31T18:12:40.631Z",
+  "unique": 2999,
+  "ready": 2143,
+  "verifiedReady": 984,
+  "bilingualExplanations": 244
 }

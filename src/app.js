@@ -1,14 +1,25 @@
 const tabs=[['quiz','التدريب','BookOpen'],['bank','بنك الأسئلة','Layers'],['stars','المحفوظات','Bookmark'],['stats','تقدّمي','ChartNoAxesColumn'],['insights','الموضوعات','Lightbulb'],['cases','الحالات','HeartPulse'],['notes','الملخصات','LibraryBig'],['personalnotes','ملاحظاتي','PencilLine']]
 const mobilePrimary=new Set(['quiz','bank','insights','stats'])
+const NABD_THEME_KEY='nabd-theme'
 let moreNavOpen=false
+function applyNabdTheme(t){
+ const dark=t==='dark'
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ const m=document.querySelector('meta[name="theme-color"]')
+ if(m)m.content=dark?'#0B1220':'#0F2942'
+ try{localStorage.setItem(NABD_THEME_KEY,dark?'dark':'light')}catch{}
+}
+try{applyNabdTheme(localStorage.getItem(NABD_THEME_KEY)==='dark'?'dark':'light')}catch{}
 function render(){
+ const dark=document.documentElement.dataset.theme==='dark'
  const secondaryActive=!mobilePrimary.has(view)
  const secondaryTabs=tabs.filter(([id])=>!mobilePrimary.has(id))
+ const themeLbl=dark?'الوضع النهاري':'وضع المناوبة الليلي'
  $('header').innerHTML=`<div class="container topbar">
  <button class="logo" data-do="view:quiz">${$('logo').innerHTML}<span>نَبض</span></button>
  <nav>${tabs.map(([id,title,ic])=>act('view:'+id,title,(view===id?'tab active':'tab')+(mobilePrimary.has(id)?'':' tabExtra'),ic,view===id?'aria-current="page"':'')).join('')}${act('moreNav','المزيد','tab tabMore'+(secondaryActive||moreNavOpen?' active':''),'LayoutGrid','aria-expanded="'+moreNavOpen+'"')}</nav>
  ${moreNavOpen?`<div class="moreMenuBackdrop" data-do="closeMore"></div><div class="moreMenu" role="menu" aria-label="أقسام إضافية">${secondaryTabs.map(([id,title,ic])=>act('view:'+id,title,'moreItem'+(view===id?' active':''),ic,view===id?'aria-current="page"':'')).join('')}</div>`:''}
- <div class="tools">${ib('Share2','share','مشاركة الأسئلة')}${act('add','إضافة أسئلة','primary','Plus')}</div>
+ <div class="tools">${act('toggleTheme',icon(dark?'Sun':'Moon',20),'ib themeToggleBtn'+(dark?' on':''),'','id="themeToggle" aria-pressed="'+dark+'" title="'+themeLbl+'" aria-label="'+themeLbl+'"')}${ib('Share2','share','مشاركة الأسئلة')}${act('add','إضافة أسئلة','primary','Plus')}</div>
  </div>`
  app.className='container'
  app.innerHTML=view==='quiz'?quiz():view==='stats'?progressView():view==='insights'?insightsView():view==='cases'?conditionView():view==='notes'?notesView():view==='personalnotes'?personalNotesView():bank()
@@ -34,6 +45,7 @@ document.addEventListener('click',e=>{
  if(sess.exam&&!sess.done&&Date.now()>=sess.deadline)return finish(true)
  const [a,v]=btn.dataset.do.split(':')
  switch(a){
+  case 'toggleTheme':applyNabdTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');return render()
   case 'moreNav':moreNavOpen=!moreNavOpen;return render()
   case 'closeMore':moreNavOpen=false;return render()
   case 'lang':return setExplanationLanguage(v)
