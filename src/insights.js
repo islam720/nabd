@@ -41,29 +41,48 @@ function setExplanationLanguage(value){
 }
 const fullExplanation=(q,suffix='')=>Array.isArray(q['optionWhy'+suffix])&&q['optionWhy'+suffix].length===q.opts.length&&q['optionWhy'+suffix].every(x=>typeof x==='string'&&x.trim());
 function questionTranslationReady(q){return !!q.whyEn&&(!fullExplanation(q)||fullExplanation(q,'En'))&&(!q.priorityOrder||!!q.priorityOrderEn)&&(!(q.reviewReason||q.reason)||!!(q.reviewReasonEn||q.reasonEn))}
+function labTableHTML(q,compact=false){
+ if(!q?.labTable||!Array.isArray(q.labTable.rows)||!q.labTable.rows.length){
+  return !compact&&q?.originalText&&q.originalText!==q.text?`<details class="rawSourceBox"><summary>النص الأصلي من المصدر (محفوظ للمطابقة)</summary><p dir="ltr">${html(q.originalText)}</p></details>`:'';
+ }
+ const note=explanationLanguage==='en'?(q.labTable.noteEn||q.labTable.note):q.labTable.note;
+ const table=`<div class="labTableWrap"><div class="labCaption">${html(q.labTable.caption||'Lab Results')}</div><div class="labScroll" dir="ltr"><table class="labTable" dir="ltr"><thead><tr><th>Test</th><th>Result</th><th>Normal range</th><th>Unit</th></tr></thead><tbody>${q.labTable.rows.map(r=>`<tr class="${r.flagged?'labFlag':''}"><td>${html(r.test)}</td><td><b>${html(r.result)}</b></td><td>${html(r.normal)}</td><td>${html(r.unit)}</td></tr>`).join('')}</tbody></table></div>${!compact&&note?`<p class="labNote">${html(note)}</p>`:''}${!compact&&q.originalText?`<details class="rawSourceBox"><summary>النص الأصلي من المصدر (محفوظ للمطابقة)</summary><p dir="ltr">${html(q.originalText)}</p></details>`:''}</div>`;
+ return compact?`<details class="labCompact"><summary>عرض جدول القيم المخبرية (${q.labTable.rows.length} قياسات)</summary>${table}</details>`:table;
+}
+function keyComparison(q){
+ const orig=originalKeyOf(q),rev=Number.isInteger(q.reviewedKey)?q.reviewedKey:null,used=keyOf(q);
+ const differs=orig!=null&&used!=null&&orig!==used;
+ const usedNote=q.manualOverride||q.fix!=null?'تعديل محلي':hasVerifiedKey(q)?'مفتاح سريري مراجع':'مفتاح المصدر';
+ return `<div class="keyCompare${differs?' hasDiff':''}" role="region" aria-label="مقارنة مفاتيح الإجابة"><div><small>مفتاح المصدر</small><bdi>${abc(orig)}</bdi></div><div><small>المفتاح السريري</small><bdi>${rev!=null?abc(rev):'قيد المراجعة'}</bdi></div><div><small>المستخدم فعليًا</small><bdi>${abc(used)} · <span>${usedNote}</span></bdi></div></div>`;
+}
 function questionExplanation(q,review=false){
  const status=q.reviewStatus;
- const title=status==='verified'?tr('شرح المراجعة بالمراجع','Evidence-supported explanation'):status==='needs_review'?tr('ملاحظة تحتاج مراجعة','Review needed'):q.whyOrigin==='pdf'?tr('شرح ورد في الملف','Source-file explanation'):tr('شرح متاح','Available explanation');
- const hAttr=explanationLanguage==='en'?' dir="ltr" class="enHeading"':''
- const rationale=q.why?'<div class="rationale"><b'+hAttr+'>'+html(title)+'</b>'+explainText(q.why,q.whyEn)+'</div>':'<p class="muted">'+tr('لم يُكتب شرح دقيق لهذا السؤال بعد. المفتاح من الملف وليس تحققًا طبيًا مستقلًا.','A question-specific reviewed explanation is not available yet. The source key is not independent medical verification.')+'</p>';
- const options=fullExplanation(q)?'<div class="optionReview"><h3'+hAttr+'>'+tr('ليه كل اختيار؟','Why each option?')+'</h3>'+q.opts.map((o,i)=>{
+ const hAttr=explanationLanguage==='en'?' dir="ltr" class="enHeading"':'';
+ const step1=q.why?`<section class="explainStep"><h3${hAttr}>${tr('١. سبب الإجابة','1. Answer Rationale')}</h3>${explainText(q.why,q.whyEn)}</section>`:`<p class="muted">${tr('لم يُكتب شرح دقيق لهذا السؤال بعد. المفتاح من الملف وليس تحققًا طبيًا مستقلًا.','A question-specific reviewed explanation is not available yet. The source key is not independent medical verification.')}</p>`;
+ const optPending=explanationLanguage==='en'&&fullExplanation(q)&&!fullExplanation(q,'En')&&!q.optionWhyEn?'<p class="translationPending">Translation of individual choices is being prepared. اختر العربية لقراءة تفسيرها.</p>':'';
+ const step2=fullExplanation(q)?`<section class="explainStep optionReview"><h3${hAttr}>${tr('٢. تفسير كل بديل','2. Option-by-Option Analysis')}</h3>${optPending}${q.opts.map((o,i)=>{
   const verifiedKey=Number.isInteger(q.reviewedKey)&&q.reviewStatus==='verified';
   const isRight=verifiedKey&&i===q.reviewedKey;
   const tag=verifiedKey?`<span class="explainTag ${isRight?'ok':'no'}">${isRight?icon('Check',14)+' '+tr('الإجابة الصحيحة','Correct'):icon('X',14)+' '+tr('غير صحيح','Incorrect')}</span>`:'';
   return '<article class="explainChoice '+(verifiedKey?isRight?'explainRight':'explainWrong':'')+'"><div class="explainHead">'+tag+'<bdi>'+abc(i)+'. '+html(o)+'</bdi></div>'+explainText(q.optionWhy[i],q.optionWhyEn?.[i])+'</article>';
- }).join('')+'</div>':'<p class="muted">'+tr('شرح كل خيار بالتفصيل ما زال قيد المراجعة.','Detailed option-by-option explanation is still under review.')+'</p>';
- const priority=q.priorityOrder?'<div class="priorityBox"><h3'+hAttr+'>'+tr('ترتيب الأولويات في هذه الحالة','Clinical priority order')+'</h3>'+explainText(q.priorityOrder,q.priorityOrderEn)+'</div>':'';
+ }).join('')}</section>`:`<p class="muted">${tr('٢. تفسير كل بديل ما زال قيد المراجعة.','2. Option-by-option explanation is still under review.')}</p>`;
+ const refUrl=safeReference(q.referenceUrl);
+ const step3=refUrl?`<section class="explainStep evidenceBox"><h3${hAttr}>${tr('٣. الدليل السريري والمرجع','3. Clinical Evidence & Reference')}</h3><a href="${html(refUrl)}" target="_blank" rel="noopener noreferrer" dir="ltr">${html(q.referenceLabel||tr('مرجع الشرح السريري','Clinical Reference'))}</a></section>`:'';
+ const step4=q.priorityOrder?`<section class="explainStep priorityBox"><h3${hAttr}>${tr('٤. الأولويات التمريضية','4. Nursing Priorities')}</h3>${explainText(q.priorityOrder,q.priorityOrderEn)}</section>`:'';
+ const tkText=q.takeaway||(q.why?arabicExplanation(q.why).split(/[.،؛\n]/)[0].trim():'');
+ const tkEn=q.takeawayEn||(q.whyEn?String(q.whyEn).split(/[.!?\n]/)[0].trim():'');
+ const step5=(tkText||tkEn||q.englishKeywords?.length)?`<section class="explainStep takeawayBox"><h3${hAttr}>${tr('٥. خلاصة للحفظ','5. Key Takeaway')}</h3>${(tkText||tkEn)?explainText(tkText,tkEn):''}${englishKeywords(q)}</section>`:'';
  const warning=status==='needs_review'&&(q.reviewReason||q.reason)?'<div class="notice warn"><div><b>'+tr('تفسير مبدئي؛ لا يوجد مفتاح طبي مؤكد.','Provisional interpretation; no confirmed medical answer key.')+'</b>'+explainText(q.reviewReason||q.reason,q.reviewReasonEn||q.reasonEn)+'</div></div>':'';
- const reference=safeReference(q.referenceUrl)?'<a href="'+html(safeReference(q.referenceUrl))+'" target="_blank" rel="noopener noreferrer" dir="ltr">'+html(q.referenceLabel||tr('مرجع الشرح','Reference'))+'</a>':'';
- return languageControls(q.why?questionTranslationReady(q):null)+rationale+warning+englishKeywords(q)+(explanationLanguage==='en'&&fullExplanation(q)&&!fullExplanation(q,'En')&&!q.optionWhyEn?'<p class="translationPending">Translation of individual choices is being prepared. اختر العربية لقراءة تفسيرها.</p>':'')+options+priority+reference;
+ return languageControls(q.why?questionTranslationReady(q):null)+warning+step1+step2+step3+step4+step5;
 }
 function reviewLabel(q){
- if(verifiedReady(q))return badge('شرح كل الاختيارات الموثوق','blue');
+ if(clinicalAudited(q))return badge('مراجعة سريرية مستقلة','');
+ if(verifiedReady(q))return badge('شرح كل الاختيارات + مرجع','blue');
  if(q.manualOverride||Number.isInteger(q.reviewedKey)&&keyOf(q)!==q.reviewedKey)return badge('مفتاح محلي مختلف عن المراجعة','amber');
- if(hasVerifiedKey(q))return badge('شرح مختصر مدعوم بمرجع','blue');
+ if(hasVerifiedKey(q))return badge('مفتاح مراجع (شرح مختصر)','blue');
  if(q.reviewStatus==='needs_review')return badge('يحتاج تحققًا','amber');
  if(q.whyOrigin==='pdf'&&q.why)return badge('شرح من الملف','blue');
- return badge('المفتاح من المصدر','');
+ return badge('مفتاح المصدر فقط','');
 }
 function personalNote(id){
  const q=all.get(id);if(!q)return;
@@ -139,7 +158,15 @@ function showExtractionReview(){
 }
 let conditionQuery='',conditionKind='',conditionFocus='';
 function conditionQuestionIds(group){return [...new Set(group?.questionIds||[])].filter(id=>all.has(id)&&!all.get(id).duplicateOf&&sourceQuestion(all.get(id)))}
-function conditionCounts(g){const ids=conditionQuestionIds(g);let eligible=ids.map(id=>all.get(id)).filter(verifiedReady);return{ids,eligible,reviewed:eligible.length,sourceReady:ids.map(id=>all.get(id)).filter(ready).length}}
+function conditionCounts(g){
+ const ids=conditionQuestionIds(g),idSet=new Set(ids);
+ const eligible=ids.map(id=>all.get(id)).filter(verifiedReady);
+ const sourceReady=ids.map(id=>all.get(id)).filter(ready).length;
+ let srcHits=0;for(const id of ids)srcHits+=Math.max(1,(all.get(id)?.src||[]).length);
+ let dupRecords=0;for(const q of allQ())if(q.duplicateOf&&idSet.has(q.duplicateOf))dupRecords++;
+ const recurrences=Math.max(0,srcHits-ids.length)+dupRecords;
+ return{ids,eligible,reviewed:eligible.length,sourceReady,recurrences};
+}
 function clinicalLesson(g){
  const original=g.clinicalLesson;
  if(!original)return '<div class="notice warn"><span>'+tr('هذا شرح تمهيدي، وليس درس حالة متكاملًا بعد. يجري إثراؤه من المراجع.','This is an introductory explanation, not a complete clinical lesson yet.')+'</span></div>';
@@ -163,25 +190,26 @@ function conditionView(){
  const selected=conditionsData.find(g=>g.id===conditionFocus);
  if(selected){
    const c=conditionCounts(selected);
-   const patterns=(selected.patterns||[]).map(p=>({...p,ids:[...new Set(p.questionIds||[])].filter(id=>c.ids.includes(id))}));
-   return `<section class="panel list"><div class="spread wrap"><div>${act('casesBack','كل الحالات والإجراءات','link')}<h1>${html(selected.label)}</h1>${englishSubtitle(selected)}<p class="muted">${c.ids.length} سؤال من ملفاتك · ${c.eligible.length} موثوق بشرح كامل · ${c.sourceReady} قابل للحل إجمالًا</p></div><div class="row">${act('caseSession:'+encodeURIComponent(selected.id),'تدريب على '+Math.min(50,c.eligible.length)+' سؤال','primary','Play',c.eligible.length?'':'disabled')}${act('caseBank:'+encodeURIComponent(selected.id),'أسئلة الحالة (فلتر موثوق افتراضيًا)','secondary','Layers')}</div></div>
+   const patterns=(selected.patterns||[]).map(p=>({...p,ids:[...new Set(p.questionIds||[])].filter(id=>c.ids.includes(id)),eligibleIds:[...new Set(p.questionIds||[])].filter(id=>all.has(id)&&verifiedReady(all.get(id)))}));
+   return `<section class="panel list"><div class="spread wrap"><div>${act('casesBack','كل الحالات والإجراءات','link')}<h1>${html(selected.label)}</h1>${englishSubtitle(selected)}<p class="muted">${c.eligible.length} سؤال مؤهّل للتدريب · ${c.ids.length} سجل فريد بالمصادر${c.recurrences?' · '+c.recurrences+' تكرار في الملفات (محسوب دون دمج عشوائي)':''}</p></div><div class="row">${act('caseSession:'+encodeURIComponent(selected.id),'تدريب على '+Math.min(50,c.eligible.length)+' مؤهّل','primary','Play',c.eligible.length?'':'disabled')}${act('caseBank:'+encodeURIComponent(selected.id),'عرض الأسئلة المؤهّلة','secondary','Layers',c.eligible.length?'':'disabled')}</div></div>
    ${languageControls((!selected.clinicalLesson||!!selected.clinicalLessonEn)&&!!selected.overviewEn&&(!selected.priorities||!!selected.prioritiesEn)&&patterns.every(p=>!!p.explanationEn))}${clinicalLesson(selected)}${selected.clinicalLessonEn&&(!selected.overviewEn||selected.priorities&&!selected.prioritiesEn||patterns.some(p=>!p.explanationEn))?'<div class="notice">'+tr('الدرس السريري متاح بالإنجليزية؛ ترجمة بعض الملخصات والأولويات والأنماط قيد الإعداد.','The clinical lesson is translated; some overview, priority and question-pattern sections are pending.')+'</div>':''}<div class="studyOverview"><h2>${selected.clinicalLesson?tr('ملخص الأفكار المرتبطة بالبنك','Question-bank overview'):tr('مدخل الحالة أو الإجراء','Case or procedure overview')}</h2>${explainText(selected.overview||'لم يُراجع شرح هذه المجموعة بعد.',selected.overviewEn,'sourceText')}${englishKeywords(selected)}</div>
    ${selected.priorities?'<div class="priorityBox"><h3>'+tr('الأولويات ومتى تختلف','How priorities change')+'</h3>'+explainText(selected.priorities,selected.prioritiesEn)+'</div>':''}
-   <h2>أنماط الأسئلة في ملفاتك</h2>${patterns.map((p,i)=>`<article class="topicStudy"><div class="spread"><div><h3>${html(p.name)}</h3>${englishSubtitle(p)}</div>${badge(p.ids.length+' سؤال')}</div>${explainText(p.explanation,p.explanationEn,'sourceText')}${englishKeywords(p)}${p.ids.length?act('patternBank:'+encodeURIComponent(selected.id)+'|'+i,'عرض أسئلة الفكرة','link','BookOpen'):''}</article>`).join('')||'<p class="muted">التفصيل تحت المراجعة.</p>'}
-   ${selected.references?.length?`<h2>المراجع</h2><ul class="refs">${selected.references.filter(r=>safeReference(r.url)).map(r=>'<li><a href="'+html(safeReference(r.url))+'" target="_blank" rel="noopener noreferrer" dir="auto">'+html(r.label)+'</a></li>').join('')}</ul>`:''}
-   <div class="notice"><span>هذه مراجعة تعليمية من تجميعات غير رسمية؛ البروتوكول والبيانات الفعلية للمريض يحددان تدخلك السريري. قد يظهر السؤال في أكثر من مجموعة.</span></div></section>`
+   <h2>أنماط الأسئلة في ملفاتك</h2>${patterns.map((p,i)=>`<article class="topicStudy"><div class="spread"><div><h3>${html(p.name)}</h3>${englishSubtitle(p)}</div>${badge(p.eligibleIds.length+' مؤهّل / '+p.ids.length)}</div>${explainText(p.explanation,p.explanationEn,'sourceText')}${englishKeywords(p)}${p.eligibleIds.length?act('patternBank:'+encodeURIComponent(selected.id)+'|'+i,'عرض الأسئلة المؤهّلة','link','BookOpen'):'<span class="muted">لا توجد أسئلة مؤهّلة لهذا النمط بعد.</span>'}</article>`).join('')||'<p class="muted">التفصيل تحت المراجعة.</p>'}
+   ${selected.references?.length?`<h2>المراجع</h2><ul class="refs">${selected.references.filter(r=>safeReference(r.url)).map(r=>`<li><a href="${html(safeReference(r.url))}" target="_blank" rel="noopener noreferrer" dir="auto">${html(r.label)}</a></li>`).join('')}</ul>`:''}
+   <div class="notice"><span>التدريب مرتبط بالأسئلة المؤهّلة والموثّقة فقط. يتم إظهار عدد التكرارات في الملفات بشفافية دون دمج السجلات المختلفة عشوائيًا.</span></div></section>`
  }
- return `<section class="panel list"><div class="spread wrap"><div><h1>الحالات والإجراءات المتكررة</h1><p class="muted">تخصص أدق من الموضوعات العامة. اختر المرض أو الإجراء الذي تريد إتقانه.</p></div>${badge(conditionsData.filter(g=>g.clinicalLesson).length+' شرح موسع · '+conditionsData.length+' مجموعة')}</div>
- <div class="notice"><span>ابدأ بـ«شرح موسّع» لتتعلّم السبب، العلامات، التقييم، القرار السريري، وما يغيّر الأولوية. الملخصات الأخرى قيد الإثراء. عدد الأسئلة مبني على النصوص الفعلية بعد التنظيف. قد يرتبط سؤال بأكثر من حالة أو إجراء؛ الأرقام ليست توزيعًا رسميًا للامتحان.</span></div>
+ return `<section class="panel list"><div class="spread wrap"><div><h1>الحالات والإجراءات المتكررة</h1><p class="muted">تخصص أدق من الموضوعات العامة. الربط في التدريب للأسئلة المؤهّلة فقط.</p></div>${badge(conditionsData.filter(g=>g.clinicalLesson).length+' شرح موسع · '+conditionsData.length+' مجموعة')}</div>
+ <div class="notice"><span>ابدأ بـ«شرح موسّع» لتتعلّم السبب، العلامات، التقييم، القرار السريري، وما يغيّر الأولوية. يتم عرض عدد الأسئلة المؤهّلة للتدريب منفصلًا عن إجمالي تكرارات المصدر دون دمج سجلات عشوائي.</span></div>
  <div class="filters"><div class="search">${icon('Search')}<input id="caseSearch" type="search" dir="auto" aria-label="ابحث عن حالة أو إجراء" placeholder="DKA، diabetes، CPR…" value="${html(conditionQuery)}"></div><select id="caseKind" aria-label="نوع المجموعة">${[['الكل',''],['شرح موسّع','deep'],['حالات مرضية','condition'],['إجراءات تمريضية','procedure'],['مفاهيم متكررة','concept']].map(([t,v])=>opt(t,v,conditionKind)).join('')}</select></div><div id="caseRows"></div></section>`
 }
 function renderConditionRows(){
  const term=conditionQuery.toLowerCase().trim();
- const groups=conditionsData.map(g=>({g,c:conditionCounts(g)})).filter(({g,c})=>c.ids.length&&(!conditionKind||(conditionKind==='deep'?!!g.clinicalLesson:g.kind===conditionKind))&&(!term||[g.label,g.englishTitle,g.id,g.overview,...(g.englishKeywords||[]),...(g.patterns||[]).flatMap(p=>[p.name,p.englishTitle,...(p.englishKeywords||[])])].join(' ').toLowerCase().includes(term))).sort((a,b)=>Number(!!b.g.clinicalLesson)-Number(!!a.g.clinicalLesson)||b.c.ids.length-a.c.ids.length);
- $('caseRows').innerHTML=groups.length?`<div class="casesGrid">${groups.map(({g,c})=>`<article class="caseCard"><div class="spread"><span class="modeIconSmall">${icon(g.kind==='procedure'?'ClipboardList':g.kind==='condition'?'HeartPulse':'Lightbulb',22)}</span>${badge(c.ids.length+' سؤال')}</div>${g.clinicalLesson?'<span class="clinicalBadge">شرح موسّع · Clinical reasoning</span>':'<span class="muted">ملخص تمهيدي</span>'}<h3 dir="auto">${html(g.label)}</h3>${englishSubtitle(g)}<p class="muted">${c.eligible.length} موثوق بشرح كامل · ${c.sourceReady} قابل للحل إجمالًا</p><div class="row">${act('case:'+encodeURIComponent(g.id),'الشرح والأفكار','primary','BookOpen')}${act('caseSession:'+encodeURIComponent(g.id),'تدريب','secondary','Play',c.eligible.length?'':'disabled')}</div></article>`).join('')}</div>`:empty('Search','لا توجد حالات مطابقة','اكتب اسمًا بالإنجليزي أو العربي.');
+ const groups=conditionsData.map(g=>({g,c:conditionCounts(g)})).filter(({g,c})=>c.ids.length&&(!conditionKind||(conditionKind==='deep'?!!g.clinicalLesson:g.kind===conditionKind))&&(!term||[g.label,g.englishTitle,g.id,g.overview,...(g.englishKeywords||[]),...(g.patterns||[]).flatMap(p=>[p.name,p.englishTitle,...(p.englishKeywords||[])])].join(' ').toLowerCase().includes(term))).sort((a,b)=>Number(!!b.g.clinicalLesson)-Number(!!a.g.clinicalLesson)||b.c.eligible.length-a.c.eligible.length||b.c.ids.length-a.c.ids.length);
+ $('caseRows').innerHTML=groups.length?`<div class="casesGrid">${groups.map(({g,c})=>`<article class="caseCard"><div class="spread"><span class="modeIconSmall">${icon(g.kind==='procedure'?'ClipboardList':g.kind==='condition'?'HeartPulse':'Lightbulb',22)}</span>${badge(c.eligible.length+' مؤهّل',c.eligible.length?'':'amber')}</div>${g.clinicalLesson?'<span class="clinicalBadge">شرح موسّع · Clinical reasoning</span>':'<span class="muted">ملخص تمهيدي</span>'}<h3 dir="auto">${html(g.label)}</h3>${englishSubtitle(g)}<p class="muted">${c.ids.length} فريد${c.recurrences?' · '+c.recurrences+' تكرار مصدر':''} · ${c.sourceReady} بمفتاح مصدر</p><div class="row">${act('case:'+encodeURIComponent(g.id),'الشرح والأفكار','primary','BookOpen')}${act('caseSession:'+encodeURIComponent(g.id),'تدريب','secondary','Play',c.eligible.length?'':'disabled')}</div></article>`).join('')}</div>`:empty('Search','لا توجد حالات مطابقة','اكتب اسمًا بالإنجليزي أو العربي.');
 }
 function caseLinks(q){
- const list=conditionsData.filter(g=>g.questionIds?.includes(q.id));if(!list.length)return '';
+ if(!verifiedReady(q))return '';
+ const list=conditionsData.filter(g=>g.questionIds?.includes(q.id)&&conditionCounts(g).eligible.length);if(!list.length)return '';
  return '<div class="conceptHint"><b>حالات وإجراءات مرتبطة بالسؤال</b><div class="row">'+list.map(g=>act('case:'+encodeURIComponent(g.id),html(g.label)+(g.clinicalLesson?' · شرح موسّع':''),'link','BookOpen')).join(' ')+'</div></div>'
 }
 function caseSession(id){

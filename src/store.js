@@ -21,6 +21,7 @@ const figureReady=q=>!q?.figureBlocked&&(!q?.figureRequired||validFigure(q))
 const ready=q=>sourceQuestion(q)&&figureReady(q)&&!q.duplicateOf&&!structureIssue(q)&&!q.hold&&Number.isInteger(keyOf(q))&&keyOf(q)>=0&&keyOf(q)<q.opts.length
 const hasVerifiedKey=q=>ready(q)&&q.reviewStatus==='verified'&&Number.isInteger(q.reviewedKey)&&keyOf(q)===q.reviewedKey&&!q.manualOverride
 const verifiedReady=q=>hasVerifiedKey(q)&&Array.isArray(q.optionWhy)&&q.optionWhy.length===q.opts.length&&q.optionWhy.every(x=>typeof x==='string'&&x.trim())
+const clinicalAudited=q=>verifiedReady(q)&&(q.clinicalReviewed===true||String(q.whyOrigin||'').includes('مراجعة سريرية مستقلة'))
 let noticeTimer
 function toast(s){clearTimeout(noticeTimer);$('toast').textContent=s;$('toast').classList.add('visible');noticeTimer=setTimeout(()=>$('toast').classList.remove('visible'),3800)}
 function modal(title,body,footer='',wide=false,keep=false){

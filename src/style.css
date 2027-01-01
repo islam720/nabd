@@ -558,3 +558,85 @@ html[data-theme="dark"] .explainTag.no{background:#4C0519;color:#FDA4AF}
   .quiz .actions .secondary,.quiz .actions .plain{min-height:48px;padding-inline:14px;border-radius:12px}
 }
 
+/* NABD v32 P1–P3: Lab Table, Key Comparison, Verification Tiers, Collapsible Map Drawer, Secondary Delete Menu, 320px Mobile Safety */
+.labTableWrap{margin:14px 0 18px;border:1px solid var(--stroke);border-radius:14px;background:#F8FAFC;padding:12px 14px;max-width:100%}
+.labCaption{font-weight:800;font-size:.88rem;color:var(--navy);margin-bottom:8px}
+.labScroll{direction:ltr;text-align:left;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:10px}
+.labTable{width:100%;border-collapse:collapse;font-size:.86rem;font-family:var(--font);min-width:440px;direction:ltr}
+.labTable th,.labTable td{padding:7px 10px;border:1px solid var(--stroke);text-align:left;vertical-align:top;white-space:nowrap}
+.labTable td:first-child{white-space:normal;min-width:140px}
+.labTable th{background:#E2E8F0;color:#0F2942;font-weight:700;font-size:.82rem}
+.labTable tr.labFlag td{background:#FEF3C7;color:#78350F}
+.labNote{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+.labCompact{margin:8px 0;font-size:.88rem}
+.labCompact summary{cursor:pointer;color:var(--deep);font-weight:700}
+.rawSourceBox{margin-top:8px;font-size:.82rem;color:var(--muted)}
+.rawSourceBox summary{cursor:pointer;font-weight:600}
+.rawSourceBox p{margin-top:6px;padding:8px 10px;background:#FFFFFF;border:1px dashed var(--stroke);border-radius:8px;font-family:var(--font);line-height:1.5;word-break:break-word}
+.keyCompare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px;padding:10px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke)}
+.keyCompare.hasDiff{border-color:#F59E0B;background:#FFFBEB}
+.keyCompare>div{display:flex;flex-direction:column;gap:2px}
+.keyCompare small{font-size:.74rem;color:var(--muted);font-weight:600}
+.keyCompare bdi{font-size:.95rem;font-weight:800;color:var(--navy)}
+.keyCompare bdi span{font-size:.76rem;font-weight:600;color:var(--muted)}
+.tierStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tierStrip>div{padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);background:#F8FAFC;display:flex;flex-direction:column;gap:2px}
+.tierStrip b{font-size:1.25rem;color:var(--navy);line-height:1.2}
+.tierStrip span{font-size:.78rem;color:var(--muted);line-height:1.35}
+.explainStep{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke)}
+.explainStep h3{font-size:.95rem;margin-bottom:6px;color:var(--navy)}
+.evidenceBox{background:#F0F9FF;border-color:#BAE6FD}
+.takeawayBox{background:#ECFDF5;border-color:#A7F3D0}
+.mapDrawer{margin-top:12px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden}
+.mapDrawerSummary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:700;color:var(--navy);user-select:none}
+.mapDrawerSummary::-webkit-details-marker{display:none}
+.mapDrawerSummary span{display:inline-flex;align-items:center;gap:8px}
+.mapDrawer .mapbox{border:none;box-shadow:none;margin:0;border-top:1px solid var(--stroke);border-radius:0}
+.entryActions{align-items:center}
+.cardMore{position:relative;margin-inline-start:auto}
+.cardMore summary{list-style:none;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:10px;background:#FFFFFF;color:var(--muted);font-weight:800;font-size:1.1rem;line-height:1}
+.cardMore summary::-webkit-details-marker{display:none}
+.cardMoreMenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:15;min-width:155px;padding:6px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke);box-shadow:0 12px 28px rgba(15,41,66,.16)}
+.cardMoreMenu button{width:100%;justify-content:flex-start}
+.search input[type=search]{padding-inline-start:42px;padding-inline-end:14px}
+html[data-theme="dark"] .labTableWrap,html[data-theme="dark"] .tierStrip>div,html[data-theme="dark"] .explainStep{background:#132036;border-color:#243652;color:#E2E8F0}
+html[data-theme="dark"] .labCaption,html[data-theme="dark"] .tierStrip b,html[data-theme="dark"] .explainStep h3,html[data-theme="dark"] .mapDrawerSummary,html[data-theme="dark"] .keyCompare bdi{color:#7DD3FC}
+html[data-theme="dark"] .labTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .labTable th,html[data-theme="dark"] .labTable td{border-color:#263A59}
+html[data-theme="dark"] .labTable tr.labFlag td{background:#422006;color:#FDE68A}
+html[data-theme="dark"] .rawSourceBox p{background:#0D1626;border-color:#263954;color:#CBD5E1}
+html[data-theme="dark"] .keyCompare{background:#132036;border-color:#243652}
+html[data-theme="dark"] .keyCompare.hasDiff{background:#2D1E08;border-color:#B45309}
+html[data-theme="dark"] .evidenceBox{background:#0E2138;border-color:#1D4066}
+html[data-theme="dark"] .takeawayBox{background:#062F24;border-color:#065F46}
+html[data-theme="dark"] .cardMore summary,html[data-theme="dark"] .cardMoreMenu{background:#16233A;border-color:#263954;color:#E2E8F0}
+@media(max-width:780px){
+  .tierStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .keyCompare{grid-template-columns:1fr}
+  .mapDrawer{display:none}
+}
+@media(max-width:560px){
+  .languageButtons{flex:1 1 100%;min-width:0;max-width:100%}
+  .langBtn{flex:1;min-width:0;padding:7px 8px;font-size:.86rem;white-space:nowrap}
+  .langTerms{flex:1 1 100%;width:100%;min-width:0;padding:7px 10px;font-size:.86rem;justify-content:center}
+}
+@media(max-width:390px){
+  .container{padding-inline:10px}
+  .quiz{padding:16px 14px 20px}
+  .stem{font-size:1.08rem}
+  .option{padding:10px 12px;gap:10px;font-size:.96rem}
+  .topbar{gap:6px}
+  .logo{font-size:1.18rem}
+  .logo svg{width:30px;height:30px}
+  .tools .primary{padding:0 8px;font-size:.74rem;min-height:36px}
+  .tools .ib{width:34px;height:34px}
+  nav .tab{font-size:.66rem;padding-inline:2px;gap:2px}
+  .banner{gap:10px;padding:12px 13px}
+  .bannerInner{min-width:0;flex:1}
+  .mode{white-space:nowrap;display:inline-flex;align-items:center}
+  .banner h1{font-size:1rem;line-height:1.35}
+  .phoneGrid{margin-inline-end:0!important;flex-shrink:0;padding:6px 10px;position:relative;z-index:2}
+  .art{opacity:.25;pointer-events:none}
+}
+
+

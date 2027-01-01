@@ -1,5 +1,5 @@
-const tabs=[['quiz','التدريب','BookOpen'],['bank','بنك الأسئلة','Layers'],['stars','المحفوظات','Bookmark'],['stats','تقدّمي','ChartNoAxesColumn'],['insights','الموضوعات','Lightbulb'],['cases','الحالات','HeartPulse'],['notes','الملخصات','LibraryBig'],['personalnotes','ملاحظاتي','PencilLine']]
-const mobilePrimary=new Set(['quiz','bank','insights','stats'])
+const tabs=[['quiz','التدريب','BookOpen'],['bank','البنك','Layers'],['stars','المحفوظات','Bookmark'],['stats','تقدّمي','ChartNoAxesColumn'],['insights','الموضوعات','Lightbulb'],['cases','الحالات','HeartPulse'],['notes','الملخصات','LibraryBig'],['personalnotes','ملاحظاتي','PencilLine']]
+const mobilePrimary=new Set(['quiz','bank','stars','stats'])
 const NABD_THEME_KEY='nabd-theme'
 let moreNavOpen=false
 function applyNabdTheme(t){

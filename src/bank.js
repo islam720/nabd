@@ -2,14 +2,15 @@ let filter='fullreview',query='',topic='',concept='',caseIds=null,caseLabel='',p
 function bank(){
  const stars=view==='stars',held=primary().filter(q=>!ready(q)).length
  const current=stars?primary().filter(q=>state(q).star):primary()
+ const cClinical=primary().filter(clinicalAudited).length,cFull=primary().filter(verifiedReady).length,cSource=primary().filter(ready).length
  return `<section class="panel list">
- <div class="spread wrap"><div><h1>${stars?'المحفوظات':'بنك الأسئلة'}</h1><p class="muted">${current.length} سؤال${held&&!stars?' · بانتظار مراجعة المفتاح '+held:''}</p></div>
+ <div class="spread wrap"><div><h1>${stars?'المحفوظات':'بنك الأسئلة'}</h1><p class="muted">${current.length} سؤال${held&&!stars?' · معلّق للمراجعة '+held:''}</p></div>
  <div class="row">${stars?act('setup:stars','تدرّب على المحفوظات','primary','BookOpen',current.some(verifiedReady)?'':'disabled'):act('add','إضافة أسئلة','primary','Plus')}</div></div>
- ${held&&!stars?`<div class="notice warn">الأسئلة المعلّقة لا تدخل في الدرجات. ${act('held','مراجعة الأسئلة المعلّقة','link')}</div>`:''}
- ${!stars?`<div class="notice"><span>بنكك: ${primary().filter(verifiedReady).length} سؤالًا موثوقًا بشرح كل الاختيارات؛ ${primary().filter(ready).length} قابلًا للحل إجمالًا. المجموعة الموثوقة هي الافتراضية، ويمكن إظهار باقي الأسئلة من القائمة. مفاتيح المصدر غير المراجعة لا تدخل في النتيجة الموثوقة.</span></div>`:''}
+ ${held&&!stars?`<div class="notice warn">الأسئلة المعلّقة (${held}) مستبعدة تمامًا من الدرجات وتصدير الاختبارات الصالحة. ${act('held','مراجعة الأسئلة المعلّقة','link')}</div>`:''}
+ ${!stars?`<div class="tierStrip" role="region" aria-label="مستويات التحقق"><div><b>${cClinical}</b><span>مراجعة سريرية مستقلة</span></div><div><b>${cFull}</b><span>مكتمل شرح الاختيارات + مرجع</span></div><div><b>${cSource}</b><span>قابل للحل بمفتاح مصدر</span></div><div><b>${held}</b><span>معلّق / يحتاج تدقيق</span></div></div>`:''}
  ${!stars&&extractionReview.length?act('extractReview','مراجعة '+extractionReview.length+' حالة استخراج إضافية','secondary','FileText'):''}
  <div class="filters"><div class="search">${icon('Search')}<input type="search" dir="auto" placeholder="ابحث في الأسئلة والاختيارات" id="search" aria-label="بحث" value="${html(query)}"></div>
- <select id="scope" aria-label="مجموعة الأسئلة">${[['كل أسئلة الملفات (تشمل مفاتيح غير مؤكدة)',''],['أسئلتي','mine'],['بانتظار التصحيح','held'],['شرح مدعوم بالمراجع','reviewed'],['شرح كل الاختيارات الموثوق','fullreview'],['شرح لم يُراجع','unreviewed'],['أخطائي','errors'],['محدّدة للمراجعة','flags'],['لم أحلّها','new']].map(([t,v])=>opt(t,v,filter)).join('')}</select>
+ <select id="scope" aria-label="مجموعة الأسئلة">${[['شرح كل الاختيارات الموثوق','fullreview'],['مراجعة سريرية مستقلة فقط','clinical'],['كل أسئلة الملفات (تشمل مفاتيح غير مؤكدة)',''],['أسئلتي','mine'],['بانتظار التصحيح','held'],['شرح مدعوم بالمراجع','reviewed'],['شرح لم يُراجع','unreviewed'],['أخطائي','errors'],['محدّدة للمراجعة','flags'],['لم أحلّها','new']].map(([t,v])=>opt(t,v,filter)).join('')}</select>
  <select id="byTopic" aria-label="الموضوع">${opt('كل الموضوعات','','')+optionsFrom([...new Set(current.map(q=>q.topic))],topic)}</select></div>
  ${concept?'<div class="notice">فكرة محددة: '+html(concept)+'</div>':''}${caseLabel?'<div class="notice">حالة أو إجراء: '+html(caseLabel)+' '+act('view:bank','إظهار البنك كاملًا','link')+'</div>':''}<div id="rows"></div></section>`
 }
@@ -17,15 +18,15 @@ function paginate(page,pages,prefix){
  return pages<=1?'':`<div class="spread pages">${act(prefix+':'+(page-1),'السابق','secondary','',page?'':'disabled')} <bdi>${page+1} / ${pages}</bdi> ${act(prefix+':'+(page+1),'التالي','secondary','',page+1<pages?'':'disabled')}</div>`
 }
 function rows(){
- let list=matching(primary(),filter).filter(q=>(!caseIds||caseIds.has(q.id))&&(!concept||q.concept===concept)&&(view!=='stars'||state(q).star)&&(!topic||q.topic===topic)&&(!query||[q.text,...q.opts,...q.src.map(s=>s.file)].join(' ').toLowerCase().includes(query.toLowerCase().trim())))
+ let list=matching(primary(),filter).filter(q=>(!caseIds||caseIds.has(q.id))&&(!concept||q.concept===concept)&&(view!=='stars'||state(q).star)&&(!topic||q.topic===topic)&&(!query||[q.text,q.originalText||'',...q.opts,...q.src.map(s=>s.file)].join(' ').toLowerCase().includes(query.toLowerCase().trim())))
  if(!list.length)return $('rows').innerHTML=empty('Bookmark',view==='stars'&&!query&&!filter&&!topic?'لا توجد أسئلة محفوظة بعد':'لا توجد نتائج',view==='stars'?'اضغط على علامة الحفظ بجوار السؤال للرجوع إليه لاحقًا.':'جرّب تغيير البحث أو اختيار مجموعة أخرى.')
  const pages=Math.ceil(list.length/20)
  pageNo=Math.min(pageNo,pages-1)
  
  $('rows').innerHTML=`<div class="muted">${list.length} نتيجة</div>`+list.slice(pageNo*20,(pageNo+1)*20).map(q=>`<article class="entry">
  <div class="spread"><div class="row">${badge(q.topic)}${reviewLabel(q)}${!ready(q)?badge('معلّق','amber'):q.fix!=null?badge('مفتاح مُعدّل','blue'):missed(q)?badge('إجابة خاطئة','rose'):state(q).last!=null?badge('إجابة صحيحة'):''}</div><div class="group">${ib('Flag','flag:'+q.id,'تحديد للمراجعة',state(q).flag)}${ib(state(q).star?'BookmarkCheck':'Bookmark','star:'+q.id,'حفظ السؤال',state(q).star)}</div></div>
- <h3 dir="auto">${html(q.text)}</h3><p class="muted">${source(q)} ${q.sourceFigure?'· صورة أصلية مرفقة':q.figureRequired?'· صورة غائبة أو غير صالحة':''}</p>
- <div class="row">${ready(q)?act('practice:'+q.id,verifiedReady(q)?'حل السؤال':'تدريب مصدر (غير مؤكد)','secondary','BookOpen'):''}${act('personal:'+q.id,state(q).personalNote?'ملاحظتي':'أضف ملاحظة','link','PencilLine')}${act('edit:'+q.id,'مراجعة المفتاح','link','SquarePen')}${!q.demo?ib('Trash2','delete:'+q.id,'حذف السؤال'):''}</div>
+ <h3 dir="auto">${html(q.text)}</h3>${labTableHTML(q,true)}<p class="muted">${source(q)} ${q.sourceFigure?'· صورة أصلية مرفقة':q.figureRequired?'· صورة غائبة أو غير صالحة':''}</p>
+ <div class="row entryActions">${ready(q)?act('practice:'+q.id,verifiedReady(q)?'حل السؤال':'تدريب مصدر (غير مؤكد)','secondary','BookOpen'):''}${act('personal:'+q.id,state(q).personalNote?'ملاحظتي':'أضف ملاحظة','link','PencilLine')}${act('edit:'+q.id,'مراجعة المفتاح','link','SquarePen')}${!q.demo?`<details class="cardMore"><summary title="خيارات إضافية" aria-label="خيارات إضافية">⋯</summary><div class="cardMoreMenu">${act('delete:'+q.id,'حذف السؤال','danger','Trash2')}</div></details>`:''}</div>
  </article>`).join('')+paginate(pageNo,pages,'page')
 }
 function editingLocked(){
@@ -45,17 +46,18 @@ function editQuestion(id){
  if(!q)return
  modal('مراجعة مفتاح الإجابة',`<div class="muted">${source(q)}</div>
  <h3 dir="auto">${html(q.text)}</h3>
- ${sourceContext(q)}${sourceFigure(q)}
+ ${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
  ${structureIssue(q)?'<div class="notice warn">'+html(structureIssue(q))+'</div>':''}
+ ${keyComparison(q)}
  <div data-explanation-id="${html(id)}">${questionExplanation(q,true)}</div>
- <p class="helper">الإجابة الأصلية <bdi>${abc(originalKeyOf(q))}</bdi>${Number.isInteger(q.reviewedKey)?' · المقترح بعد المراجعة <bdi>'+abc(q.reviewedKey)+'</bdi>':''}${q.fix!=null?' · المفتاح الحالي <bdi>'+abc(q.fix)+'</bdi>':''}. اختر الإجابة بعد المراجعة، أو علّق السؤال لو محتاج تتأكد.</p>
+ <p class="helper">اختر الإجابة بعد المراجعة، أو علّق السؤال لو محتاج تتأكد.</p>
  ${q.conflict?'<p class="notice warn">المصادر اختلفت في الإجابة. راجعها قبل اعتماد أي اختيار.</p>':''}
  ${q.sourceEvidence?.length?`<details><summary>نتيجة إعادة قراءة ملفات PDF الأصلية</summary>${q.sourceEvidence.map(s=>`<p class="muted" dir="auto">${html(s.file)} · ص ${s.page} · ${abc(s.key)} · ${html(s.method)}</p>`).join('')}</details>`:''}
  ${q.src?.length?`<details><summary>مصادر الإجابات</summary>${q.src.map(s=>`<p class="muted">${fileLink(s.file)?'<a href="'+html(fileLink(s.file))+'" target="_blank" rel="noopener noreferrer" dir="auto">'+html(s.file)+'</a>':'<bdi>'+html(s.file)+'</bdi>'} · ص ${html(s.page)||'—'} · <bdi>${abc(s.key)}</bdi></p>`).join('')}</details>`:''}
  <div class="radios">${q.opts.map((s,i)=>`<label dir="auto"><input type="radio" name="key" value="${i}" ${keyOf(q)===i?'checked':''}><bdi>${abc(i)}.</bdi> <span dir="auto">${html(s)}</span></label>`).join('')}</div>
  <label>سبب التصحيح أو المرجع (اختياري)<textarea id="note" maxlength="3000" dir="auto">${html(q.note)}</textarea></label>
  ${q.fix!=null||q.hold?act('revert:'+id,'استرجاع المفتاح الأصلي','link','RotateCcw'):''}
- <small>يظل المفتاح الأصلي محفوظًا. اعتماد مفتاح يدوي مختلف قرار محلي للتدريب، لا تحقق طبي مستقل؛ لا يدخل في المجموعة الموثوقة. تعود الإجابات المجهولة أو المتعارضة إلى المراجعة عند الاسترجاع.</small>`,
+ <small>يظل المفتاح الأصلي محفوظًا دون تغيير صامت. اعتماد مفتاح يدوي مختلف قرار محلي للتدريب، لا تحقق طبي مستقل؛ لا يدخل في المجموعة الموثوقة. تعود الإجابات المجهولة أو المتعارضة إلى المراجعة عند الاسترجاع.</small>`,
  act('hold:'+id,'تعليق السؤال','secondary','Flag')+act('correct:'+id,'اعتماد الإجابة','primary','Check'))
 }
 function updateKey(a,id){

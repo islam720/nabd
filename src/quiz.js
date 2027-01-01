@@ -34,6 +34,7 @@ function feedback(q,choice){
  const label=verified?'إجابة مدعومة بمرجع':q.manualOverride||q.fix!=null?'حسب المفتاح المحلي، وليس تحققًا طبيًا':'حسب مفتاح المصدر، غير مؤكّد طبيًا';
  return `<section class="feedback ${ok?'good':'bad'}"><strong>${icon(ok?'CircleCheck':'CircleX')}${ok?'إجابة مطابقة للمفتاح':'المفتاح المستخدم: '+abc(key)} · ${label}</strong>
  <p dir="ltr"><b>${html(q.opts[key]||'')}</b></p>
+ ${keyComparison(q)}
  ${questionExplanation(q)}
  ${q.sourceComments?.length?'<details class="sourceComments"><summary>تعليق من ملفك الأصلي (غير مُتحقَّق)</summary><p class="muted">تم فصله من نص الاختيار حتى لا يكشف الإجابة في التدريب. لا تعتمد محتواه كإجراء طبي مؤكد.</p>'+q.sourceComments.map(c=>'<p dir="auto">'+html(c.text)+'</p>').join('')+'</details>':''}
  ${q.note?'<p class="note" dir="auto">سبب تعديل المفتاح: '+html(q.note)+'</p>':''}
@@ -56,7 +57,7 @@ function quiz(){
  const missing=sess.ids.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
  const nextText=(!missing&&isLast)?(sess.exam?'تسليم الاختبار':'عرض النتيجة'):isLast?(missing===id?(sess.exam?'تسليم الاختبار':'إنهاء الجلسة'):'مراجعة المتبقي'):'السؤال التالي'
  return `<div class="layout">
- <aside>${banner()}${mapPanel()}</aside>
+ <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${len}</bdi></summary>${mapPanel()}</details></aside>
  <div class="stage">
  <article class="panel quiz">
  <div class="qtop spread">
@@ -65,7 +66,7 @@ function quiz(){
  </div>
  ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi></div>':''}
  ${ready(q)&&!verifiedReady(q)?'<div class="notice warn">هذا السؤال خارج المجموعة الموثوقة ذات الشرح الكامل. المطابقة مع المفتاح المتاح ليست حكمًا طبيًا مستقلًا.</div>':''}
- <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${sourceContext(q)}${sourceFigure(q)}
+ <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
  ${ready(q)?`<div class="answers">${q.opts.map((o,j)=>{
    const style=seen?(key===j?'correct':j===choice?'incorrect':''):j===choice?'picked':''
    return `<button class="option ${style}" dir="auto" data-do="pick:${j}" aria-pressed="${choice===j}" ${seen?'disabled':''}><b>${abc(j)}</b><span>${html(o)}</span><i>${seen&&(j===key||j===choice)?icon(key===j?'Check':'X',15):''}</i></button>`
@@ -166,7 +167,7 @@ function candidates(){
  return primary().filter(src==='source'?ready:verifiedReady)
 }
 function matching(list,kind){
- return list.filter(q=>kind==='fullreview'?verifiedReady(q):kind==='reviewed'?hasVerifiedKey(q):kind==='unreviewed'?q.reviewStatus!=='verified':kind==='new'?!state(q).tries:kind==='errors'?missed(q):kind==='stars'?state(q).star:kind==='flags'?state(q).flag:kind==='held'?!ready(q):kind==='mine'?!q.demo:true)
+ return list.filter(q=>kind==='clinical'?clinicalAudited(q):kind==='fullreview'?verifiedReady(q):kind==='reviewed'?hasVerifiedKey(q):kind==='unreviewed'?q.reviewStatus!=='verified':kind==='new'?!state(q).tries:kind==='errors'?missed(q):kind==='stars'?state(q).star:kind==='flags'?state(q).flag:kind==='held'?!ready(q):kind==='mine'?!q.demo:true)
 }
 function pool(){return matching(candidates().filter(q=>!$('topicPick').value||q.topic===$('topicPick').value),$('kindPick').value)}
 function syncSetup(reset=false,pick=''){

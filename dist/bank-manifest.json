@@ -1,9 +1,10 @@
 {
   "type": "nabd-manifest-1",
-  "version": "nabd-language-v31-20270101-oncology",
-  "updatedAt": "2027-01-01T18:14:17.862Z",
-  "unique": 2981,
-  "ready": 2101,
-  "verifiedReady": 1038,
-  "bilingualExplanations": 298
+  "version": "nabd-language-v32-20270101-p1-audit",
+  "updatedAt": "2027-01-01T20:30:58.345Z",
+  "unique": 2980,
+  "ready": 2100,
+  "verifiedReady": 1037,
+  "clinicalAuditedReady": 178,
+  "bilingualExplanations": 299
 }

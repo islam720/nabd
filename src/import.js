@@ -132,12 +132,12 @@ function showShare(){
  const hasMine=allQ().some(q=>!q.demo)
  modal('مشاركة الأسئلة',`
  <p>حمّل نسخة تفاعلية وابعتها لأصحابك. يفتحوا الملف في المتصفح ويحلّوا الأسئلة على جهازهم من غير حساب.</p>
- <label>اختار المجموعة<select id="shareSet">${hasMine?opt('أسئلتي','mine','mine'):''}${opt('الجلسة الحالية','session',hasMine?'mine':'session')}${opt('المحفوظات','stars','')}${opt('كل الأسئلة الجاهزة','all','')}</select></label>
- <div class="notice">${icon('ShieldCheck')}<span>ملف المشاركة فيه الأسئلة الجاهزة، مفاتيحها الأصلية والتعديلات، والشروح المعتمدة المتاحة. مفيهوش نتائجك أو ملاحظاتك أو أسماء ملفاتك.</span></div>
+ <label>اختار المجموعة<select id="shareSet">${opt('المراجعة الموثوقة فقط (موصى بها)','fullreview','fullreview')}${opt('الجلسة الحالية (المؤهلة فقط)','session','')}${opt('المحفوظات (المؤهلة فقط)','stars','')}${opt('كل الأسئلة الجاهزة بمفتاح صالح','all','')}</select></label>
+ <div class="notice">${icon('ShieldCheck')}<span>يتم استبعاد الأسئلة المعلّقة أو المشوّهة أو ذات الصور المفقودة تلقائيًا من التصدير كاختبار صالح. لا يتضمن الملف نتائجك أو ملاحظاتك.</span></div>
  ${act('htmlshare','تنزيل نسخة تفاعلية HTML','primary full','Download')}
- <hr><h3>نسخة من بنك الأسئلة</h3><p class="helper">للاستيراد من «إضافة أسئلة» على جهاز آخر. تشمل أسئلة ملفاتك ومصادرها وتعديلات المفاتيح، دون سجل الأداء أو الملاحظات الشخصية.</p>
+ <hr><h3>نسخة من بنك الأسئلة</h3><p class="helper">للاستيراد من «إضافة أسئلة» على جهاز آخر. تشمل أسئلة ملفاتك ومصادرها وتعديلات المفاتيح والنص الأصلي، دون سجل الأداء أو الملاحظات الشخصية.</p>
  ${act('jsonshare','تصدير البنك بصيغة JSON','secondary full','FileJson',hasMine?'':'disabled')}
- <hr><h3>نسخة احتياطية لتقدّمك وملاحظاتك</h3><p class="helper">تشمل سجل إجاباتك، المحفوظات، علامات المراجعة، وملاحظاتك الشخصية لاستعادتها من شاشة «تقدّمي».</p>
+ <hr><h3>نسخة احتياطية لتقدّمك وملاحظاتك وموضع السؤال</h3><p class="helper">تشمل سجل إجاباتك، المحفوظات، علامات المراجعة، ملاحظاتك الشخصية، وموضع سؤالك الحالي لاستعادتها من شاشة «تقدّمي».</p>
  ${act('exportProgress','تصدير التقدم والملاحظات','secondary full','Download')}`)
 }
 function exportProgress(){
@@ -146,8 +146,9 @@ function exportProgress(){
   if(q.note)customNotes[q.id]=q.note
   if(q.manualOverride&&Number.isInteger(q.fix))customFixes[q.id]={fix:q.fix,hold:!!q.hold}
  }
- download(JSON.stringify({type:'nabd-progress-1',exportedAt:new Date().toISOString(),stats,customNotes,customFixes},null,2),'application/json','Nabd-Progress-Backup.json')
- close();toast('تم تنزيل نسخة التقدّم والملاحظات الشخصية.')
+ const sessionSnapshot=sess&&Array.isArray(sess.ids)&&sess.ids.length?{ids:sess.ids,pos:sess.pos,currentId:sess.ids[sess.pos]||null,picks:sess.picks||{},seen:sess.seen||{},exam:!!sess.exam,done:!!sess.done}:null
+ download(JSON.stringify({type:'nabd-progress-1',exportedAt:new Date().toISOString(),stats,customNotes,customFixes,sessionSnapshot},null,2),'application/json','Nabd-Progress-Backup.json')
+ close();toast('تم تنزيل نسخة التقدّم والملاحظات وموضع سؤالك الحالي.')
 }
 async function importProgress(file){
  if(!file)return
@@ -155,7 +156,7 @@ async function importProgress(file){
   const data=JSON.parse(await file.text())
   if(data?.type!=='nabd-progress-1'||!data.stats||typeof data.stats!=='object')throw Error('format')
   const records=[],questions=[]
-  let restoredStats=0,restoredNotes=0
+  let restoredStats=0,restoredNotes=0,restoredSession=false
   for(const [id,rec] of Object.entries(data.stats)){
    if(!rec||typeof rec!=='object')continue
    const clean={id}
@@ -172,8 +173,21 @@ async function importProgress(file){
     const q=all.get(id);if(q&&typeof note==='string'){q.note=note.slice(0,3000);questions.push(q)}
    }
   }
-  await save({records,questions,session:false})
-  render();toast('تم استعادة تقدّم '+restoredStats+' سؤالاً و'+restoredNotes+' ملاحظة شخصية.')
+  if(data.sessionSnapshot&&Array.isArray(data.sessionSnapshot.ids)){
+   const validIds=data.sessionSnapshot.ids.filter(id=>all.has(id)&&ready(all.get(id)))
+   if(validIds.length){
+    const targetPos=data.sessionSnapshot.currentId?validIds.indexOf(data.sessionSnapshot.currentId):data.sessionSnapshot.pos
+    const picks={},seen={}
+    for(const id of validIds){
+     if(Number.isInteger(data.sessionSnapshot.picks?.[id]))picks[id]=data.sessionSnapshot.picks[id]
+     if(data.sessionSnapshot.seen?.[id])seen[id]=true
+    }
+    sess={ids:validIds,pos:targetPos>=0&&targetPos<validIds.length?targetPos:0,exam:false,deadline:null,picks,seen,done:!!data.sessionSnapshot.done,page:0}
+    restoredSession=true
+   }
+  }
+  await save({records,questions,session:restoredSession})
+  render();toast('تم استعادة تقدّم '+restoredStats+' سؤالاً و'+restoredNotes+' ملاحظة'+(restoredSession?' والرجوع لنفس السؤال.':'.'))
  }catch{toast('ملف النسخة الاحتياطية غير صالح. اختر ملف Nabd-Progress-Backup.json.')}
 }
 function download(data,mime,name){
@@ -185,9 +199,10 @@ function exportData(kind){
    download(JSON.stringify({type:'nabd-questions-1',questions:allQ().map(q=>{const {note,...rest}=q;return rest}),resources:[...resources.values()].filter(r=>r.kind==='text')}),'application/json','Nabd-Bank.json')
  }else{
    const scope=$('shareSet').value
-   const list=(scope==='session'?sess.ids.map(id=>all.get(id)):matching(primary(),scope)).filter(ready)
-   if(!list.length){let warn=dlg.querySelector('.notice');warn.textContent='مفيش أسئلة جاهزة في المجموعة دي. اختار مجموعة تانية.';return}
-   const questions=list.map((q,i)=>({id:'copy'+i,topic:q.topic,text:q.text,opts:q.opts,key:q.key,fix:q.fix,src:[],hold:false,why:q.why||'',whyEn:q.whyEn||'',reasonEn:q.reasonEn||'',optionWhyEn:q.optionWhyEn||[],priorityOrderEn:q.priorityOrderEn||'',whyOrigin:q.whyOrigin||'',referenceUrl:q.referenceUrl||'',referenceLabel:q.referenceLabel||'',reviewStatus:q.reviewStatus||'',reviewedKey:q.reviewedKey??null,optionWhy:q.optionWhy||[],priorityOrder:q.priorityOrder||'',englishKeywords:q.englishKeywords||[],sourceContext:q.sourceContext||[],sourceContextPage:q.sourceContextPage||null,concept:q.concept||'',demo:false}))
+   const base=scope==='session'?sess.ids.map(id=>all.get(id)):matching(primary(),scope)
+   const list=base.filter(q=>ready(q)&&!q.figureRequired&&(scope==='fullreview'?verifiedReady(q):true))
+   if(!list.length){let warn=dlg.querySelector('.notice');warn.textContent='مفيش أسئلة مؤهلة للتصدير في المجموعة دي. اختار مجموعة تانية.';return}
+   const questions=list.map((q,i)=>({id:'copy'+i,topic:q.topic,text:q.text,originalText:q.originalText||'',labTable:q.labTable||null,opts:q.opts,key:q.key,originalKey:originalKeyOf(q),fix:q.fix,src:[],hold:false,why:q.why||'',whyEn:q.whyEn||'',reasonEn:q.reasonEn||'',optionWhyEn:q.optionWhyEn||[],priorityOrderEn:q.priorityOrderEn||'',takeaway:q.takeaway||'',takeawayEn:q.takeawayEn||'',clinicalReviewed:!!q.clinicalReviewed,whyOrigin:q.whyOrigin||'',referenceUrl:q.referenceUrl||'',referenceLabel:q.referenceLabel||'',reviewStatus:q.reviewStatus||'',reviewedKey:q.reviewedKey??null,optionWhy:q.optionWhy||[],priorityOrder:q.priorityOrder||'',englishKeywords:q.englishKeywords||[],sourceContext:q.sourceContext||[],sourceContextPage:q.sourceContextPage||null,concept:q.concept||'',demo:false}))
    const doc=document.createElement('html')
    doc.lang='ar';doc.dir='rtl'
    const head=document.createElement('head')
