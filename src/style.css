@@ -540,3 +540,21 @@ html[data-theme="dark"] .moreThemeItem{background:#0F2942;border-color:#1D4E7A;c
   html[data-theme="dark"] .tab.active{background:#0F2942;color:#38BDF8}
 }
 
+/* UI Milestone 4: Exam-Focus Priority Highlights, Rationale Status Pills & Thumb-Friendly Mobile Controls */
+.priorityCue{background:rgba(217,119,6,.14);color:#92400E;padding:0 5px;border-radius:6px;border-bottom:2px solid rgba(217,119,6,.48);font-weight:800}
+html[data-theme="dark"] .priorityCue{background:rgba(251,191,36,.16);color:#FDE68A;border-bottom-color:rgba(251,191,36,.5)}
+.explainHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.explainHead bdi{margin-bottom:0;flex:1;min-width:180px}
+.explainTag{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.explainTag.ok{background:#D1FAE5;color:#065F46}
+.explainTag.no{background:#FFE4E6;color:#9F1239}
+html[data-theme="dark"] .explainTag.ok{background:#064E3B;color:#A7F3D0}
+html[data-theme="dark"] .explainTag.no{background:#4C0519;color:#FDA4AF}
+.option{transition:transform .1s ease,background .15s ease,border-color .15s ease}
+.option:not(:disabled):active{transform:scale(.99)}
+@media(max-width:640px){
+  .quiz .actions{gap:8px;padding-top:16px}
+  .quiz .actions .primary{min-height:48px;flex:1;font-size:.95rem;border-radius:12px}
+  .quiz .actions .secondary,.quiz .actions .plain{min-height:48px;padding-inline:14px;border-radius:12px}
+}
+

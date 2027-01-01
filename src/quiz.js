@@ -45,6 +45,9 @@ function feedback(q,choice){
  <div class="row">${act('personal:'+q.id,state(q).personalNote?'تعديل ملاحظتي':'أضف ملاحظة','secondary','PencilLine')}${act('edit:'+q.id,'مراجعة مفتاح الإجابة','link','SquarePen')}</div></section>`
 }
 
+function highlightStem(text){
+ return html(text).replace(/\b(FIRST|PRIORITY|INITIAL|EXCEPT|BEST|MOST IMPORTANT|MOST LIKELY|MOST APPROPRIATE|IMMEDIATELY|PRIMARY|CONTRAINDICATED|LEAST|NOT)\b/gi,'<mark class="priorityCue">$1</mark>')
+}
 function quiz(){
  if(sess.done&&sess.ids.length)return results()
  if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر مجموعة أسئلة من ملفاتك أو راجع الإجابات المعلّقة في البنك.',act('setup','جلسة جديدة','primary','SlidersHorizontal')+act('view:bank','بنك الأسئلة')+act('add','إضافة PDF','secondary','FileUp'))+'</section>'
@@ -62,7 +65,7 @@ function quiz(){
  </div>
  ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi></div>':''}
  ${ready(q)&&!verifiedReady(q)?'<div class="notice warn">هذا السؤال خارج المجموعة الموثوقة ذات الشرح الكامل. المطابقة مع المفتاح المتاح ليست حكمًا طبيًا مستقلًا.</div>':''}
- <h2 class="stem" dir="auto">${html(q.text)}</h2>${sourceContext(q)}${sourceFigure(q)}
+ <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${sourceContext(q)}${sourceFigure(q)}
  ${ready(q)?`<div class="answers">${q.opts.map((o,j)=>{
    const style=seen?(key===j?'correct':j===choice?'incorrect':''):j===choice?'picked':''
    return `<button class="option ${style}" dir="auto" data-do="pick:${j}" aria-pressed="${choice===j}" ${seen?'disabled':''}><b>${abc(j)}</b><span>${html(o)}</span><i>${seen&&(j===key||j===choice)?icon(key===j?'Check':'X',15):''}</i></button>`
