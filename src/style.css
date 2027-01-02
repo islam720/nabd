@@ -689,5 +689,15 @@ html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;
   .breakCard h1{font-size:1.25rem}
   .breakCard .metrics{margin:8px 0;gap:8px}
 }
+/* M7-PWA: Instant Boot Loading Skeleton */
+@keyframes nabdPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.bootSkeleton{max-width:760px;margin:28px auto;padding:24px;display:grid;gap:14px}
+.skelBrand{display:grid;gap:4px;margin-bottom:4px}
+.skelBrand strong{font-size:1.2rem;color:var(--navy)}
+.skelBrand span{font-size:.9rem;color:var(--muted)}
+.skelBar,.skelOpt{border-radius:10px;background:linear-gradient(90deg,#E2E8F0,#F1F5F9,#E2E8F0);animation:nabdPulse 1.3s ease-in-out infinite}
+.skelBar{height:16px}.skelBar.w60{width:60%}.skelBar.w95{width:95%}.skelBar.w85{width:85%}
+.skelOpt{height:52px;border-radius:12px}
+html[data-theme="dark"] .skelBar,html[data-theme="dark"] .skelOpt{background:linear-gradient(90deg,#16233A,#1E304F,#16233A)}
 
 

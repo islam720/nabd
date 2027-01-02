@@ -1,0 +1,20 @@
+{
+  "name": "نَبض — تدريبات برومترك التمريض",
+  "short_name": "نَبض",
+  "description": "منصة تدريب سريري ومحاكاة امتحانات برومترك التمريض (السعودية SNLE والإمارات DHA/DOH) مع عمل أوفلاين.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F2942",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

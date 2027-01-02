@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F2942">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نَبض">
+<link rel="manifest" href="manifest.webmanifest">
 <title>نَبض | تدريبات التمريض</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -701,6 +704,16 @@ html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;
   .breakCard h1{font-size:1.25rem}
   .breakCard .metrics{margin:8px 0;gap:8px}
 }
+/* M7-PWA: Instant Boot Loading Skeleton */
+@keyframes nabdPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.bootSkeleton{max-width:760px;margin:28px auto;padding:24px;display:grid;gap:14px}
+.skelBrand{display:grid;gap:4px;margin-bottom:4px}
+.skelBrand strong{font-size:1.2rem;color:var(--navy)}
+.skelBrand span{font-size:.9rem;color:var(--muted)}
+.skelBar,.skelOpt{border-radius:10px;background:linear-gradient(90deg,#E2E8F0,#F1F5F9,#E2E8F0);animation:nabdPulse 1.3s ease-in-out infinite}
+.skelBar{height:16px}.skelBar.w60{width:60%}.skelBar.w95{width:95%}.skelBar.w85{width:85%}
+.skelOpt{height:52px;border-radius:12px}
+html[data-theme="dark"] .skelBar,html[data-theme="dark"] .skelOpt{background:linear-gradient(90deg,#16233A,#1E304F,#16233A)}
 
 
 </style>
@@ -747,7 +760,7 @@ html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;
 </template>
 <header id="header"></header>
 <div id="status" role="status"></div>
-<main id="app"></main>
+<main id="app" class="container"><section class="panel bootSkeleton" aria-busy="true" aria-label="جاري تحميل بنك الأسئلة"><div class="skelBrand"><strong>نَبض · برومترك التمريض</strong><span>جاري تجهيز الأسئلة الموثّقة وجلسة التدريب…</span></div><div class="skelBar w60"></div><div class="skelBar w95"></div><div class="skelBar w85"></div><div class="skelOpt"></div><div class="skelOpt"></div><div class="skelOpt"></div></section></main>
 <div id="moreHost"></div>
 <dialog id="sheet" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -2108,6 +2121,9 @@ document.addEventListener('keydown',e=>{
 })
 boot().catch(e=>{console.error(e);app.innerHTML='<p>تعذّر فتح الجلسة المحفوظة. جرّب إعادة تحميل الصفحة.</p>'})
 
+if(!shared&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
 })()
 </script>
 <!-- ISC License
