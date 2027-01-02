@@ -1,5 +1,5 @@
 const fs=require("node:fs"), svg=require("./src/icons.json")
 const read=n=>fs.readFileSync(n,'utf8')
-let file=read('src/shell.html').replace('%CSS%',()=>read('src/style.css')).replace('%ICONS%',()=>JSON.stringify(svg)).replace('%JS%',()=>['demo','store','insights','quiz','bank','import','app'].map(f=>read('src/'+f+'.js')).join('\n')).replace('%BRAND%',()=>read('src/brand.svg')).replace('%ART%',()=>read('src/art.svg')).replace('%LICENSE%',()=>read('dist/lucide-license.txt'))
+let file=read('src/shell.html').replace('%CSS%',()=>read('src/style.css')).replace('%ICONS%',()=>JSON.stringify(svg)).replace('%JS%',()=>['demo','store','insights','exams','quiz','bank','import','app'].map(f=>read('src/'+f+'.js')).join('\n')).replace('%BRAND%',()=>read('src/brand.svg')).replace('%ART%',()=>read('src/art.svg')).replace('%LICENSE%',()=>read('dist/lucide-license.txt'))
 fs.writeFileSync('dist/index.html',file)
 new Function(file.slice(file.indexOf('<script id="main-js">')+21,file.indexOf('</script>',file.indexOf('<script id="main-js">'))))

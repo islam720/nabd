@@ -1,27 +1,30 @@
 function banner(){
- let title=sess.exam?'اختبار بوقت':'تدريب حر'
+ const m=sess.examMeta
+ let title=m?m.shortTitle+(m.blocks>1?' · جزء '+((sess.block||0)+1)+'/'+m.blocks:''):(sess.exam?'اختبار بوقت':'تدريب حر')
  return `<section class="banner">${$('hero-art').innerHTML}<div class="bannerInner">
- <div class="mode">${icon(sess.exam?'Timer':'BookOpen',17)} ${title}${sess.exam&&!sess.done?' <bdi class="timer">'+remaining()+'</bdi>':''}</div>
+ <div class="mode">${icon(sess.exam?'Timer':'BookOpen',17)} ${html(title)}${sess.exam&&!sess.done&&!sess.onBreak?' <bdi class="timer">'+remaining()+'</bdi>':''}</div>
  <h1>برومترك التمريض</h1>
  <p>${sess.ids.some(id=>!verifiedReady(all.get(id)))?'جلسة تشمل مفاتيح مصدرية أو معدّلة؛ النتيجة الموثوقة منفصلة عنها.':'جلسة موثوقة · شرح كل الاختيارات'}</p>
- ${act('setup','جلسة جديدة','ghost','SlidersHorizontal')}
+ <div class="bannerBtns">${act('examHub','امتحانات السعودية والإمارات','ghost','GraduationCap')}${act('setup','جلسة مخصّصة','ghost','SlidersHorizontal')}</div>
  </div>${act('grid','الأسئلة','phoneGrid','LayoutGrid')}</section>`
 }
-const doneCount=()=>sess.ids.filter(id=>ready(all.get(id))&&(sess.exam?sess.picks[id]!=null:sess.seen[id])).length
+const doneCount=()=>{const ids=activeBlockIds();return ids.filter(id=>ready(all.get(id))&&(sess.exam?sess.picks[id]!=null:sess.seen[id])).length}
 const solved=id=>sess.seen[id]&&ready(all.get(id))
 function mapPanel(){
- let count=doneCount(),ids=sess.ids,start=Math.floor(sess.pos/30)*30
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const ids=sess.ids.slice(bStart,bEnd), relPos=Math.max(0,sess.pos-bStart), count=doneCount(), pageStart=Math.floor(relPos/30)*30
+ const isMidBlock=blocks>1&&block<blocks-1
  return `<section class="panel mapbox">
- <div class="spread"><h3>خريطة الأسئلة</h3><span class="count"><bdi>${count} / ${ids.length}</bdi></span></div>
- <div class="progress"><div style="width:${count/ids.length*100}%"></div></div>
- <div class="map">${ids.slice(start,start+30).map((id,i)=>{
-   let q=all.get(id),style= !ready(q)?'held':solved(id)?(sess.picks[id]===keyOf(q)?'right':'wrong'):sess.exam&&sess.picks[id]!=null?'chosen':''
-   let now=(i+start)===sess.pos
-   return act('goto:'+ (i+start),i+start+1,'num '+style+(now?' current':'')+(state(q).flag?' flagged':''),'','aria-label="السؤال '+(i+start+1)+'" '+(now?'aria-current="step"':''))
+ <div class="spread"><h3>خريطة الأسئلة${blocks>1?' · الجزء '+(block+1)+' من '+blocks:''}</h3><span class="count"><bdi>${count} / ${ids.length}</bdi></span></div>
+ <div class="progress"><div style="width:${ids.length?count/ids.length*100:0}%"></div></div>
+ <div class="map">${ids.slice(pageStart,pageStart+30).map((id,i)=>{
+   const absIdx=bStart+pageStart+i, q=all.get(id), style=!ready(q)?'held':solved(id)?(sess.picks[id]===keyOf(q)?'right':'wrong'):sess.exam&&sess.picks[id]!=null?'chosen':''
+   const now=absIdx===sess.pos
+   return act('goto:'+absIdx,absIdx+1,'num '+style+(now?' current':'')+(state(q).flag?' flagged':''),'','aria-label="السؤال '+(absIdx+1)+'" '+(now?'aria-current="step"':''))
  }).join('')}</div>
- ${ids.length>30?`<div class="spread">${start>0?act('goto:'+(start-1),'السابق','link'):'<span></span>'}<bdi class="muted">${start+1} – ${Math.min(ids.length,start+30)}</bdi>${ids.length>start+30?act('goto:'+(start+30),'التالي','link'):'<span></span>'}</div>`:''}
+ ${ids.length>30?`<div class="spread">${pageStart>0?act('goto:'+(bStart+pageStart-1),'السابق','link'):'<span></span>'}<bdi class="muted">${bStart+pageStart+1} – ${bStart+Math.min(ids.length,pageStart+30)}</bdi>${ids.length>pageStart+30?act('goto:'+(bStart+pageStart+30),'التالي','link'):'<span></span>'}</div>`:''}
  <div class="legend">${sess.exam?'<span class="blueDot">تمت الإجابة</span>':'<span class="goodDot">صحيحة</span><span class="redDot">خاطئة</span>'}<span class="emptyDot">بلا إجابة</span></div>
- ${act('finish','إنهاء '+(sess.exam?'الاختبار':'الجلسة'),'secondary full','CircleStop')}
+ ${act('finish',isMidBlock?'إنهاء الجزء الأول وبدء الاستراحة':'إنهاء '+(sess.exam?'الاختبار':'الجلسة'),'secondary full','CircleStop')}
  </section>`
 }
 function remaining(){
@@ -51,20 +54,23 @@ function highlightStem(text){
 }
 function quiz(){
  if(sess.done&&sess.ids.length)return results()
- if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر مجموعة أسئلة من ملفاتك أو راجع الإجابات المعلّقة في البنك.',act('setup','جلسة جديدة','primary','SlidersHorizontal')+act('view:bank','بنك الأسئلة')+act('add','إضافة PDF','secondary','FileUp'))+'</section>'
- const i=sess.pos,id=sess.ids[i],q=all.get(id),st=state(q),seen=solved(id),choice=sess.picks[id],key=keyOf(q),len=sess.ids.length
- const isLast=i===len-1
- const missing=sess.ids.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
- const nextText=(!missing&&isLast)?(sess.exam?'تسليم الاختبار':'عرض النتيجة'):isLast?(missing===id?(sess.exam?'تسليم الاختبار':'إنهاء الجلسة'):'مراجعة المتبقي'):'السؤال التالي'
+ if(sess.onBreak&&sess.examMeta)return breakScreen()
+ if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)، أو ابدأ جلسة مخصّصة.',act('examHub','امتحانات السعودية والإمارات','primary','GraduationCap')+act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')+act('view:bank','بنك الأسئلة'))+'</section>'
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const i=Math.max(bStart,Math.min(sess.pos,bEnd-1)), id=sess.ids[i], q=all.get(id), st=state(q), seen=solved(id), choice=sess.picks[id], key=keyOf(q), len=sess.ids.length
+ const blockIds=sess.ids.slice(bStart,bEnd), isLast=i===bEnd-1, isMidBlock=blocks>1&&block<blocks-1
+ const missing=blockIds.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+ const finishLabel=isMidBlock?'إنهاء الجزء 1 وبدء الاستراحة':(sess.exam?'تسليم الاختبار':'عرض النتيجة')
+ const nextText=(!missing&&isLast)?finishLabel:isLast?(missing===id?finishLabel:'مراجعة المتبقي'):'السؤال التالي'
  return `<div class="layout">
- <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${len}</bdi></summary>${mapPanel()}</details></aside>
+ <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${blockIds.length}</bdi></summary>${mapPanel()}</details></aside>
  <div class="stage">
  <article class="panel quiz">
  <div class="qtop spread">
- <div class="qtitle"><h2>السؤال <b>${i+1}</b> <span>من ${len}</span></h2>${badge(q.topic)}</div>
+ <div class="qtitle"><h2>السؤال <b>${i+1}</b> <span>من ${len}${blocks>1?' · جزء '+(block+1)+'/'+blocks:''}</span></h2>${badge(q.topic)}</div>
  <div class="group">${ib('Flag','flag:'+id,st.flag?'إلغاء علامة المراجعة':'تحديد للمراجعة',st.flag)}${ib(st.star?'BookmarkCheck':'Bookmark','star:'+id,st.star?'إلغاء الحفظ':'حفظ السؤال',st.star)}${ib('PencilLine','personal:'+id,'ملاحظة شخصية',!!st.personalNote)}</div>
  </div>
- ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi></div>':''}
+ ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi>'+(blocks>1?' · <small>الجزء '+(block+1)+' من '+blocks+'</small>':'')+'</div>':''}
  ${ready(q)&&!verifiedReady(q)?'<div class="notice warn">هذا السؤال خارج المجموعة الموثوقة ذات الشرح الكامل. المطابقة مع المفتاح المتاح ليست حكمًا طبيًا مستقلًا.</div>':''}
  <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
  ${ready(q)?`<div class="answers">${q.opts.map((o,j)=>{
@@ -72,7 +78,7 @@ function quiz(){
    return `<button class="option ${style}" dir="auto" data-do="pick:${j}" aria-pressed="${choice===j}" ${seen?'disabled':''}><b>${abc(j)}</b><span>${html(o)}</span><i>${seen&&(j===key||j===choice)?icon(key===j?'Check':'X',15):''}</i></button>`
  }).join('')}</div>${seen?feedback(q,choice):''}`:`<div class="notice warn">السؤال معلّق للمراجعة ولا يدخل في النتيجة. ${act('edit:'+id,'مراجعة المفتاح','link')}</div>`}
  <div class="actions">
- <div class="group">${i?act('goto:'+(i-1),'السابق','secondary'):''}${!seen&&!sess.exam&&ready(q)&&len>1?act('skip','تخطّي','plain'):''}</div>
+ <div class="group">${i>bStart?act('goto:'+(i-1),'السابق','secondary'):''}${!seen&&!sess.exam&&ready(q)&&blockIds.length>1?act('skip','تخطّي','plain'):''}</div>
  ${!seen&&!sess.exam&&ready(q)?act('verify','تحقّق من الإجابة','primary','CircleCheck'):act('next',nextText,'primary',(!missing&&isLast)?'CheckCheck':'')}
  </div>
  </article>
@@ -80,13 +86,14 @@ function quiz(){
  </div></div>`
 }
 function move(n){
- if(n<0||n>=sess.ids.length)return
+ const {start,end}=blockBounds()
+ if(n<start||n>=end)return
  sess.pos=n;save();close();render();window.scrollTo(0,0)
 }
 function handleQuiz(a,v){
  if(a==='setup')return setup()
  if(a==='start')return begin()
- if(a==='retake')return newSession(sess.ids.map(id=>all.get(id)).filter(ready))
+ if(a==='retake')return sess.examMeta?startPresetExam(sess.examMeta.id):newSession(sess.ids.map(id=>all.get(id)).filter(ready))
  if(a==='again')return newSession(sess.ids.filter(id=>solved(id)&&sess.picks[id]!==keyOf(all.get(id))).map(id=>all.get(id)))
  if(a==='finish')return confirmFinish()
  if(a==='submit')return finish()
@@ -97,8 +104,10 @@ function handleQuiz(a,v){
    sess.picks[id]=+v;save()
    app.querySelectorAll('.option').forEach((b,j)=>{b.classList.toggle('picked',j===+v);b.setAttribute('aria-pressed',String(j===+v))})
    if(sess.exam){
-    app.querySelector('.mapbox').outerHTML=mapPanel()
-    if(sess.pos===sess.ids.length-1)app.querySelector('[data-do=next]').textContent=sess.ids.some(i=>ready(all.get(i))&&sess.picks[i]==null)?'مراجعة المتبقي':'تسليم الاختبار'
+    const mb=app.querySelector('.mapbox');if(mb)mb.outerHTML=mapPanel()
+    const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+    const isMid=blocks>1&&block<blocks-1
+    if(sess.pos===bEnd-1)app.querySelector('[data-do=next]').textContent=sess.ids.slice(bStart,bEnd).some(i=>ready(all.get(i))&&sess.picks[i]==null)?'مراجعة المتبقي':(isMid?'إنهاء الجزء 1 وبدء الاستراحة':'تسليم الاختبار')
    }
  }
  if(a==='verify'&&!sess.exam&&!sess.seen[id]&&ready(q)){
@@ -108,16 +117,24 @@ function handleQuiz(a,v){
    app.querySelector('.actions')?.scrollIntoView({behavior:'smooth',block:'nearest'})
  }
  if(a==='next'||a==='skip'){
+   const {start:bStart,end:bEnd}=blockBounds()
    if(a==='skip'){delete sess.picks[id];save()}
-   if(sess.pos+1<sess.ids.length)return move(sess.pos+1)
-   const n=sess.ids.findIndex((x,i)=>i!==sess.pos&&ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
-   if(n>=0)return move(n)
+   if(sess.pos+1<bEnd)return move(sess.pos+1)
+   const rel=sess.ids.slice(bStart,bEnd).findIndex((x,idx)=>(bStart+idx)!==sess.pos&&ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+   if(rel>=0)return move(bStart+rel)
    if(sess.exam||a==='skip')return confirmFinish()
    finish()
  }
 }
 function confirmFinish(){
- let count=sess.ids.filter(id=>ready(all.get(id))).length-doneCount()
+ const {start,end,block,blocks}=blockBounds()
+ const bIds=sess.ids.slice(start,end)
+ const isMidBlock=blocks>1&&block<blocks-1
+ let count=bIds.filter(id=>ready(all.get(id))).length-doneCount()
+ if(isMidBlock){
+  const body=count?('تبقّى '+count+' سؤالًا دون إجابة في الجزء الأول. بعد الانتقال للاستراحة المجدولة (30 دقيقة) لن يمكنك الرجوع لأسئلة الجزء الأول تمامًا مثل اختبار SNLE الرسمي.'):'أجبت عن جميع أسئلة الجزء الأول (100 سؤال). هل تريد بدء الاستراحة المجدولة (30 دقيقة) قبل الجزء الثاني؟'
+  return modal('إنهاء الجزء الأول وبدء الاستراحة؟',`<p>${body}</p>`,act('close','متابعة الجزء الأول')+act('enterBreak','بدء الاستراحة (30 دقيقة)','primary','Timer'))
+ }
  const body=count?('عدد الأسئلة المتبقية دون إجابة مؤكدة هو '+count+'. '+(sess.exam?'ستُحسب الأسئلة التي تركتها ضمن إجمالي الاختبار.':'ستظهر نتيجتك في الأسئلة التي تحقّقت من إجاباتها.')):(sess.exam?'أجبت عن جميع أسئلة الاختبار. هل تريد التسليم وعرض النتيجة؟':'أنهيت جميع الأسئلة. هل تريد عرض النتيجة؟')
  modal(sess.exam?'تسليم الاختبار؟':'إنهاء الجلسة؟',`<p>${body}</p>`,act('close','متابعة')+act('submit','عرض النتيجة','primary','Check'))
 }
@@ -127,19 +144,22 @@ function finish(timedOut=false){
  if(sess.exam)for(let id of sess.ids){
    if(ready(all.get(id))&&sess.picks[id]!=null){sess.seen[id]=true;records.push(record(all.get(id),sess.picks[id]))}
  }
+ sess.onBreak=false;sess.breakDeadline=null
  sess.done=true;sess.timedOut=timedOut;view='quiz';save({records});close();render();window.scrollTo(0,0)
 }
 function results(){
  let allIds=answered(sess),ids=allIds.filter(id=>verifiedReady(all.get(id))),right=ids.filter(id=>keyOf(all.get(id))===sess.picks[id]).length,total=sess.ids.filter(id=>verifiedReady(all.get(id))).length,provisional=allIds.filter(id=>ready(all.get(id))&&!verifiedReady(all.get(id))),matched=provisional.filter(id=>keyOf(all.get(id))===sess.picks[id]).length
  let den=sess.exam?total:ids.length,percent=den?Math.round(right/den*100)+'%':'—'
+ const examTitle=sess.examMeta?sess.examMeta.shortTitle:(sess.exam?'نتيجة الاختبار':'نتيجة التدريب')
  return `<div class="result"><section class="panel score">
  <div class="scoreRing" style="--p:${den?percent:'0%'}"><bdi>${percent}</bdi></div>
- <h2>النتيجة الموثوقة · ${sess.timedOut?'انتهى الوقت':sess.exam?'نتيجة الاختبار':'نتيجة التدريب'}</h2>
+ <h2>${html(examTitle)}${sess.timedOut?' · انتهى الوقت':''}</h2>
  <p>${right} صحيحة · ${ids.length-right} خاطئة · ${total-ids.length} بلا إجابة</p>
  <p>الدرجة تشمل الأسئلة ذات الشرح الكامل والمفتاح الطبي المراجع فقط.</p>
  ${sess.ids.some(id=>ready(all.get(id))&&!verifiedReady(all.get(id)))?'<div class="notice warn">مطابقة المفتاح خارج المجموعة الموثوقة: '+matched+' من '+provisional.length+' إجابة؛ لا تدخل في النتيجة الموثوقة.</div>':''}
  ${sess.ids.some(id=>!ready(all.get(id)))?'<p>تم استبعاد الأسئلة المعلّقة للمراجعة.</p>':''}
- <div class="row center">${act('setup','جلسة جديدة','primary','Plus')}${allIds.some(id=>sess.picks[id]!==keyOf(all.get(id)))?act('again','راجع أخطاءك','secondary','RotateCcw'):act('retake','إعادة التدريب','secondary','RefreshCcw')}</div></section>
+ <div class="row center">${act('examHub','امتحان تجريبي جديد','primary','GraduationCap')}${allIds.some(id=>sess.picks[id]!==keyOf(all.get(id)))?act('again','راجع أخطاءك','secondary','RotateCcw'):act('retake','إعادة المحاكاة','secondary','RefreshCcw')}${act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')}</div></section>
+ ${domainBreakdownHTML(sess)}
  <section class="panel list"><h2>مراجعة الجلسة</h2>${sess.ids.map((id,i)=>{
    const q=all.get(id),pick=sess.picks[id],ok=solved(id)&&pick===keyOf(q)
    return `<details><summary><bdi>${i+1}</bdi><span dir="auto">${html(q.text)}</span>${icon(!solved(id)?'CircleHelp':ok?'CircleCheck':'CircleX')}</summary>${sourceFigure(q)}${solved(id)?'<p>إجابتك <bdi>'+abc(pick)+'. '+html(q.opts[pick])+'</bdi></p>':''}${ready(q)?'<p>المفتاح <bdi>'+abc(keyOf(q))+'. '+html(q.opts[keyOf(q)])+'</bdi></p>'+feedback(q,solved(id)?pick:null):act('edit:'+id,'مراجعة السؤال','link')}</details>`
@@ -151,6 +171,7 @@ function setup(group='',fixedTopic=''){
  const mine=primary().length>0,demoOn=false
  const sourceSelect=opt('المراجعة الموثوقة فقط (موصى بها)','verified','verified')+opt('كل مفاتيح ملفاتي المتاحة (تدريب مصدر غير مؤكّد)','source','verified')
  modal('جلسة جديدة',`
+ <div class="presetPromo"><div><b>هل تريد محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)؟</b><p class="muted">توزيع موزون بالبلوبرنت الرسمي، وقت حقيقي، واستراحة SNLE المجدولة.</p></div>${act('examHub','افتح مركز الامتحانات','primary','GraduationCap')}</div>
  <div class="modes"><button class="modeBox selected" data-do="mode:free">${icon('BookOpen',23)}<b>تدريب حر</b><span>تصحيح بعد كل سؤال</span></button><button class="modeBox" data-do="mode:exam">${icon('Timer',23)}<b>اختبار بوقت</b><span>النتيجة بعد التسليم</span></button></div>
  <div class="pair"><label>المصدر<select id="sourcePick">${sourceSelect}</select></label><label>الموضوع<select id="topicPick"></select></label></div>
  <label>مجموعة الأسئلة<select id="kindPick">${[['كل الأسئلة ضمن المصدر المختار',''],['مفتاح طبي مراجع','reviewed'],['شرح كل الاختيارات الموثوق','fullreview'],['لم أحلّها','new'],['أخطائي','errors'],['المحفوظات','stars'],['محدّدة للمراجعة','flags']].map(([s,v])=>opt(s,v,group)).join('')}</select></label>

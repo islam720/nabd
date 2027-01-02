@@ -26,12 +26,19 @@ function render(){
  if($('rows'))rows()
  if($('noteRows'))renderNotes()
  if($('caseRows'))renderConditionRows()
- if(sess.exam&&!sess.done&&view!=='quiz')app.insertAdjacentHTML('afterbegin',act('view:quiz','العودة للاختبار <bdi class="timer">'+remaining()+'</bdi>','examBack','Timer'))
+ if(sess.exam&&!sess.done&&view!=='quiz')app.insertAdjacentHTML('afterbegin',act('view:quiz',(sess.onBreak?'استراحة SNLE ':'العودة للاختبار ')+'<bdi class="timer">'+(sess.onBreak?breakRemaining():remaining())+'</bdi>','examBack','Timer'))
  clearInterval(tickId)
  if(sess.exam&&!sess.done){
    tickId=setInterval(()=>{
-    if(Date.now()>=sess.deadline){clearInterval(tickId);finish(true)}
-    else document.querySelectorAll('.timer').forEach(n=>n.textContent=remaining())
+    if(sess.onBreak){
+     if(Date.now()>=sess.breakDeadline){clearInterval(tickId);startNextBlock()}
+     else document.querySelectorAll('.timer').forEach(n=>n.textContent=breakRemaining())
+    }else if(Date.now()>=sess.deadline){
+     clearInterval(tickId)
+     const {block,blocks}=blockBounds()
+     if(blocks>1&&block<blocks-1)enterBreak(true)
+     else finish(true)
+    }else document.querySelectorAll('.timer').forEach(n=>n.textContent=remaining())
    },500)
  }
 }
@@ -42,9 +49,17 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.moreMenuBackdrop')){moreNavOpen=false;return render()}
  const btn=e.target.closest('button[data-do]')
  if(!btn||btn.disabled)return
- if(sess.exam&&!sess.done&&Date.now()>=sess.deadline)return finish(true)
+ if(sess.exam&&!sess.done&&!sess.onBreak&&Date.now()>=sess.deadline){
+  const {block,blocks}=blockBounds()
+  return blocks>1&&block<blocks-1?enterBreak(true):finish(true)
+ }
  const [a,v]=btn.dataset.do.split(':')
  switch(a){
+  case 'examHub':return examHubModal()
+  case 'preset':return startPresetExam(v)
+  case 'enterBreak':return enterBreak(false)
+  case 'startBlock2':return startNextBlock()
+  case 'weakDomain':return practiceWeakDomain(v)
   case 'toggleTheme':applyNabdTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');return render()
   case 'moreNav':moreNavOpen=!moreNavOpen;return render()
   case 'closeMore':moreNavOpen=false;return render()

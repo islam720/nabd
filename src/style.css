@@ -639,4 +639,55 @@ html[data-theme="dark"] .cardMore summary,html[data-theme="dark"] .cardMoreMenu{
   .art{opacity:.25;pointer-events:none}
 }
 
+/* NABD v34: Saudi SNLE & UAE DHA/DOH Mock Exam Simulator, Break Screen & Blueprint Report */
+.mode{flex-wrap:wrap;max-width:100%;row-gap:4px}
+.mode .timer{white-space:nowrap;flex-shrink:0}
+.bannerBtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.bannerBtns .ghost{margin-top:0}
+.presetPromo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#F0F9FF;border:1px solid #BAE6FD;margin-bottom:14px}
+.presetPromo b{display:block;color:var(--navy);font-size:.95rem}
+.presetPromo p{margin-top:3px;font-size:.82rem}
+.presetGroupTitle{margin:16px 0 8px;font-size:1rem;color:var(--navy)}
+.presetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.examPresetCard{padding:14px;border-radius:14px;border:1px solid var(--stroke);background:#F8FAFC;display:flex;flex-direction:column;gap:7px}
+.examPresetCard h3{font-size:1rem;margin:6px 0 0;color:var(--ink)}
+.examMetaLine{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink);line-height:1.5}
+.examMetaLine svg{color:var(--accent);flex-shrink:0}
+.domainChips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0}
+.domainChips span{font-size:.76rem;padding:3px 8px;border-radius:999px;background:#FFFFFF;border:1px solid var(--stroke);color:var(--ink)}
+.domainChips b{color:var(--navy)}
+.examNote{font-size:.8rem;line-height:1.6}
+.examPresetCard .row{margin-top:auto;padding-top:4px}
+.criteriaDetails{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:#FFFFFF}
+.criteriaDetails summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.criteriaTable{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px;margin-top:10px}
+.criteriaTable th,.criteriaTable td{padding:8px 10px;border:1px solid var(--stroke);text-align:right;vertical-align:top;line-height:1.5}
+.criteriaTable th{background:#E2E8F0;color:#0F2942;font-weight:700;white-space:nowrap}
+.breakCard{max-width:740px;width:100%;margin:0 auto;padding:28px 24px;text-align:center;display:grid;gap:14px;overflow:hidden}
+.breakCard>*{min-width:0}
+.breakCard .row button{max-width:100%;white-space:normal;text-align:center}
+.breakCard h1{font-size:1.5rem;color:var(--navy);overflow-wrap:anywhere}
+.breakClock{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:4px auto;padding:12px 24px;border-radius:999px;background:#E0F2FE;color:#0F2942;font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.examVerdict{padding:16px 18px;border-radius:16px;margin-bottom:16px;border:1px solid var(--stroke)}
+.examVerdict.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.examVerdict.no{background:#FFF1F2;border-color:#FECDD3;color:#9F1239}
+.examVerdict strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.examVerdict small{display:block;margin-top:6px;opacity:.88;line-height:1.5}
+.domainReport{display:grid;gap:12px;margin-top:14px}
+.domainRow{display:grid;gap:6px}
+html[data-theme="dark"] .presetPromo,html[data-theme="dark"] .criteriaDetails{background:#0E2138;border-color:#1D4066;color:#E2E8F0}
+html[data-theme="dark"] .examPresetCard{background:#132036;border-color:#243652}
+html[data-theme="dark"] .domainChips span{background:#0D1626;border-color:#243652;color:#CBD5E1}
+html[data-theme="dark"] .criteriaTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .criteriaTable th,html[data-theme="dark"] .criteriaTable td{border-color:#263A59}
+html[data-theme="dark"] .breakClock{background:#0F2942;color:#38BDF8}
+html[data-theme="dark"] .examVerdict.ok{background:#062F24;border-color:#065F46;color:#A7F3D0}
+html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;color:#FDA4AF}
+@media(max-width:700px){
+  .presetGrid{grid-template-columns:1fr}
+  .breakCard{padding:18px 14px}
+  .breakCard h1{font-size:1.25rem}
+  .breakCard .metrics{margin:8px 0;gap:8px}
+}
+
 

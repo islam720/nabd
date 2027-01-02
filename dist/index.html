@@ -651,6 +651,57 @@ html[data-theme="dark"] .cardMore summary,html[data-theme="dark"] .cardMoreMenu{
   .art{opacity:.25;pointer-events:none}
 }
 
+/* NABD v34: Saudi SNLE & UAE DHA/DOH Mock Exam Simulator, Break Screen & Blueprint Report */
+.mode{flex-wrap:wrap;max-width:100%;row-gap:4px}
+.mode .timer{white-space:nowrap;flex-shrink:0}
+.bannerBtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.bannerBtns .ghost{margin-top:0}
+.presetPromo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#F0F9FF;border:1px solid #BAE6FD;margin-bottom:14px}
+.presetPromo b{display:block;color:var(--navy);font-size:.95rem}
+.presetPromo p{margin-top:3px;font-size:.82rem}
+.presetGroupTitle{margin:16px 0 8px;font-size:1rem;color:var(--navy)}
+.presetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.examPresetCard{padding:14px;border-radius:14px;border:1px solid var(--stroke);background:#F8FAFC;display:flex;flex-direction:column;gap:7px}
+.examPresetCard h3{font-size:1rem;margin:6px 0 0;color:var(--ink)}
+.examMetaLine{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink);line-height:1.5}
+.examMetaLine svg{color:var(--accent);flex-shrink:0}
+.domainChips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0}
+.domainChips span{font-size:.76rem;padding:3px 8px;border-radius:999px;background:#FFFFFF;border:1px solid var(--stroke);color:var(--ink)}
+.domainChips b{color:var(--navy)}
+.examNote{font-size:.8rem;line-height:1.6}
+.examPresetCard .row{margin-top:auto;padding-top:4px}
+.criteriaDetails{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:#FFFFFF}
+.criteriaDetails summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.criteriaTable{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px;margin-top:10px}
+.criteriaTable th,.criteriaTable td{padding:8px 10px;border:1px solid var(--stroke);text-align:right;vertical-align:top;line-height:1.5}
+.criteriaTable th{background:#E2E8F0;color:#0F2942;font-weight:700;white-space:nowrap}
+.breakCard{max-width:740px;width:100%;margin:0 auto;padding:28px 24px;text-align:center;display:grid;gap:14px;overflow:hidden}
+.breakCard>*{min-width:0}
+.breakCard .row button{max-width:100%;white-space:normal;text-align:center}
+.breakCard h1{font-size:1.5rem;color:var(--navy);overflow-wrap:anywhere}
+.breakClock{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:4px auto;padding:12px 24px;border-radius:999px;background:#E0F2FE;color:#0F2942;font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.examVerdict{padding:16px 18px;border-radius:16px;margin-bottom:16px;border:1px solid var(--stroke)}
+.examVerdict.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.examVerdict.no{background:#FFF1F2;border-color:#FECDD3;color:#9F1239}
+.examVerdict strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.examVerdict small{display:block;margin-top:6px;opacity:.88;line-height:1.5}
+.domainReport{display:grid;gap:12px;margin-top:14px}
+.domainRow{display:grid;gap:6px}
+html[data-theme="dark"] .presetPromo,html[data-theme="dark"] .criteriaDetails{background:#0E2138;border-color:#1D4066;color:#E2E8F0}
+html[data-theme="dark"] .examPresetCard{background:#132036;border-color:#243652}
+html[data-theme="dark"] .domainChips span{background:#0D1626;border-color:#243652;color:#CBD5E1}
+html[data-theme="dark"] .criteriaTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .criteriaTable th,html[data-theme="dark"] .criteriaTable td{border-color:#263A59}
+html[data-theme="dark"] .breakClock{background:#0F2942;color:#38BDF8}
+html[data-theme="dark"] .examVerdict.ok{background:#062F24;border-color:#065F46;color:#A7F3D0}
+html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;color:#FDA4AF}
+@media(max-width:700px){
+  .presetGrid{grid-template-columns:1fr}
+  .breakCard{padding:18px 14px}
+  .breakCard h1{font-size:1.25rem}
+  .breakCard .metrics{margin:8px 0;gap:8px}
+}
+
 
 </style>
 </head>
@@ -888,12 +939,12 @@ function save({questions=[],records=[],remove=[],materials=[],session=true,meta=
 }
 function modify(q,changes){let r=stats[q.id]={...state(q),id:q.id,...changes};save({records:[r],session:false})}
 function record(q,i){let r=state(q);stats[q.id]={...r,id:q.id,last:i,tries:(r.tries||0)+1,at:Date.now()};return stats[q.id]}
-function buildSession(list,minutes=0){
- return {ids:list.map(q=>q.id),pos:0,exam:minutes>0,deadline:minutes>0?Date.now()+minutes*60000:null,picks:{},seen:{},done:false,page:0}
+function buildSession(list,minutes=0,examMeta=null){
+ return {ids:list.map(q=>q.id),pos:0,exam:minutes>0,examMeta,block:0,onBreak:false,breakDeadline:null,deadline:minutes>0?Date.now()+minutes*60000:null,picks:{},seen:{},done:false,page:0}
 }
-function newSession(list,minutes=0){
+function newSession(list,minutes=0,examMeta=null){
  if(!list.length)return toast('لا توجد أسئلة جاهزة في هذه المجموعة.')
- sess=buildSession(list,minutes);save();view='quiz';close();render();window.scrollTo(0,0)
+ sess=buildSession(list,minutes,examMeta);save();view='quiz';close();render();window.scrollTo(0,0)
 }
 function toggleSide(id,what){
  const q=all.get(id)
@@ -1140,30 +1191,297 @@ function sourceFigure(q){
  return `<figure class="questionFigure"><figcaption><strong>${html(f.kind||'شكل أصلي')} · من المصدر · صفحة ${html(f.page||'—')}</strong><span>اضغط الصورة لتكبيرها</span></figcaption><a class="figureLink" href="${html(path)}" target="_blank" rel="noopener noreferrer" aria-label="تكبير الصورة الأصلية"><img src="${html(path)}" alt="صورة السؤال الأصلية من صفحة ${html(f.page||'—')}" loading="eager"></a>${q.figureBlocked?'<p class="muted">ارتباط الصورة أو صحة السؤال يحتاج مراجعة.</p>':''}</figure>`
 }
 
+// Official Saudi (SCFHS SNLE) & UAE (DHA / DOH-HAAD) Licensing Exam Simulator
+const SNLE_DOMAINS=[
+ {id:'adult',label:'تمريض البالغين (Adult Nursing)',weight:40,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الطوارئ والعناية الحرجة','الجراحة والجروح والحروق','الجهاز التنفسي','الصحة النفسية','الغدد الصماء والسكر','الأورام والمناعة','غازات الدم وتوازن الحمض والقاعدة (ABG)','القلب والأوعية والدم','الأعصاب والعظام والحواس']},
+ {id:'maternal_child',label:'الأمومة والطفولة (Maternal-Child)',weight:30,topics:['الأمومة والولادة','تمريض الأطفال وحديثي الولادة']},
+ {id:'fundamentals',label:'أساسيات التمريض والأدوية والعدوى (Fundamentals)',weight:20,topics:['الأساسيات وسلامة المريض','الأدوية والحسابات','مكافحة العدوى والصحة العامة']},
+ {id:'management',label:'الإدارة والقيادة والأخلاقيات (Management & Leadership)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const DHA_DOMAINS=[
+ {id:'adult_medsurg',label:'البالغين الباطني والجراحي (Adult Med-Surg)',weight:30,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الجراحة والجروح والحروق','الجهاز التنفسي','الغدد الصماء والسكر','الأورام والمناعة','القلب والأوعية والدم','الأعصاب والعظام والحواس','الصحة النفسية']},
+ {id:'critical',label:'الطوارئ والعناية الحرجة وABG (Critical & Emergency)',weight:20,topics:['الطوارئ والعناية الحرجة','غازات الدم وتوازن الحمض والقاعدة (ABG)']},
+ {id:'maternal',label:'الأمومة والولادة (Maternal & Newborn)',weight:15,topics:['الأمومة والولادة']},
+ {id:'peds',label:'تمريض الأطفال (Pediatric Nursing)',weight:15,topics:['تمريض الأطفال وحديثي الولادة']},
+ {id:'pharm_fund',label:'الأدوية والأساسيات والعدوى (Pharmacology & Safety)',weight:10,topics:['الأدوية والحسابات','الأساسيات وسلامة المريض','مكافحة العدوى والصحة العامة']},
+ {id:'ethics_mgmt',label:'الإدارة والأخلاقيات (Leadership & Governance)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const DOH_DOMAINS=[
+ {id:'adult_medsurg',label:'البالغين الباطني والجراحي (Adult Med-Surg)',weight:30,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الجراحة والجروح والحروق','الجهاز التنفسي','الغدد الصماء والسكر','الأورام والمناعة','القلب والأوعية والدم','الأعصاب والعظام والحواس','الصحة النفسية']},
+ {id:'critical',label:'الطوارئ والعناية الحرجة وABG (Critical Care)',weight:20,topics:['الطوارئ والعناية الحرجة','غازات الدم وتوازن الحمض والقاعدة (ABG)']},
+ {id:'maternal_child',label:'الأمومة والطفولة (Maternal & Pediatric)',weight:25,topics:['الأمومة والولادة','تمريض الأطفال وحديثي الولادة']},
+ {id:'pharm_fund',label:'الأدوية والأساسيات والعدوى (Pharmacology & Fundamentals)',weight:15,topics:['الأدوية والحسابات','الأساسيات وسلامة المريض','مكافحة العدوى والصحة العامة']},
+ {id:'ethics_mgmt',label:'الإدارة والأخلاقيات (Professional Practice)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const EXAM_PRESETS=[
+ {
+  id:'snle-full',country:'SA',badge:'السعودية · SCFHS',
+  title:'SNLE الكامل — محاكاة رسمية (جزآن)',
+  shortTitle:'SNLE السعودية (200 سؤال)',
+  code:'SNLE · SCFHS',
+  total:200,blocks:2,blockSize:100,blockMinutes:120,breakMinutes:30,
+  passPercent:50,scaledPass:500,scaledMin:200,scaledMax:800,
+  passLabel:'500 / 800 (مقياس سيكومتري رسمي)',
+  timingLabel:'200 سؤال · جزآن × 120 دقيقة + استراحة 30 دقيقة (~72 ثانية/سؤال)',
+  sourceNote:'مطابق لدليل المتقدم الرسمي لاختبار رخصة التمريض السعودي (SCFHS SNLE): 4 محاور (±5%)، ودرجة النجاح 500 على مقياس 200–800، مع إمكانية وجود حتى 10% أسئلة تجريبية غير محسوبة في الاختبار الحقيقي.',
+  domains:SNLE_DOMAINS
+ },
+ {
+  id:'snle-half',country:'SA',badge:'السعودية · SCFHS',
+  title:'SNLE بلوك واحد — محاكاة مركّزة',
+  shortTitle:'SNLE بلوك واحد (100 سؤال)',
+  code:'SNLE Block · SCFHS',
+  total:100,blocks:1,blockSize:100,blockMinutes:120,breakMinutes:0,
+  passPercent:50,scaledPass:500,scaledMin:200,scaledMax:800,
+  passLabel:'500 / 800 (نفس توقيت البلوك الرسمي)',
+  timingLabel:'100 سؤال · 120 دقيقة متصلة (نفس إيقاع البلوك الأول في SNLE)',
+  sourceNote:'مثالي للتدريب اليومي بنفس أوزان البلوبرنت السعودي الرسمي (40% بالغين · 30% أمومة وطفولة · 20% أساسيات · 10% إدارة وقيادة) وبنفس الزمن لكل سؤال.',
+  domains:SNLE_DOMAINS
+ },
+ {
+  id:'dha-rn',country:'AE',badge:'الإمارات · DHA دبي',
+  title:'DHA دبي — Registered Nurse',
+  shortTitle:'DHA دبي (150 سؤال)',
+  code:'DHA · RNT0312',
+  total:150,blocks:1,blockSize:150,blockMinutes:180,breakMinutes:0,
+  passPercent:50,safeTarget:60,scaledPass:null,
+  passLabel:'50% رسمي (هدف أمان تدريبي 60%+)',
+  timingLabel:'150 سؤال · 180 دقيقة متصلة (~72 ثانية/سؤال)',
+  sourceNote:'مطابق لدليل DHA CBT الرسمي للممرض المسجل (RNT0312): 150 سؤالًا في 3 ساعات ودرجة النجاح الرسمية 50% (تُعرض رسميًا كـ PASS/FAIL).',
+  domains:DHA_DOMAINS
+ },
+ {
+  id:'doh-rn',country:'AE',badge:'الإمارات · DOH أبوظبي',
+  title:'DOH / HAAD أبوظبي — Pearson VUE',
+  shortTitle:'DOH أبوظبي (150 سؤال)',
+  code:'DOH / HAAD · RN',
+  total:150,blocks:1,blockSize:150,blockMinutes:180,breakMinutes:0,
+  passPercent:60,scaledPass:null,
+  passLabel:'Pass/Fail (عتبة أمان تدريبية 60%)',
+  timingLabel:'150 سؤال · 180 دقيقة متصلة (تركيز حالات سريرية وأدوية)',
+  sourceNote:'محاكاة لاختبار دائرة الصحة بأبوظبي (DOH / HAAD سابقًا عبر Pearson VUE): 150 سؤالًا في 3 ساعات، مع ملاحظة أن DOH لا تنشر نسبة نجاح ثابتة وتعلن النتيجة Pass/Fail فقط.',
+  domains:DOH_DOMAINS
+ },
+ {
+  id:'quick-shift',country:'QUICK',badge:'تدريب سريع',
+  title:'وضع الشيفت السريع (Quick Shift)',
+  shortTitle:'شيفت سريع (5 أسئلة)',
+  code:'Quick Shift',
+  total:5,blocks:1,blockSize:5,blockMinutes:5,breakMinutes:0,
+  passPercent:60,scaledPass:null,
+  passLabel:'60% (3/5 فأكثر)',
+  timingLabel:'5 أسئلة موثّقة · 5 دقائق (مناسب للاستراحات السريعة)',
+  sourceNote:'جلسة سريعة ومكثفة من الأسئلة الموثّقة فقط للمراجعة أثناء المناوبة أو المواصلات.',
+  domains:SNLE_DOMAINS
+ }
+];
+const getPreset=id=>EXAM_PRESETS.find(p=>p.id===id)||null;
+function shuffleList(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function domainOfQuestion(q,domains){
+ if(!q||!Array.isArray(domains))return null;
+ return domains.find(d=>d.topics.includes(q.topic))||domains[0]||null;
+}
+function selectBlueprintQuestions(preset){
+ const eligible=primary().filter(verifiedReady);
+ const used=new Set(), picked=[], summary=[];
+ const totalWanted=Math.min(preset.total,eligible.length);
+ let allocated=0;
+ const targets=preset.domains.map((d,idx)=>{
+  const t=idx===preset.domains.length-1?Math.max(0,totalWanted-allocated):Math.round(totalWanted*d.weight/100);
+  allocated+=t;
+  return {domain:d,target:t};
+ });
+ for(const {domain,target} of targets){
+  const pool=shuffleList(eligible.filter(q=>!used.has(q.id)&&domain.topics.includes(q.topic)));
+  const take=pool.slice(0,target);
+  for(const q of take){used.add(q.id);picked.push(q)}
+  summary.push({id:domain.id,label:domain.label,weight:domain.weight,target,actual:take.length,available:pool.length});
+ }
+ if(picked.length<totalWanted){
+  const extra=shuffleList(eligible.filter(q=>!used.has(q.id))).slice(0,totalWanted-picked.length);
+  for(const q of extra){used.add(q.id);picked.push(q)}
+ }
+ return {questions:shuffleList(picked),summary,totalEligible:eligible.length};
+}
+function startPresetExam(presetId){
+ const preset=getPreset(presetId);
+ if(!preset)return;
+ const {questions,summary}=selectBlueprintQuestions(preset);
+ if(!questions.length)return toast('لا توجد أسئلة موثّقة متاحة لبدء المحاكاة.');
+ const actualBlocks=preset.blocks>1&&questions.length>preset.blockSize?preset.blocks:1;
+ const meta={
+  id:preset.id,country:preset.country,badge:preset.badge,title:preset.title,shortTitle:preset.shortTitle,code:preset.code,
+  passPercent:preset.passPercent,safeTarget:preset.safeTarget||null,scaledPass:preset.scaledPass,
+  scaledMin:preset.scaledMin||200,scaledMax:preset.scaledMax||800,passLabel:preset.passLabel,
+  blocks:actualBlocks,blockSize:actualBlocks>1?Math.ceil(questions.length/actualBlocks):questions.length,
+  blockMinutes:preset.blockMinutes,breakMinutes:preset.breakMinutes,
+  domains:preset.domains.map(d=>({id:d.id,label:d.label,weight:d.weight,topics:d.topics})),
+  blueprintSummary:summary
+ };
+ sess=buildSession(questions,preset.blockMinutes,meta);
+ save();view='quiz';close();render();window.scrollTo(0,0);
+ toast('بدأت محاكاة '+preset.shortTitle+' · '+questions.length+' سؤال موثّق');
+}
+function blockBounds(s=sess){
+ const len=s?.ids?.length||0;
+ if(!s?.examMeta||!(s.examMeta.blocks>1))return {start:0,end:len,block:0,blocks:1};
+ const b=Math.min(s.block||0,s.examMeta.blocks-1);
+ const size=s.examMeta.blockSize||Math.ceil(len/s.examMeta.blocks);
+ const start=b*size;
+ const end=b===s.examMeta.blocks-1?len:Math.min(len,start+size);
+ return {start,end,block:b,blocks:s.examMeta.blocks};
+}
+function activeBlockIds(s=sess){
+ const {start,end}=blockBounds(s);
+ return (s?.ids||[]).slice(start,end);
+}
+function enterBreak(timedOut=false){
+ if(!sess||sess.done||sess.onBreak)return;
+ const m=sess.examMeta;
+ if(!m||!(m.blocks>1)||(sess.block||0)>=m.blocks-1)return finish(timedOut);
+ sess.onBreak=true;
+ sess.block1TimedOut=timedOut;
+ sess.breakDeadline=Date.now()+(m.breakMinutes||30)*60000;
+ save();close();render();window.scrollTo(0,0);
+}
+function startNextBlock(){
+ if(!sess||!sess.onBreak||!sess.examMeta)return;
+ const m=sess.examMeta;
+ sess.onBreak=false;
+ sess.breakDeadline=null;
+ sess.block=(sess.block||0)+1;
+ const {start}=blockBounds(sess);
+ sess.pos=start;
+ sess.deadline=Date.now()+(m.blockMinutes||120)*60000;
+ save();close();render();window.scrollTo(0,0);
+ toast('بدأ الجزء '+(sess.block+1)+' من '+m.blocks+' · '+m.blockMinutes+' دقيقة');
+}
+function breakRemaining(){
+ const sec=Math.max(0,Math.ceil(((sess?.breakDeadline||0)-Date.now())/1000));
+ return Math.floor(sec/60).toString().padStart(2,'0')+':'+(sec%60).toString().padStart(2,'0');
+}
+function breakScreen(){
+ const m=sess.examMeta, b1Ids=sess.ids.slice(0,m.blockSize), b1Ans=b1Ids.filter(id=>sess.picks[id]!=null).length;
+ return `<section class="panel breakCard">
+  ${badge('استراحة مجدولة · '+m.code,'blue')}
+  <h1>استراحة بين الجزأين (SNLE)</h1>
+  <p class="muted">${sess.block1TimedOut?'انتهى وقت الجزء الأول تلقائيًا وتم حفظ إجاباتك.':'أنهيت الجزء الأول بنجاح وتم قفل إجاباته تمامًا مثل نظام برومترك الرسمي.'}</p>
+  <div class="breakClock" aria-live="polite">${icon('Timer',22)} <bdi class="timer">${breakRemaining()}</bdi></div>
+  <div class="metrics"><div>أجبت في الجزء الأول<bdi>${b1Ans} / ${b1Ids.length}</bdi></div><div>المتبقي في الجزء الثاني<bdi>${sess.ids.length-b1Ids.length} سؤال</bdi></div><div>مدة الجزء الثاني<bdi>${m.blockMinutes} دقيقة</bdi></div><div>نوع الأسئلة<bdi>موثّقة 100%</bdi></div></div>
+  <div class="notice"><span>في اختبار SNLE الرسمي لدى SCFHS، لديك استراحة اختيارية حتى 30 دقيقة بين البلوك الأول والثاني، ولا يمكن الرجوع لأسئلة البلوك الأول بعد إنهائه. يمكنك بدء الجزء الثاني في أي لحظة.</span></div>
+  <div class="row center">${act('startBlock2','ابدأ الجزء الثاني الآن (الأسئلة '+(m.blockSize+1)+'–'+sess.ids.length+')','primary','Play')}${act('submit','إنهاء الاختبار وعرض النتيجة الآن','secondary','CircleStop')}</div>
+ </section>`;
+}
+function examHubModal(){
+ const vrCount=primary().filter(verifiedReady).length;
+ const card=p=>{
+  const avail=Math.min(p.total,vrCount);
+  const domainsList=p.domains.map(d=>`<span>${html(d.label.split(' (')[0])} <b>${d.weight}%</b></span>`).join('');
+  return `<article class="examPresetCard">
+   <div class="spread"><div>${badge(p.badge,p.country==='SA'?'':'blue')} <h3>${html(p.title)}</h3></div><span class="muted"><bdi>${avail} سؤال</bdi></span></div>
+   <p class="examMetaLine">${icon('Timer',15)} ${html(p.timingLabel)}</p>
+   <p class="examMetaLine">${icon('CircleCheck',15)} درجة النجاح: <b>${html(p.passLabel)}</b></p>
+   <div class="domainChips">${domainsList}</div>
+   <p class="muted examNote">${html(p.sourceNote)}</p>
+   <div class="row">${act('preset:'+p.id,'ابدأ المحاكاة الآن','primary','Play',avail?'':'disabled')}</div>
+  </article>`;
+ };
+ const compareTable=`<details class="criteriaDetails"><summary>مقارنة المعايير الرسمية: السعودية (SCFHS SNLE) مقابل الإمارات (DHA · DOH)</summary>
+  <div class="labScroll" dir="rtl"><table class="criteriaTable"><thead><tr><th>المعيار</th><th>السعودية (SCFHS SNLE)</th><th>دبي (DHA · RNT0312)</th><th>أبوظبي (DOH / HAAD)</th></tr></thead><tbody>
+   <tr><td><b>عدد الأسئلة</b></td><td>200 MCQ (حتى 10% تجريبية)</td><td>150 MCQ</td><td>150 MCQ</td></tr>
+   <tr><td><b>الوقت والنظام</b></td><td>جزآن × 100 سؤال (120 د لكل جزء + 30 د استراحة)</td><td>جلسة متصلة 180 دقيقة (3 ساعات)</td><td>جلسة متصلة 180 دقيقة (3 ساعات)</td></tr>
+   <tr><td><b>الزمن لكل سؤال</b></td><td>~72 ثانية</td><td>~72 ثانية</td><td>~72 ثانية</td></tr>
+   <tr><td><b>درجة النجاح</b></td><td>500 على مقياس 200–800 (سيكومتري)</td><td>50% رسمي (يُنصح بـ 60%+ للتدريب)</td><td>Pass/Fail غير منشورة (يُنصح بـ 60%+)</td></tr>
+   <tr><td><b>المحاور الرسمية (Blueprint)</b></td><td>بالغين 40% · أمومة وطفولة 30% · أساسيات 20% · إدارة وقيادة 10% (±5%)</td><td>بالغين 30% · حرجة وطوارئ 20% · أمومة 15% · أطفال 15% · أدوية 10% · إدارة 10%</td><td>سيناريوهات سريرية مركّبة: بالغين 30% · حرجة 20% · أمومة وطفولة 25% · أدوية 15% · إدارة 10%</td></tr>
+   <tr><td><b>المحاولات والجهة</b></td><td>Prometric · حتى 4 محاولات سنويًا</td><td>Prometric · حتى 3 محاولات في الإمارات</td><td>Pearson VUE · حتى 3 محاولات في الإمارات</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="margin-top:8px">المصادر المرجعية: دليل المتقدم الرسمي لاختبار SNLE (هيئة التخصصات الصحية SCFHS)، ودليل التقييم الإلكتروني الرسمي لهيئة الصحة بدبي (DHA CBT Guideline)، ودليل Pearson VUE لدائرة الصحة بأبوظبي (DOH).</p>
+ </details>`;
+ modal('الامتحانات التجريبية الرسمية (السعودية والإمارات)',`
+  <div class="notice"><span>تُسحب أسئلة المحاكاة <b>حصريًا من البنك الموثّق المشروح (${vrCount} سؤالًا)</b> بدون أي أسئلة معلّقة أو مشوّهة، وبدون إظهار الإجابات أثناء الحل حتى التسليم النهائي.</span></div>
+  ${compareTable}
+  <h3 class="presetGroupTitle">🇸🇦 امتحانات السعودية — هيئة التخصصات الصحية (SCFHS · SNLE)</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='SA').map(card).join('')}</div>
+  <h3 class="presetGroupTitle">🇦🇪 امتحانات الإمارات — دبي (DHA) وأبوظبي (DOH / HAAD)</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='AE').map(card).join('')}</div>
+  <h3 class="presetGroupTitle">⚡ تدريب سريع بين المناوبات</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='QUICK').map(card).join('')}</div>
+ `,act('close','إغلاق')+act('setup','إعداد جلسة مخصّصة','secondary','SlidersHorizontal'),true);
+}
+function domainBreakdownHTML(s){
+ const m=s?.examMeta;
+ const domains=m?.domains||SNLE_DOMAINS;
+ const verifiedIds=(s?.ids||[]).filter(id=>verifiedReady(all.get(id)));
+ if(!verifiedIds.length)return '';
+ const rows=domains.map(d=>{
+  const dIds=verifiedIds.filter(id=>d.topics.includes(all.get(id)?.topic));
+  if(!dIds.length)return null;
+  const right=dIds.filter(id=>s.seen[id]&&s.picks[id]===keyOf(all.get(id))).length;
+  const pct=Math.round(right/dIds.length*100);
+  return {id:d.id,label:d.label,weight:d.weight,total:dIds.length,right,pct,topics:d.topics};
+ }).filter(Boolean);
+ if(!rows.length)return '';
+ const weakest=[...rows].sort((a,b)=>a.pct-b.pct)[0];
+ const overallRight=verifiedIds.filter(id=>s.seen[id]&&s.picks[id]===keyOf(all.get(id))).length;
+ const overallPct=Math.round(overallRight/verifiedIds.length*100);
+ let statusBanner='';
+ if(m){
+  if(m.scaledPass){
+   const scaled=Math.round(m.scaledMin+(overallRight/verifiedIds.length)*(m.scaledMax-m.scaledMin));
+   const passed=scaled>=m.scaledPass;
+   statusBanner=`<div class="examVerdict ${passed?'ok':'no'}"><strong>${passed?'اجتياز تقديري لمعيار SNLE':'دون عتبة النجاح التقديرية لـ SNLE'}</strong><p>الدرجة التقديرية على مقياس SNLE: <bdi><b>${scaled} / ${m.scaledMax}</b></bdi> (عتبة النجاح الرسمية: <bdi>${m.scaledPass}</bdi> · نسبتك الخام: <bdi>${overallPct}%</bdi>)</p><small>ملاحظة شفافة: درجة SNLE الفعلية لدى SCFHS تخضع للمعادلة السيكومترية ووزن الأسئلة التجريبية؛ هذا المقياس للتقريب التدريبي فقط.</small></div>`;
+  }else{
+   const passed=overallPct>=m.passPercent;
+   const safeOk=!m.safeTarget||overallPct>=m.safeTarget;
+   statusBanner=`<div class="examVerdict ${passed?'ok':'no'}"><strong>${passed?(safeOk?'اجتياز قوي لمعيار '+m.code:'اجتياز الحد الأدنى لـ '+m.code+' (استهدف '+m.safeTarget+'%+ للأمان)'):'دون عتبة الاجتياز لمعيار '+m.code}</strong><p>نتيجتك: <bdi><b>${overallPct}%</b></bdi> · المعيار: <bdi>${html(m.passLabel)}</bdi></p></div>`;
+  }
+ }
+ return `${statusBanner}<section class="panel list">
+  <div class="spread wrap"><div><h2>تقرير الأداء حسب محاور الامتحان (Blueprint)</h2><p class="muted">${m?html(m.title):'توزيع أدائك على المحاور الأربعة الأساسية'}</p></div>${weakest?act('weakDomain:'+weakest.id,'تدرّب على أضعف محور ('+weakest.pct+'%)','primary','Target'):''}</div>
+  <div class="domainReport">${rows.map(r=>`<div class="domainRow"><div class="spread"><b>${html(r.label)}</b><span class="muted"><bdi>${r.right} / ${r.total} (${r.pct}%)</bdi>${m?' · وزن البلوبرنت '+r.weight+'%':''}</span></div><div class="progress"><div style="width:${r.pct}%;background:${r.pct>=70?'var(--emerald)':r.pct>=50?'var(--accent)':'var(--red)'}"></div></div></div>`).join('')}</div>
+ </section>`;
+}
+function practiceWeakDomain(domainId){
+ const domains=sess?.examMeta?.domains||SNLE_DOMAINS;
+ const d=domains.find(x=>x.id===domainId);
+ if(!d)return;
+ const pool=shuffleList(primary().filter(q=>verifiedReady(q)&&d.topics.includes(q.topic)));
+ if(!pool.length)return toast('لا توجد أسئلة موثّقة إضافية في هذا المحور حاليًا.');
+ newSession(pool.slice(0,25),0);
+ toast('بدأت جلسة مركّزة على محور: '+d.label);
+}
+
 function banner(){
- let title=sess.exam?'اختبار بوقت':'تدريب حر'
+ const m=sess.examMeta
+ let title=m?m.shortTitle+(m.blocks>1?' · جزء '+((sess.block||0)+1)+'/'+m.blocks:''):(sess.exam?'اختبار بوقت':'تدريب حر')
  return `<section class="banner">${$('hero-art').innerHTML}<div class="bannerInner">
- <div class="mode">${icon(sess.exam?'Timer':'BookOpen',17)} ${title}${sess.exam&&!sess.done?' <bdi class="timer">'+remaining()+'</bdi>':''}</div>
+ <div class="mode">${icon(sess.exam?'Timer':'BookOpen',17)} ${html(title)}${sess.exam&&!sess.done&&!sess.onBreak?' <bdi class="timer">'+remaining()+'</bdi>':''}</div>
  <h1>برومترك التمريض</h1>
  <p>${sess.ids.some(id=>!verifiedReady(all.get(id)))?'جلسة تشمل مفاتيح مصدرية أو معدّلة؛ النتيجة الموثوقة منفصلة عنها.':'جلسة موثوقة · شرح كل الاختيارات'}</p>
- ${act('setup','جلسة جديدة','ghost','SlidersHorizontal')}
+ <div class="bannerBtns">${act('examHub','امتحانات السعودية والإمارات','ghost','GraduationCap')}${act('setup','جلسة مخصّصة','ghost','SlidersHorizontal')}</div>
  </div>${act('grid','الأسئلة','phoneGrid','LayoutGrid')}</section>`
 }
-const doneCount=()=>sess.ids.filter(id=>ready(all.get(id))&&(sess.exam?sess.picks[id]!=null:sess.seen[id])).length
+const doneCount=()=>{const ids=activeBlockIds();return ids.filter(id=>ready(all.get(id))&&(sess.exam?sess.picks[id]!=null:sess.seen[id])).length}
 const solved=id=>sess.seen[id]&&ready(all.get(id))
 function mapPanel(){
- let count=doneCount(),ids=sess.ids,start=Math.floor(sess.pos/30)*30
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const ids=sess.ids.slice(bStart,bEnd), relPos=Math.max(0,sess.pos-bStart), count=doneCount(), pageStart=Math.floor(relPos/30)*30
+ const isMidBlock=blocks>1&&block<blocks-1
  return `<section class="panel mapbox">
- <div class="spread"><h3>خريطة الأسئلة</h3><span class="count"><bdi>${count} / ${ids.length}</bdi></span></div>
- <div class="progress"><div style="width:${count/ids.length*100}%"></div></div>
- <div class="map">${ids.slice(start,start+30).map((id,i)=>{
-   let q=all.get(id),style= !ready(q)?'held':solved(id)?(sess.picks[id]===keyOf(q)?'right':'wrong'):sess.exam&&sess.picks[id]!=null?'chosen':''
-   let now=(i+start)===sess.pos
-   return act('goto:'+ (i+start),i+start+1,'num '+style+(now?' current':'')+(state(q).flag?' flagged':''),'','aria-label="السؤال '+(i+start+1)+'" '+(now?'aria-current="step"':''))
+ <div class="spread"><h3>خريطة الأسئلة${blocks>1?' · الجزء '+(block+1)+' من '+blocks:''}</h3><span class="count"><bdi>${count} / ${ids.length}</bdi></span></div>
+ <div class="progress"><div style="width:${ids.length?count/ids.length*100:0}%"></div></div>
+ <div class="map">${ids.slice(pageStart,pageStart+30).map((id,i)=>{
+   const absIdx=bStart+pageStart+i, q=all.get(id), style=!ready(q)?'held':solved(id)?(sess.picks[id]===keyOf(q)?'right':'wrong'):sess.exam&&sess.picks[id]!=null?'chosen':''
+   const now=absIdx===sess.pos
+   return act('goto:'+absIdx,absIdx+1,'num '+style+(now?' current':'')+(state(q).flag?' flagged':''),'','aria-label="السؤال '+(absIdx+1)+'" '+(now?'aria-current="step"':''))
  }).join('')}</div>
- ${ids.length>30?`<div class="spread">${start>0?act('goto:'+(start-1),'السابق','link'):'<span></span>'}<bdi class="muted">${start+1} – ${Math.min(ids.length,start+30)}</bdi>${ids.length>start+30?act('goto:'+(start+30),'التالي','link'):'<span></span>'}</div>`:''}
+ ${ids.length>30?`<div class="spread">${pageStart>0?act('goto:'+(bStart+pageStart-1),'السابق','link'):'<span></span>'}<bdi class="muted">${bStart+pageStart+1} – ${bStart+Math.min(ids.length,pageStart+30)}</bdi>${ids.length>pageStart+30?act('goto:'+(bStart+pageStart+30),'التالي','link'):'<span></span>'}</div>`:''}
  <div class="legend">${sess.exam?'<span class="blueDot">تمت الإجابة</span>':'<span class="goodDot">صحيحة</span><span class="redDot">خاطئة</span>'}<span class="emptyDot">بلا إجابة</span></div>
- ${act('finish','إنهاء '+(sess.exam?'الاختبار':'الجلسة'),'secondary full','CircleStop')}
+ ${act('finish',isMidBlock?'إنهاء الجزء الأول وبدء الاستراحة':'إنهاء '+(sess.exam?'الاختبار':'الجلسة'),'secondary full','CircleStop')}
  </section>`
 }
 function remaining(){
@@ -1193,20 +1511,23 @@ function highlightStem(text){
 }
 function quiz(){
  if(sess.done&&sess.ids.length)return results()
- if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر مجموعة أسئلة من ملفاتك أو راجع الإجابات المعلّقة في البنك.',act('setup','جلسة جديدة','primary','SlidersHorizontal')+act('view:bank','بنك الأسئلة')+act('add','إضافة PDF','secondary','FileUp'))+'</section>'
- const i=sess.pos,id=sess.ids[i],q=all.get(id),st=state(q),seen=solved(id),choice=sess.picks[id],key=keyOf(q),len=sess.ids.length
- const isLast=i===len-1
- const missing=sess.ids.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
- const nextText=(!missing&&isLast)?(sess.exam?'تسليم الاختبار':'عرض النتيجة'):isLast?(missing===id?(sess.exam?'تسليم الاختبار':'إنهاء الجلسة'):'مراجعة المتبقي'):'السؤال التالي'
+ if(sess.onBreak&&sess.examMeta)return breakScreen()
+ if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)، أو ابدأ جلسة مخصّصة.',act('examHub','امتحانات السعودية والإمارات','primary','GraduationCap')+act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')+act('view:bank','بنك الأسئلة'))+'</section>'
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const i=Math.max(bStart,Math.min(sess.pos,bEnd-1)), id=sess.ids[i], q=all.get(id), st=state(q), seen=solved(id), choice=sess.picks[id], key=keyOf(q), len=sess.ids.length
+ const blockIds=sess.ids.slice(bStart,bEnd), isLast=i===bEnd-1, isMidBlock=blocks>1&&block<blocks-1
+ const missing=blockIds.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+ const finishLabel=isMidBlock?'إنهاء الجزء 1 وبدء الاستراحة':(sess.exam?'تسليم الاختبار':'عرض النتيجة')
+ const nextText=(!missing&&isLast)?finishLabel:isLast?(missing===id?finishLabel:'مراجعة المتبقي'):'السؤال التالي'
  return `<div class="layout">
- <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${len}</bdi></summary>${mapPanel()}</details></aside>
+ <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${blockIds.length}</bdi></summary>${mapPanel()}</details></aside>
  <div class="stage">
  <article class="panel quiz">
  <div class="qtop spread">
- <div class="qtitle"><h2>السؤال <b>${i+1}</b> <span>من ${len}</span></h2>${badge(q.topic)}</div>
+ <div class="qtitle"><h2>السؤال <b>${i+1}</b> <span>من ${len}${blocks>1?' · جزء '+(block+1)+'/'+blocks:''}</span></h2>${badge(q.topic)}</div>
  <div class="group">${ib('Flag','flag:'+id,st.flag?'إلغاء علامة المراجعة':'تحديد للمراجعة',st.flag)}${ib(st.star?'BookmarkCheck':'Bookmark','star:'+id,st.star?'إلغاء الحفظ':'حفظ السؤال',st.star)}${ib('PencilLine','personal:'+id,'ملاحظة شخصية',!!st.personalNote)}</div>
  </div>
- ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi></div>':''}
+ ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi>'+(blocks>1?' · <small>الجزء '+(block+1)+' من '+blocks+'</small>':'')+'</div>':''}
  ${ready(q)&&!verifiedReady(q)?'<div class="notice warn">هذا السؤال خارج المجموعة الموثوقة ذات الشرح الكامل. المطابقة مع المفتاح المتاح ليست حكمًا طبيًا مستقلًا.</div>':''}
  <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
  ${ready(q)?`<div class="answers">${q.opts.map((o,j)=>{
@@ -1214,7 +1535,7 @@ function quiz(){
    return `<button class="option ${style}" dir="auto" data-do="pick:${j}" aria-pressed="${choice===j}" ${seen?'disabled':''}><b>${abc(j)}</b><span>${html(o)}</span><i>${seen&&(j===key||j===choice)?icon(key===j?'Check':'X',15):''}</i></button>`
  }).join('')}</div>${seen?feedback(q,choice):''}`:`<div class="notice warn">السؤال معلّق للمراجعة ولا يدخل في النتيجة. ${act('edit:'+id,'مراجعة المفتاح','link')}</div>`}
  <div class="actions">
- <div class="group">${i?act('goto:'+(i-1),'السابق','secondary'):''}${!seen&&!sess.exam&&ready(q)&&len>1?act('skip','تخطّي','plain'):''}</div>
+ <div class="group">${i>bStart?act('goto:'+(i-1),'السابق','secondary'):''}${!seen&&!sess.exam&&ready(q)&&blockIds.length>1?act('skip','تخطّي','plain'):''}</div>
  ${!seen&&!sess.exam&&ready(q)?act('verify','تحقّق من الإجابة','primary','CircleCheck'):act('next',nextText,'primary',(!missing&&isLast)?'CheckCheck':'')}
  </div>
  </article>
@@ -1222,13 +1543,14 @@ function quiz(){
  </div></div>`
 }
 function move(n){
- if(n<0||n>=sess.ids.length)return
+ const {start,end}=blockBounds()
+ if(n<start||n>=end)return
  sess.pos=n;save();close();render();window.scrollTo(0,0)
 }
 function handleQuiz(a,v){
  if(a==='setup')return setup()
  if(a==='start')return begin()
- if(a==='retake')return newSession(sess.ids.map(id=>all.get(id)).filter(ready))
+ if(a==='retake')return sess.examMeta?startPresetExam(sess.examMeta.id):newSession(sess.ids.map(id=>all.get(id)).filter(ready))
  if(a==='again')return newSession(sess.ids.filter(id=>solved(id)&&sess.picks[id]!==keyOf(all.get(id))).map(id=>all.get(id)))
  if(a==='finish')return confirmFinish()
  if(a==='submit')return finish()
@@ -1239,8 +1561,10 @@ function handleQuiz(a,v){
    sess.picks[id]=+v;save()
    app.querySelectorAll('.option').forEach((b,j)=>{b.classList.toggle('picked',j===+v);b.setAttribute('aria-pressed',String(j===+v))})
    if(sess.exam){
-    app.querySelector('.mapbox').outerHTML=mapPanel()
-    if(sess.pos===sess.ids.length-1)app.querySelector('[data-do=next]').textContent=sess.ids.some(i=>ready(all.get(i))&&sess.picks[i]==null)?'مراجعة المتبقي':'تسليم الاختبار'
+    const mb=app.querySelector('.mapbox');if(mb)mb.outerHTML=mapPanel()
+    const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+    const isMid=blocks>1&&block<blocks-1
+    if(sess.pos===bEnd-1)app.querySelector('[data-do=next]').textContent=sess.ids.slice(bStart,bEnd).some(i=>ready(all.get(i))&&sess.picks[i]==null)?'مراجعة المتبقي':(isMid?'إنهاء الجزء 1 وبدء الاستراحة':'تسليم الاختبار')
    }
  }
  if(a==='verify'&&!sess.exam&&!sess.seen[id]&&ready(q)){
@@ -1250,16 +1574,24 @@ function handleQuiz(a,v){
    app.querySelector('.actions')?.scrollIntoView({behavior:'smooth',block:'nearest'})
  }
  if(a==='next'||a==='skip'){
+   const {start:bStart,end:bEnd}=blockBounds()
    if(a==='skip'){delete sess.picks[id];save()}
-   if(sess.pos+1<sess.ids.length)return move(sess.pos+1)
-   const n=sess.ids.findIndex((x,i)=>i!==sess.pos&&ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
-   if(n>=0)return move(n)
+   if(sess.pos+1<bEnd)return move(sess.pos+1)
+   const rel=sess.ids.slice(bStart,bEnd).findIndex((x,idx)=>(bStart+idx)!==sess.pos&&ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+   if(rel>=0)return move(bStart+rel)
    if(sess.exam||a==='skip')return confirmFinish()
    finish()
  }
 }
 function confirmFinish(){
- let count=sess.ids.filter(id=>ready(all.get(id))).length-doneCount()
+ const {start,end,block,blocks}=blockBounds()
+ const bIds=sess.ids.slice(start,end)
+ const isMidBlock=blocks>1&&block<blocks-1
+ let count=bIds.filter(id=>ready(all.get(id))).length-doneCount()
+ if(isMidBlock){
+  const body=count?('تبقّى '+count+' سؤالًا دون إجابة في الجزء الأول. بعد الانتقال للاستراحة المجدولة (30 دقيقة) لن يمكنك الرجوع لأسئلة الجزء الأول تمامًا مثل اختبار SNLE الرسمي.'):'أجبت عن جميع أسئلة الجزء الأول (100 سؤال). هل تريد بدء الاستراحة المجدولة (30 دقيقة) قبل الجزء الثاني؟'
+  return modal('إنهاء الجزء الأول وبدء الاستراحة؟',`<p>${body}</p>`,act('close','متابعة الجزء الأول')+act('enterBreak','بدء الاستراحة (30 دقيقة)','primary','Timer'))
+ }
  const body=count?('عدد الأسئلة المتبقية دون إجابة مؤكدة هو '+count+'. '+(sess.exam?'ستُحسب الأسئلة التي تركتها ضمن إجمالي الاختبار.':'ستظهر نتيجتك في الأسئلة التي تحقّقت من إجاباتها.')):(sess.exam?'أجبت عن جميع أسئلة الاختبار. هل تريد التسليم وعرض النتيجة؟':'أنهيت جميع الأسئلة. هل تريد عرض النتيجة؟')
  modal(sess.exam?'تسليم الاختبار؟':'إنهاء الجلسة؟',`<p>${body}</p>`,act('close','متابعة')+act('submit','عرض النتيجة','primary','Check'))
 }
@@ -1269,19 +1601,22 @@ function finish(timedOut=false){
  if(sess.exam)for(let id of sess.ids){
    if(ready(all.get(id))&&sess.picks[id]!=null){sess.seen[id]=true;records.push(record(all.get(id),sess.picks[id]))}
  }
+ sess.onBreak=false;sess.breakDeadline=null
  sess.done=true;sess.timedOut=timedOut;view='quiz';save({records});close();render();window.scrollTo(0,0)
 }
 function results(){
  let allIds=answered(sess),ids=allIds.filter(id=>verifiedReady(all.get(id))),right=ids.filter(id=>keyOf(all.get(id))===sess.picks[id]).length,total=sess.ids.filter(id=>verifiedReady(all.get(id))).length,provisional=allIds.filter(id=>ready(all.get(id))&&!verifiedReady(all.get(id))),matched=provisional.filter(id=>keyOf(all.get(id))===sess.picks[id]).length
  let den=sess.exam?total:ids.length,percent=den?Math.round(right/den*100)+'%':'—'
+ const examTitle=sess.examMeta?sess.examMeta.shortTitle:(sess.exam?'نتيجة الاختبار':'نتيجة التدريب')
  return `<div class="result"><section class="panel score">
  <div class="scoreRing" style="--p:${den?percent:'0%'}"><bdi>${percent}</bdi></div>
- <h2>النتيجة الموثوقة · ${sess.timedOut?'انتهى الوقت':sess.exam?'نتيجة الاختبار':'نتيجة التدريب'}</h2>
+ <h2>${html(examTitle)}${sess.timedOut?' · انتهى الوقت':''}</h2>
  <p>${right} صحيحة · ${ids.length-right} خاطئة · ${total-ids.length} بلا إجابة</p>
  <p>الدرجة تشمل الأسئلة ذات الشرح الكامل والمفتاح الطبي المراجع فقط.</p>
  ${sess.ids.some(id=>ready(all.get(id))&&!verifiedReady(all.get(id)))?'<div class="notice warn">مطابقة المفتاح خارج المجموعة الموثوقة: '+matched+' من '+provisional.length+' إجابة؛ لا تدخل في النتيجة الموثوقة.</div>':''}
  ${sess.ids.some(id=>!ready(all.get(id)))?'<p>تم استبعاد الأسئلة المعلّقة للمراجعة.</p>':''}
- <div class="row center">${act('setup','جلسة جديدة','primary','Plus')}${allIds.some(id=>sess.picks[id]!==keyOf(all.get(id)))?act('again','راجع أخطاءك','secondary','RotateCcw'):act('retake','إعادة التدريب','secondary','RefreshCcw')}</div></section>
+ <div class="row center">${act('examHub','امتحان تجريبي جديد','primary','GraduationCap')}${allIds.some(id=>sess.picks[id]!==keyOf(all.get(id)))?act('again','راجع أخطاءك','secondary','RotateCcw'):act('retake','إعادة المحاكاة','secondary','RefreshCcw')}${act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')}</div></section>
+ ${domainBreakdownHTML(sess)}
  <section class="panel list"><h2>مراجعة الجلسة</h2>${sess.ids.map((id,i)=>{
    const q=all.get(id),pick=sess.picks[id],ok=solved(id)&&pick===keyOf(q)
    return `<details><summary><bdi>${i+1}</bdi><span dir="auto">${html(q.text)}</span>${icon(!solved(id)?'CircleHelp':ok?'CircleCheck':'CircleX')}</summary>${sourceFigure(q)}${solved(id)?'<p>إجابتك <bdi>'+abc(pick)+'. '+html(q.opts[pick])+'</bdi></p>':''}${ready(q)?'<p>المفتاح <bdi>'+abc(keyOf(q))+'. '+html(q.opts[keyOf(q)])+'</bdi></p>'+feedback(q,solved(id)?pick:null):act('edit:'+id,'مراجعة السؤال','link')}</details>`
@@ -1293,6 +1628,7 @@ function setup(group='',fixedTopic=''){
  const mine=primary().length>0,demoOn=false
  const sourceSelect=opt('المراجعة الموثوقة فقط (موصى بها)','verified','verified')+opt('كل مفاتيح ملفاتي المتاحة (تدريب مصدر غير مؤكّد)','source','verified')
  modal('جلسة جديدة',`
+ <div class="presetPromo"><div><b>هل تريد محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)؟</b><p class="muted">توزيع موزون بالبلوبرنت الرسمي، وقت حقيقي، واستراحة SNLE المجدولة.</p></div>${act('examHub','افتح مركز الامتحانات','primary','GraduationCap')}</div>
  <div class="modes"><button class="modeBox selected" data-do="mode:free">${icon('BookOpen',23)}<b>تدريب حر</b><span>تصحيح بعد كل سؤال</span></button><button class="modeBox" data-do="mode:exam">${icon('Timer',23)}<b>اختبار بوقت</b><span>النتيجة بعد التسليم</span></button></div>
  <div class="pair"><label>المصدر<select id="sourcePick">${sourceSelect}</select></label><label>الموضوع<select id="topicPick"></select></label></div>
  <label>مجموعة الأسئلة<select id="kindPick">${[['كل الأسئلة ضمن المصدر المختار',''],['مفتاح طبي مراجع','reviewed'],['شرح كل الاختيارات الموثوق','fullreview'],['لم أحلّها','new'],['أخطائي','errors'],['المحفوظات','stars'],['محدّدة للمراجعة','flags']].map(([s,v])=>opt(s,v,group)).join('')}</select></label>
@@ -1668,12 +2004,19 @@ function render(){
  if($('rows'))rows()
  if($('noteRows'))renderNotes()
  if($('caseRows'))renderConditionRows()
- if(sess.exam&&!sess.done&&view!=='quiz')app.insertAdjacentHTML('afterbegin',act('view:quiz','العودة للاختبار <bdi class="timer">'+remaining()+'</bdi>','examBack','Timer'))
+ if(sess.exam&&!sess.done&&view!=='quiz')app.insertAdjacentHTML('afterbegin',act('view:quiz',(sess.onBreak?'استراحة SNLE ':'العودة للاختبار ')+'<bdi class="timer">'+(sess.onBreak?breakRemaining():remaining())+'</bdi>','examBack','Timer'))
  clearInterval(tickId)
  if(sess.exam&&!sess.done){
    tickId=setInterval(()=>{
-    if(Date.now()>=sess.deadline){clearInterval(tickId);finish(true)}
-    else document.querySelectorAll('.timer').forEach(n=>n.textContent=remaining())
+    if(sess.onBreak){
+     if(Date.now()>=sess.breakDeadline){clearInterval(tickId);startNextBlock()}
+     else document.querySelectorAll('.timer').forEach(n=>n.textContent=breakRemaining())
+    }else if(Date.now()>=sess.deadline){
+     clearInterval(tickId)
+     const {block,blocks}=blockBounds()
+     if(blocks>1&&block<blocks-1)enterBreak(true)
+     else finish(true)
+    }else document.querySelectorAll('.timer').forEach(n=>n.textContent=remaining())
    },500)
  }
 }
@@ -1684,9 +2027,17 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.moreMenuBackdrop')){moreNavOpen=false;return render()}
  const btn=e.target.closest('button[data-do]')
  if(!btn||btn.disabled)return
- if(sess.exam&&!sess.done&&Date.now()>=sess.deadline)return finish(true)
+ if(sess.exam&&!sess.done&&!sess.onBreak&&Date.now()>=sess.deadline){
+  const {block,blocks}=blockBounds()
+  return blocks>1&&block<blocks-1?enterBreak(true):finish(true)
+ }
  const [a,v]=btn.dataset.do.split(':')
  switch(a){
+  case 'examHub':return examHubModal()
+  case 'preset':return startPresetExam(v)
+  case 'enterBreak':return enterBreak(false)
+  case 'startBlock2':return startNextBlock()
+  case 'weakDomain':return practiceWeakDomain(v)
   case 'toggleTheme':applyNabdTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');return render()
   case 'moreNav':moreNavOpen=!moreNavOpen;return render()
   case 'closeMore':moreNavOpen=false;return render()

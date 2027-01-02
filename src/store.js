@@ -133,12 +133,12 @@ function save({questions=[],records=[],remove=[],materials=[],session=true,meta=
 }
 function modify(q,changes){let r=stats[q.id]={...state(q),id:q.id,...changes};save({records:[r],session:false})}
 function record(q,i){let r=state(q);stats[q.id]={...r,id:q.id,last:i,tries:(r.tries||0)+1,at:Date.now()};return stats[q.id]}
-function buildSession(list,minutes=0){
- return {ids:list.map(q=>q.id),pos:0,exam:minutes>0,deadline:minutes>0?Date.now()+minutes*60000:null,picks:{},seen:{},done:false,page:0}
+function buildSession(list,minutes=0,examMeta=null){
+ return {ids:list.map(q=>q.id),pos:0,exam:minutes>0,examMeta,block:0,onBreak:false,breakDeadline:null,deadline:minutes>0?Date.now()+minutes*60000:null,picks:{},seen:{},done:false,page:0}
 }
-function newSession(list,minutes=0){
+function newSession(list,minutes=0,examMeta=null){
  if(!list.length)return toast('لا توجد أسئلة جاهزة في هذه المجموعة.')
- sess=buildSession(list,minutes);save();view='quiz';close();render();window.scrollTo(0,0)
+ sess=buildSession(list,minutes,examMeta);save();view='quiz';close();render();window.scrollTo(0,0)
 }
 function toggleSide(id,what){
  const q=all.get(id)
