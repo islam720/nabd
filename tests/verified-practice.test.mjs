@@ -11,8 +11,8 @@ const {ready,hasVerifiedKey,verifiedReady,keyOf}=ctx.api;
 test('strict verified practice pool and user overrides',()=>{
  const primary=bank.questions.filter(q=>!q.duplicateOf);
  const eligible=primary.filter(verifiedReady);
- assert.equal(eligible.length,1037);
- assert.equal(primary.filter(ready).length,2100);
+ assert.equal(eligible.length,1089);
+ assert.equal(primary.filter(ready).length,2082);
  assert.ok(eligible.every(q=>q.reviewStatus==='verified'&&q.reviewedKey===keyOf(q)&&q.optionWhy.length===q.opts.length));
  const q=eligible.find(q=>q.opts.length>1), other=(q.reviewedKey+1)%q.opts.length;
  assert.ok(!verifiedReady({...q,fix:other}));

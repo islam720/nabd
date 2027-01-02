@@ -1,10 +1,17 @@
 {
   "type": "nabd-manifest-1",
-  "version": "nabd-language-v32-20270101-p1-audit",
+  "version": "nabd-language-v33-20270102-renal-audit",
   "updatedAt": "2027-01-01T20:30:58.345Z",
-  "unique": 2980,
-  "ready": 2100,
-  "verifiedReady": 1037,
-  "clinicalAuditedReady": 178,
-  "bilingualExplanations": 299
+  "unique": 2968,
+  "ready": 2082,
+  "verifiedReady": 1089,
+  "clinicalAuditedReady": 230,
+  "bilingualExplanations": 351,
+  "total": 3258,
+  "held": 1176,
+  "heldUnique": 886,
+  "verified": 1105,
+  "sourceVerifiedReady": 2082,
+  "optionExplainedReady": 1089,
+  "fullEnglishExplanations": 351
 }
