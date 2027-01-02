@@ -1,0 +1,2174 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F2942">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نَبض">
+<link rel="manifest" href="manifest.webmanifest">
+<title>نَبض | تدريبات التمريض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230F2942'/%3E%3Cpath d='M7 25h8.5l3.5-9.5 5 18.5 5-14 3 5H41' fill='none' stroke='%2338BDF8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='40.5' cy='25' r='2.8' fill='%23F43F5E'/%3E%3C/svg%3E">
+<style id="local-font">@font-face{font-family:Nabd;src:url('arabic-Regular.woff') format('woff');font-weight:400 550;font-display:swap}@font-face{font-family:Nabd;src:url('arabic-Bold.woff') format('woff');font-weight:600 900;font-display:swap}</style>
+<style>:root{--ink:#152d39;--muted:#617481;--stroke:#dce5e8;--bg:#f3f7f8;--accent:#007f74;--deep:#006b64;--mint:#e6f6f3;--red:#bf3e4a;--gold:#ad6009;--shadow:0 4px 14px #25455005,0 2px 3px #10202302;--font:Arial,Nabd,"Segoe UI",Tahoma,sans-serif;--rtl:Nabd,Arial,Tahoma,sans-serif;font-family:var(--rtl);color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+button,a,label,select,input,textarea,summary{-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:inherit;border:none;background:none;padding:0;font-weight:600;font-size:.94rem;transition:background .15s,border-color .15s,box-shadow .15s;line-height:1.6}
+button:not(.option){white-space:nowrap}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.drop:focus-within{outline:3px solid #16b8a98a;outline-offset:3px}
+a{color:var(--deep);font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+svg{flex-shrink:0;vertical-align:middle}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:1.65rem;line-height:1.65}h2{font-size:1.27rem;line-height:1.55}h3{font-size:1.1rem;line-height:1.6}
+h4{font-size:1.03rem}small,.muted,.helper{color:var(--muted);font-size:.9rem;line-height:1.9}
+small{display:block;font-size:.84rem}
+[dir=ltr],bdi{font-family:var(--font)}
+[hidden]{display:none!important}
+.container{width:min(1144px,calc(100% - 96px));margin-inline:auto}
+#header{background:#fff;border-bottom:1px solid #e1e9eb}
+.topbar,.tools,.group,.row,.spread,.qtitle,.logo,nav,.legend,.actions,.mode,.feedback strong,.dialogTop,.dialogFoot,.notice,.footnote,.summary,.search,.check,.examBack{display:flex;align-items:center}
+.topbar,.spread,.actions,.dialogTop{justify-content:space-between}
+.topbar{gap:20px;height:80px}
+.logo{gap:7px;font-size:1.95rem;font-weight:800;color:#0d3d41}
+.logo span{padding-bottom:5px}
+nav{gap:clamp(15px,2.25vw,40px);height:100%}
+.tab{font-size:.97rem;position:relative;height:100%;color:#5c6d7a;padding:0 3px;gap:9px}
+.tab.active,.tab:hover{color:var(--accent)}
+.tab.active:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:2px 2px 0 0;background:var(--accent)}
+.tools,.row,.group,.spread{gap:12px}
+.tools{flex-direction:row-reverse}
+.row,.wrap,.qtitle{flex-wrap:wrap}
+.group{gap:8px}
+.primary,.secondary,.ghost,.plain,.danger,.examBack{min-height:46px;border-radius:11px;padding:10px 21px}
+.primary{background:var(--accent);color:white;box-shadow:0 2px 2px #00494209}
+.primary:hover:not(:disabled){background:var(--deep)}
+.secondary,.ib{border:1px solid #d9e3e7;background:white;color:#324a57}
+.secondary:hover:not(:disabled),.ib:hover,.plain:hover{background:#eff8f7;border-color:#c2dfdc;color:var(--deep)}
+.danger{background:var(--red);color:white}
+.primary:disabled,.secondary:disabled{opacity:.55}
+.plain{color:#5d717b}
+.ib{width:41px;height:41px;border-radius:11px;color:#5d7281}
+.ib.on{background:var(--mint);border-color:#bde8e1;color:var(--accent)}
+.ib[data-do^="flag"].on{color:var(--gold);background:#fff5df;border-color:#f8da9f}
+.ib.on svg{fill:currentColor;fill-opacity:.16}
+.tools .ib{width:46px;height:46px;color:#39505a}
+.tools .primary{padding-inline:18px}
+.link{color:var(--accent);font-size:.92rem;min-height:34px;gap:7px;padding-inline:2px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.full{width:100%}.center{justify-content:center}
+main{padding:36px 0 55px}
+.layout{display:grid;grid-template-columns:332px minmax(0,1fr);gap:26px;align-items:start}
+.stage,aside{min-width:0}
+.panel,.banner{border-radius:22px;box-shadow:var(--shadow)}
+.panel{background:white;border:1px solid #e0e8eb}
+.banner{background:radial-gradient(ellipse at 0 95%,#118b80 0%,transparent 80%),linear-gradient(123deg,#007c76,#00585b 85%);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.bannerInner{position:relative;z-index:2;padding:25px 24px 26px}
+.banner h1{font-size:1.37rem;font-weight:700;margin:6px 0 21px;text-shadow:0 2px 12px #0646413b}
+.mode{gap:8px;font-size:.88rem;color:#b5f6e8;font-weight:600;position:relative;z-index:2;max-width:calc(100% - 76px)}
+.timer{font-weight:700}
+.art{position:absolute;bottom:-16px;left:-31px;width:185px;height:188px;pointer-events:none;z-index:1;opacity:.26}
+.enHeading{direction:ltr;text-align:left;unicode-bidi:isolate}
+.backupRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fileBtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ghost{border:1px solid #dbfffa75;font-size:.9rem;padding:7px 15px;min-height:39px;background:#e1f9fa17;color:white;backdrop-filter:blur(5px)}
+.ghost:hover{background:#e1f9fa32}
+.phoneGrid,.phoneTimer{display:none}
+.mapbox{margin-top:20px;padding:24px}
+.mapbox h3{font-size:1.07rem}
+.count{color:#506670;font-weight:600;font-size:.95rem}
+.progress{margin:16px 0 23px;height:6px;border-radius:20px;background:#edf2f4;overflow:hidden}
+.progress div{height:100%;border-radius:20px;background:#0ba591;transition:width .25s ease}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 8px;direction:ltr}
+.num{background:#f7f9fa;border:1px solid #e1e8ec;font:600 .95rem Arial;color:#4b606d;min-height:39px;border-radius:10px;position:relative}
+.num:hover{border-color:var(--accent)}
+.num.chosen{background:#d9f0ff;color:#225783;border-color:#bcd9eb}
+.num.current{background:var(--accent);color:white;border-color:var(--accent)}
+.num.right{background:#dcf6ed;color:#077757;border-color:#beeddc}
+.num.wrong{background:#fde5e7;color:#bf3e4a;border-color:#f6cdd2}
+.num.held{background:#fff2d9;color:#965007}
+.num.current:not(:only-child):is(.right,.wrong,.chosen,.held){outline:2px solid var(--accent);outline-offset:1px}
+.num.flagged:before{content:'';width:8px;height:8px;position:absolute;top:-2px;right:-1px;border:1px solid white;background:#f8aa20;border-radius:50%}
+.legend{margin:21px 0 24px;gap:8px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:.84rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#c7d4da}
+.legend .goodDot:before{background:#21b186}.legend .redDot:before{background:#eb7781}.legend .blueDot:before{background:#67b4e1}
+.mapbox>.secondary{font-size:.94rem;color:#4a6270}
+.quiz{padding:28px 34px 30px}
+.qtop{border-bottom:1px solid #e7edf0;padding-bottom:20px;margin-bottom:25px}
+.qtitle{gap:16px}
+.qtitle h2{font-size:1.13rem}
+.qtitle h2 span{color:var(--muted);font-weight:400;font-size:1rem}
+.badge{display:inline-flex;align-items:center;vertical-align:middle;padding:4px 12px;min-height:30px;max-width:100%;border-radius:20px;font-weight:600;color:#00786d;background:#e3f7f2;font-size:.825rem}
+.amber,.notice.warn{background:#fff5e4;color:#8a5007}
+.blue{background:#deefff;color:#2c598a}.rose{background:#fde7eb;color:var(--red)}
+.stem{font-family:var(--font);font-size:clamp(1.3rem,1.65vw,1.5rem);font-weight:700;line-height:1.48;letter-spacing:-.012em;text-align:start;color:#142d3d;white-space:pre-line;margin-bottom:25px}
+.answers,.radios{display:grid;gap:12px}
+.option{display:flex;width:100%;justify-content:flex-start;gap:16px;text-align:start;min-height:66px;padding:12px 20px 12px 16px;border:1.4px solid #d8e3e7;border-radius:14px;color:#243d4b;font-family:var(--font);font-size:1.075rem;font-weight:400;line-height:1.45}
+.option b,.option i{display:grid;place-items:center;flex-shrink:0}
+.option b{width:36px;height:36px;background:#f0f4f6;border-radius:9px;color:#49606e;font:600 1rem Arial}
+.option i{width:20px;height:20px;border-radius:50%;border:1.7px solid #c6d3db;margin-inline-start:auto}
+.option i svg{stroke-width:3;color:white}
+.option:is(.picked,.correct){border-color:#009586;background:#f0fbf8;box-shadow:inset 0 0 0 .5px #009586}
+.option:is(.picked,.correct) b,.option:is(.picked,.correct) i{background:var(--accent);border-color:var(--accent);color:white}
+.option.picked i{box-shadow:inset 0 0 0 4px white;border-width:2px}
+.option.incorrect{border-color:#df7180;background:#fff5f6}
+.option.incorrect b,.option.incorrect i{background:#ce5360;border-color:#ce5360;color:white}
+@media(hover:hover){.option:not(:disabled):not(.picked):hover{border-color:#6cc1b7;background:#f7fcfb}}
+.actions{margin-top:28px;padding-top:24px;border-top:1px solid #e7edef;flex-direction:row-reverse;gap:10px}
+.actions .primary{min-height:49px;padding-inline:27px}
+.actions .plain{font-size:1rem;padding:8px 15px}
+.actions .group{flex-direction:row-reverse}
+.footnote{color:var(--muted);font-size:.86rem;gap:8px;margin-top:15px;justify-content:center;align-items:baseline}
+.footnote svg{align-self:flex-start;margin-top:6px}
+.footnote .link{font-size:inherit;min-height:28px}
+.feedback{padding:17px 20px;background:#f0faf6;border-radius:14px;line-height:1.85;margin-top:18px;scroll-margin:10px}
+.feedback.bad{background:#fff3f4}
+.feedback strong{gap:8px;color:#08745a}
+.feedback.bad strong{color:#af3544}
+.feedback p{margin-top:6px}
+.feedback a{font-size:.89rem;margin-inline-end:24px;display:inline-block}
+.feedback .link{display:flex;font-size:.88rem;margin-top:5px}
+#toast{max-width:min(420px,90vw);width:max-content;position:fixed;z-index:20;inset:auto 0 40px;margin:auto;opacity:0;pointer-events:none;color:white;background:#133a40;box-shadow:0 10px 30px #001b2429;border-radius:14px;padding:13px 22px;font-size:.95rem;transform:translateY(8px);transition:.2s}
+#toast.visible{opacity:1;transform:translateY(0)}
+#status:not(:empty){color:#834400;background:#fff0ca;text-align:center;font-size:.9rem;padding:6px 20px}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(520px,calc(100vw - 28px));max-width:none;max-height:min(90dvh,900px);border:none;box-shadow:0 25px 100px #0628333b;border-radius:22px;color:var(--ink);padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog.wide{width:min(750px,calc(100vw - 28px))}
+dialog::backdrop{background:#0b243765;backdrop-filter:blur(3px)}
+.dialogTop,.dialogFoot{gap:10px;padding:17px 24px}
+.dialogTop{border-bottom:1px solid var(--stroke)}
+.dialogFoot{justify-content:flex-end;border-top:1px solid var(--stroke);flex-wrap:wrap}
+.dialogBody{padding:21px 24px 25px;overflow-y:auto;overscroll-behavior:contain}
+.dialogBody>*+*{margin-top:15px}
+.dialogBody .mapbox{padding:0;margin:0;box-shadow:none;border:none}
+.dialogBody .mapbox h3{font-size:1rem}
+.error{color:var(--red);font-size:.89rem;flex-basis:100%}
+label{display:block;font-size:.92rem;font-weight:600}
+label input:not([type=radio],[type=checkbox]),label textarea,label select{margin-top:5px}
+select,input:not([type=checkbox],[type=radio]),textarea{border-radius:10px;border:1px solid #d1dee2;min-height:46px;background:#fff;padding:8px 12px;font-size:1rem;width:100%;font-weight:400}
+select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23546c79' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat 13px 50%;padding-left:38px;text-overflow:ellipsis}
+textarea{resize:vertical;display:block}
+input[type=radio],input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;flex-shrink:0}
+input[type=number]{direction:ltr;text-align:right}
+.check{gap:8px;font-weight:400;font-size:1rem}
+.modes,.pair,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modeBox{display:flex;flex-direction:column;align-items:start;gap:4px;padding:15px 16px;border-radius:14px;white-space:normal!important;border:1px solid var(--stroke)}
+.modeBox span{font-size:.84rem;font-weight:400;color:var(--muted)}
+.modeBox.selected{background:var(--mint);border-color:var(--accent);color:var(--deep)}
+.radios label{padding:10px;display:flex;align-items:center;gap:7px;line-height:1.4;border:1px solid var(--stroke);border-radius:10px;font-size:1rem;font-weight:400}
+.radios label:has(input:checked){background:var(--mint);border-color:var(--accent)}
+.radios .row{flex-wrap:nowrap}.radios .row input[type=text]{flex:1}
+hr{border:none;border-top:1px solid var(--stroke);margin:22px 0}
+.notice{padding:13px 16px;gap:10px;border-radius:12px;background:#eff6fa;color:#34596d;font-size:.92rem;line-height:1.9;align-items:flex-start}
+.notice svg{margin-top:3px}.notice.warn{display:block}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:156px;border:1.6px dashed #69b2a9;background:#f1fbf9;color:var(--deep);cursor:pointer;gap:5px;position:relative;border-radius:15px;text-align:center;padding:14px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop strong{font-size:1rem}.drop span{color:var(--muted);font-weight:400}
+progress{width:100%;accent-color:var(--accent)}
+.summary{gap:12px;justify-content:space-between;color:var(--deep);font-size:.95rem;background:var(--mint);padding:13px 16px;border-radius:12px}
+.previewQ{border-top:1px solid var(--stroke);padding-top:13px}
+.previewQ h4{margin-block:8px}
+.previewQ .badge{flex-shrink:0}.readopt{padding:4px 8px;border-radius:6px}
+.readopt i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-start:6px;box-shadow:0 0 0 1px #ccc}
+.detected{background:var(--mint);font-weight:bold}
+.list,.score{padding:30px 36px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) 200px 220px;gap:13px;margin:22px 0 13px}
+.search{position:relative;color:var(--muted)}
+.search input[type=search]{padding-inline:43px;text-align:right;color:var(--ink)}
+.search svg{position:absolute;right:14px}
+.entry,.topic,details{padding:22px 0;border-top:1px solid var(--stroke)}
+.entry{display:grid;gap:10px}.entry .ib{border:0}
+.entry h3,.dialogBody h3[dir=auto]{font-family:var(--font);line-height:1.55}
+.entry .link{margin-inline:5px}
+.entry:last-child,.topic:last-child{padding-bottom:0}
+.list .notice{margin-top:16px}
+.pages{margin:18px 0}
+.empty{text-align:center;max-width:550px;margin:24px auto;padding:35px 10px}
+.empty span{display:grid;place-items:center;background:var(--mint);color:var(--deep);width:64px;height:64px;border-radius:18px;margin:0 auto 14px}
+.empty p{color:var(--muted);margin:10px 0 16px}.empty button{margin:6px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 34px}
+.metrics div{padding:20px 24px;border-radius:15px;background:#f2f7f8;color:#526570;font-size:.94rem}
+.metrics bdi{display:block;color:var(--ink);font-size:1.6rem;font-weight:bold}
+.metrics div:first-child{background:var(--mint)}
+.topic .progress{margin:9px 0}
+.list h2{margin-bottom:18px}
+.result{max-width:890px;margin:auto}
+.score{text-align:center;margin-bottom:22px}
+.score p{margin:7px 0 16px}
+.scoreRing{height:115px;width:115px;margin:0 auto 15px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--p),#e7efef var(--p))}
+.scoreRing bdi{display:grid;place-items:center;width:96px;height:96px;background:white;border-radius:50%;font-weight:bold;font-size:1.7rem;color:var(--deep)}
+summary{cursor:pointer;font-size:1rem;font-weight:600;color:var(--deep)}
+details p{margin-top:8px}
+.dialogBody details{padding:7px 0;border:0}
+.result summary{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.result summary svg{margin-inline-start:auto;color:var(--accent)}
+.examBack{background:#d6f2eb;color:var(--deep);margin-bottom:15px}
+@media(max-width:1080px){
+ .container{width:calc(100% - 50px)}.layout{grid-template-columns:292px minmax(0,1fr);gap:18px}
+ .quiz{padding:24px}.mapbox{padding:19px}.bannerInner{padding-inline:19px}.banner h1{font-size:1.24rem}.art{width:164px;height:166px}
+ .map{gap:8px 6px}.num{min-height:35px}
+ .logo{font-size:1.7rem}.logo svg{width:40px}
+ nav{gap:16px}.tab{gap:6px;font-size:.91rem}.topbar{gap:10px}
+ .tools{gap:8px}.tools .primary{padding-inline:12px}.qtitle{gap:10px}
+ .filters{grid-template-columns:minmax(0,1fr) 165px 190px}
+}
+@media(max-width:920px) and (min-width:781px){
+ .tab svg{display:none}.container{width:calc(100% - 36px)}
+ .layout{grid-template-columns:267px minmax(0,1fr);gap:15px}
+ .mapbox{padding:15px}.art{left:-40px}.bannerInner{padding-inline:15px}.banner h1{font-size:1.16rem}
+ .quiz{padding:20px}.stem{font-size:1.18rem}.qtitle{gap:6px}.option{font-size:1rem;padding:10px 13px;gap:10px}
+ .actions .primary{padding-inline:14px}.actions .plain{padding-inline:7px}
+ .option b{height:32px;width:32px}
+}
+@media(max-width:780px){
+ .container{width:min(calc(100% - 32px),620px)}.topbar{height:66px}
+ .tools .primary{font-size:.85rem;min-height:40px;padding:7px 13px;gap:6px}.logo{font-size:1.55rem;gap:6px}
+ .logo svg{width:37px;height:37px}.tools .ib{width:40px;height:40px}
+ nav{position:fixed;z-index:8;bottom:0;left:0;right:0;height:calc(67px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e0e9ed;box-shadow:0 -4px 12px #183a4310;gap:1px}
+ .tab{font-size:.8rem;flex:1;flex-direction:column;gap:3px;justify-content:center;padding:0}
+ .tab svg{width:21px;height:21px}.tab.active:after{inset:0 22% auto;border-radius:0 0 5px 5px}
+ #toast{bottom:86px}main{padding:16px 0 calc(90px + env(safe-area-inset-bottom))}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .banner{border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:14px 17px;min-height:100px}
+ .bannerInner{padding:0}.banner h1{font-size:1.16rem;margin:4px 0 0}
+ .mode{font-size:.79rem}.art{left:-15px;width:127px;height:127px;bottom:-12px;opacity:.98}
+ .banner .ghost{margin-top:7px;font-size:.8rem;min-height:31px;border-radius:8px;padding:5px 11px;gap:7px}
+ .banner .ghost svg{width:16px;height:16px}
+ .phoneGrid{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;margin-inline-end:94px;background:#ffffff16;border:1px solid #ffffff45;backdrop-filter:blur(3px);border-radius:11px;padding:7px 11px;font-size:.78rem}
+ aside>.mapbox{display:none}
+ .quiz{border-radius:16px;padding:19px 20px 21px}
+ .qtop{padding-bottom:15px;margin-bottom:17px}.qtitle h2,.qtitle h2 span{font-size:.95rem}.badge{font-size:.77rem;padding:3px 9px;min-height:26px}
+ .option{min-height:54px;gap:12px;font-size:1rem;padding:10px 13px;border-radius:11px}
+ .option b{width:30px;height:30px;font-size:.9rem;border-radius:8px}.option i{width:18px;height:18px}
+ .stem{font-size:1.16rem;line-height:1.45;margin-bottom:18px}
+ .actions{margin-top:19px;padding-top:18px}.actions .primary{padding-inline:15px;min-height:45px;font-size:.91rem}
+ .actions .secondary,.actions .plain{padding-inline:9px;min-height:43px;font-size:.9rem}
+ .answers{gap:10px}.footnote{font-size:.8rem;margin:10px 5px 0;line-height:1.85}.footnote .link{min-height:23px}
+ .list,.score{padding:19px;border-radius:16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics div{padding:13px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.search{grid-column:1/-1}
+ .list h1{font-size:1.28rem}.list .primary,.list .secondary{padding-inline:12px;font-size:.86rem;min-height:42px}
+ .entry h3{font-size:1rem}.entry>.row{gap:8px}
+ .dialogTop,.dialogFoot{padding:14px 17px}.dialogBody{padding:17px}
+ .dialogFoot button{flex-grow:1;padding-inline:13px;min-height:44px;font-size:.9rem}
+ .dialogTop h2{font-size:1.13rem}.modeBox{padding:12px}.modeBox span{font-size:.8rem}
+ .map{gap:8px}.num{height:40px}
+}
+@media(max-width:450px){
+ .container{width:calc(100% - 24px)}.topbar{padding:0 3px}main{padding-top:12px}.layout{gap:12px}
+ .banner{min-height:98px;padding:12px 15px}.art{width:120px;height:120px;left:-20px}
+ .phoneGrid{margin-inline-end:80px}
+ .quiz{padding:15px 15px 17px}.qtop{gap:4px;padding-bottom:12px;margin-bottom:16px}
+ .qtitle{gap:7px}.qtitle h2{font-size:.89rem}.qtitle h2 span{font-size:.85rem}
+ .qtop .ib{width:34px;height:34px;border:none;background:#f4f7f9;border-radius:9px}.qtop .ib svg{width:19px}.group{gap:5px}
+ .qtop .ib.on{background:var(--mint)}.qtop .ib[data-do^="flag"].on{background:#fff2d9}
+ .option{font-size:.965rem;gap:10px;padding-inline:10px}.answers{gap:9px}
+ .stem{font-size:1.1rem}.actions{gap:5px}.actions .primary{gap:7px;padding-inline:11px}.actions .secondary,.actions .plain{padding-inline:6px}
+ .feedback{padding:14px;font-size:.95rem}.footnote svg{margin-top:4px}
+ .list,.score{padding:15px}.list .ib{width:34px}.entry .row{gap:5px}
+ .entry .link{margin-inline:0;font-size:.82rem}.entry .secondary{font-size:.82rem}
+ .dialogFoot{gap:7px}.dialogFoot button{padding-inline:8px}.modeBox{padding:10px}
+ .filters select,.pair select{font-size:.88rem}.summary{font-size:.85rem;padding:12px 10px;gap:6px}
+}
+@media(max-width:369px){
+ .phoneGrid{margin-inline-end:57px}.banner h1{font-size:1rem}.art{width:99px;height:111px;left:-26px}.tools .primary{padding-inline:8px}
+ .actions{flex-wrap:wrap}.actions .primary{flex:1}.actions .primary svg{display:none}.qtitle{gap:4px}.qtitle .badge{font-size:.7rem}.num{min-height:32px;height:34px}.map{gap:5px}
+ .modes,.pair{gap:7px}.dialogFoot button{font-size:.83rem}.dialogFoot button svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:1081px){.art{left:-16px}}
+@media(max-width:780px){
+ html{scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .art{left:-8px}
+ .quiz .actions{scroll-margin-bottom:7px}
+}
+@media(max-width:369px){
+ .art{left:-13px}
+}
+.studyOverview,.conceptHint{background:#eef8f6;border:1px solid #cce6df;border-radius:13px;padding:15px;margin:12px 0}
+.studyOverview p,.conceptHint p{margin-top:6px}
+.topicStudy{padding:17px 0;border-bottom:1px solid var(--stroke);display:grid;gap:8px}
+.topicStudy .progress{margin:3px 0}.topicStudy .row{margin-top:8px}
+.materialsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.materialCard{border:1px solid var(--stroke);border-radius:15px;padding:14px;display:flex;flex-direction:column;align-items:stretch;gap:8px;overflow:hidden}
+.materialCard p{font-size:.82rem;color:var(--muted)}.materialCard>.secondary{margin-top:auto}
+.thumb{border:1px solid var(--stroke);background:#f4f6f8;height:190px;overflow:hidden;border-radius:9px}
+.thumb img{width:100%;height:100%;object-fit:contain}.sourcePage{width:100%;height:auto;background:white;border:1px solid var(--stroke)}
+.sourceText{white-space:pre-wrap;word-break:break-word;font:inherit;max-width:100%}.refs li{margin:6px 0}
+@media(min-width:850px){nav{gap:12px;overflow-x:auto;min-width:0}.tab{white-space:nowrap;font-size:.82rem;gap:4px}.tab svg{width:17px}}
+@media(max-width:849px){nav{overflow-x:auto;max-width:100%;justify-content:flex-start;gap:13px}.tab{white-space:nowrap;flex:none}}
+nav{overflow-y:hidden;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(max-width:780px){
+ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:calc(103px + env(safe-area-inset-bottom));gap:1px;padding:2px 6px env(safe-area-inset-bottom);overflow:hidden}
+ .tab{font-size:.75rem;min-width:0;min-height:46px;gap:2px;white-space:nowrap}.tab svg{width:19px;height:19px}
+ .tab.active{background:#eaf7f5;border-radius:8px}.tab.active:after{display:none}
+ main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:calc(116px + env(safe-area-inset-bottom))}#toast{bottom:121px}
+ .materialsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.materialCard{padding:8px}.materialCard h3{font-size:.95rem}.thumb{height:145px}
+}
+.optionReview{margin-top:15px;display:grid;gap:8px}
+.explainChoice{padding:12px;border-radius:11px;background:#fff;border:1px solid #dae6e7}
+.explainChoice bdi{display:block;text-align:left;direction:ltr;font-size:.96rem;font-weight:700;margin-bottom:5px}
+.explainChoice p{font-size:.94rem;line-height:1.75}
+.explainRight{border-inline-start:4px solid #13a77b;background:#e9f8f2}
+.explainWrong{border-inline-start:4px solid #bd535d;background:#fff5f5}
+.priorityBox{padding:14px;margin-top:13px;border:1px solid #e5c989;background:#fff8e9;border-radius:12px}
+.priorityBox p{white-space:pre-line;margin-top:4px}.lessonContent{margin-top:16px}
+.casesGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.caseCard{border:1px solid var(--stroke);border-radius:16px;padding:16px;background:linear-gradient(145deg,#fff,#f7fbfa);display:flex;flex-direction:column;gap:8px}
+.caseCard h3{margin:3px 0}.caseCard .row{margin-top:auto}
+.modeIconSmall{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--mint);color:var(--accent)}
+@media(max-width:780px){.casesGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.caseCard{padding:10px}.caseCard .row{flex-direction:column;align-items:stretch}.caseCard h3{font-size:.95rem}.caseCard .muted{font-size:.76rem}}
+.sourceTable{padding:13px;background:#eef7f8;border:1px solid #c9e0e3;border-radius:10px;margin-bottom:14px;overflow-x:auto}.sourceTable table{border-collapse:collapse;margin-top:8px;width:100%;font-family:Arial,sans-serif;text-align:left}.sourceTable th,.sourceTable td{border:1px solid #c4dadd;padding:6px 9px;font-size:.94rem}.sourceTable th{background:#e0eeef}
+.englishSubtitle{display:block;font-family:Arial,sans-serif;color:#51717b;font-size:.88rem;font-weight:600;text-align:start;line-height:1.5;margin:3px 0 5px;overflow-wrap:anywhere}
+.caseCard .englishSubtitle{font-size:.83rem;min-height:1.45em}
+.keywordBox{padding:11px 12px;margin:10px 0 6px;background:#f9fcfd;border:1px solid #d9e7eb;border-radius:12px;color:#345969}
+.keywordBox b{display:block;font-size:.9rem;margin-bottom:7px}
+.keywordChips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;font-family:Arial,sans-serif}
+.keywordChips span{font-size:.82rem;padding:5px 8px;border-radius:8px;border:1px solid #cfe3e6;background:#eaf6f5;color:#155d58;font-weight:600}
+@media(max-width:780px){.englishSubtitle{font-size:.8rem}.caseCard .englishSubtitle{font-size:.75rem}.keywordChips span{font-size:.78rem}}
+
+/* Clinical reasoning classroom */
+.clinicalHero{background:linear-gradient(135deg,#073e46,#0a6970);color:white;border-radius:18px;padding:24px;margin:18px 0}.clinicalHero h2{font-size:clamp(22px,4vw,31px);margin:5px 0 12px;color:white}.clinicalHero p{font-size:17px;line-height:1.9;color:#ecfffc;margin:0 0 14px}.clinicalEyebrow{font-weight:700;font-size:14px;letter-spacing:.05em;color:#baf1e4}.clinicalBadge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:13px;color:#156158;background:#dcf3e8;font-weight:700;align-self:flex-start}.clinicalHero .clinicalBadge{color:#13443d;background:#e1fae9}.clinicalPart{border:1px solid #d5e2e6;border-radius:18px;padding:20px;margin:18px 0;background:var(--panel,#fff)}.clinicalPart h2,.clinicalWarnings h2{font-size:21px;margin:0 0 10px}.clinicalFlow{display:grid;gap:10px}.clinicalStep,.clinicalDecision{display:flex;gap:12px;align-items:flex-start;border:1px solid #d6e7e8;background:#f0f8f8;border-radius:12px;padding:12px}.clinicalStep span,.clinicalNumber{background:#08777a;color:#fff;border-radius:10px;display:grid;place-items:center;font-weight:700;flex-shrink:0;width:33px;height:33px}.clinicalStep p,.clinicalDecision p{line-height:1.85;margin:0}.clinicalClues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.clinicalClue{border:1px solid #d4e6e6;border-radius:12px;background:#f6fbfb;padding:14px;min-width:0}.clinicalClue bdi{display:block;color:#0d6166;font-size:16px;font-weight:700}.clinicalClue p{margin:8px 0 0;line-height:1.8}.clinicalList{padding-inline-start:23px;line-height:1.85}.clinicalList li,.clinicalWarnings li{margin:8px 0}.clinicalDecisions{display:grid;gap:10px}.clinicalDecision h3{margin:0 0 6px;font-size:17px}.clinicalTransfer{border:1px solid #ccdce0;border-radius:10px;background:#f8fbfc;padding:12px;margin:10px 0}.clinicalTransfer summary{cursor:pointer;font-weight:750;color:#105f66;line-height:1.7}.clinicalTransfer p{line-height:1.85;margin:12px 0 0;padding-top:12px;border-top:1px solid #d5e2e6}.clinicalWarnings{background:#fff3df;color:#684217;border:1px solid #f1d39e;padding:18px;border-radius:15px;line-height:1.85;margin:18px 0}.clinicalRefs{padding:12px 16px;border:1px solid #d7e3e7;border-radius:12px}.clinicalRefs li{margin:8px 0;overflow-wrap:anywhere}.caseCard .clinicalBadge{margin-top:6px}.questionFigure{margin:16px 0;border:1px solid #cfdee3;padding:12px;border-radius:14px;background:#fff;max-width:100%}.questionFigure figcaption{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#345966;font-size:14px;padding:4px 4px 10px}.questionFigure img{width:auto;max-width:100%;height:auto;display:block;margin:auto;border-radius:6px;background:#fff}.figureLink{display:block;text-align:center;border:1px solid #e4ebed;border-radius:8px;padding:6px}.clinicalPart,.clinicalHero,.clinicalWarnings{overflow-wrap:anywhere}@media(max-width:620px){.clinicalClues{grid-template-columns:1fr}.clinicalHero,.clinicalPart,.clinicalWarnings{padding:14px}.clinicalStep,.clinicalDecision{gap:8px;padding:10px}.clinicalPart h2,.clinicalWarnings h2{font-size:19px}.clinicalHero p{font-size:16px}.questionFigure{padding:8px}}
+
+.languageBar{margin:14px 0;padding:13px;border:1px solid var(--stroke);background:#fff;border-radius:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--ink)}.langLabel{display:grid;line-height:1.45;margin-inline-end:auto}.langLabel b{font-size:1rem}.langLabel small,.langAvailability{font-size:.82rem;color:var(--muted)}.langAvailability{flex-basis:100%}.languageButtons{display:flex;padding:3px;background:#eef4f3;border:1px solid #dce7e6;border-radius:10px;gap:3px}.langBtn,.langTerms{min-height:40px;border-radius:8px;padding:8px 13px;font-size:.92rem}.langBtn.active{background:#087d72;color:white}.langTerms{border:1px solid #cddfdd;background:#fff;color:#125b56}.langTerms[aria-pressed="true"]{background:#d7eee9}.translationPending{font-size:.92rem;background:#fff8e9;border:1px solid #f0d7ac;border-radius:9px;padding:10px 12px;color:#81500c;margin:8px 0}.rationale p[lang=en],.explainChoice p[lang=en],.priorityBox p[lang=en],.clinicalLesson[lang=en],p[lang=en]{text-align:left;line-height:1.65}.clinicalLesson[lang=en] .clinicalHero{text-align:left}.clinicalClue strong{font-size:.95rem;color:var(--ink)}@media(max-width:560px){.languageBar{gap:7px;padding:10px}.langLabel{flex-basis:100%}.languageButtons{flex:1}.langBtn{flex:1}.langTerms{flex:1}}
+
+/* Compact single-row mobile bottom bar + floating More menu */
+.tabMore{display:none}
+.moreMenuBackdrop{display:block;position:fixed;inset:0;z-index:28;background:rgba(15,23,42,.36);backdrop-filter:blur(2px)}
+.moreMenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;position:fixed;z-index:29;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));background:#fff;border:1px solid #d9e5e8;border-radius:16px;padding:12px;box-shadow:0 14px 36px rgba(15,41,66,.22)}
+.moreItem{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:11px 12px;border-radius:12px;background:#f7fafb;border:1px solid #e3ecef;color:#27424f;font-size:.88rem;font-weight:700;min-height:46px}
+.moreItem svg{width:19px;height:19px;color:var(--accent)}
+.moreItem.active{background:#e0f2fe;border-color:#7dd3fc;color:var(--navy)}
+.moreThemeItem{grid-column:1/-1;justify-content:center;background:#F1F5F9;border-color:#CBD5E1;color:#0F2942}
+@media(max-width:780px){
+  nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;height:calc(60px + env(safe-area-inset-bottom))!important;gap:2px!important;padding:4px 6px env(safe-area-inset-bottom)!important;background:#ffffff!important;z-index:30}
+  .tabExtra{display:none!important}
+  .tabMore{display:inline-flex!important}
+  .tab{font-size:.72rem!important;min-height:48px!important;padding:4px 2px!important;gap:3px!important;border-radius:10px}
+  .tab svg{width:20px!important;height:20px!important}
+  main{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  #toast{bottom:calc(74px + env(safe-area-inset-bottom))!important}
+}
+
+/* UI Milestone 3: Clinical Academic Redesign (AMBOSS-inspired) + Night-Shift Dark Mode */
+:root{
+  --ink:#0F172A;
+  --muted:#475569;
+  --stroke:#DCE4EE;
+  --bg:#F8FAFC;
+  --panel:#FFFFFF;
+  --navy:#0F2942;
+  --accent:#0284C7;
+  --deep:#0369A1;
+  --mint:#E0F2FE;
+  --emerald:#059669;
+  --red:#E11D48;
+  --gold:#D97706;
+  --shadow:0 6px 24px rgba(15,41,66,.06),0 1px 3px rgba(15,41,66,.04);
+  --font:"Plus Jakarta Sans","IBM Plex Sans Arabic",Nabd,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rtl:"IBM Plex Sans Arabic",Nabd,system-ui,-apple-system,Tahoma,sans-serif;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--rtl);-webkit-font-smoothing:antialiased}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.drop:focus-within{outline:3px solid rgba(2,132,199,.45);outline-offset:2px}
+#header{background:#FFFFFF;border-bottom:1px solid var(--stroke);position:sticky;top:0;z-index:20}
+.logo{color:var(--navy);font-weight:800;letter-spacing:-.02em}
+.tab{color:#475569}
+.tab.active,.tab:hover{color:var(--navy)}
+.tab.active:after{background:var(--accent)}
+.primary{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(15,41,66,.16)}
+.primary:hover:not(:disabled){background:#163B5E}
+.secondary,.ib{border-color:var(--stroke);background:#fff;color:#1E293B}
+.secondary:hover:not(:disabled),.ib:hover,.plain:hover{background:#F1F5F9;border-color:#CBD5E1;color:var(--navy)}
+.ib.on{background:var(--mint);border-color:#7DD3FC;color:var(--deep)}
+.panel{background:var(--panel);border-color:var(--stroke);box-shadow:var(--shadow)}
+.banner,.clinicalHero{background:radial-gradient(ellipse at 0 95%,rgba(56,189,248,.22) 0%,transparent 72%),linear-gradient(128deg,#0B1F36 0%,#0F2942 56%,#143A5E 100%);color:#F8FAFC;box-shadow:0 14px 36px rgba(15,41,66,.18)}
+.banner h1,.clinicalHero h2{color:#FFFFFF;text-shadow:none}
+.mode,.clinicalEyebrow{color:#7DD3FC}
+.banner .ghost{border-color:rgba(186,230,253,.35);background:rgba(255,255,255,.08);color:#F8FAFC}
+.banner .ghost:hover{background:rgba(255,255,255,.16)}
+.progress{background:#E2E8F0}
+.progress div{background:linear-gradient(90deg,#0284C7,#0EA5E9)}
+.num{background:#F8FAFC;border-color:var(--stroke);color:#334155}
+.num.current{background:var(--navy);border-color:var(--navy);color:#fff}
+.num.right{background:#ECFDF5;color:#047857;border-color:#A7F3D0}
+.num.wrong{background:#FFF1F2;color:#BE123C;border-color:#FECDD3}
+.num.chosen{background:#E0F2FE;color:#0369A1;border-color:#BAE6FD}
+.badge{background:#E0F2FE;color:#0369A1}
+.badge.rose,.rose{background:#FFE4E6;color:#BE123C}
+.badge.amber,.amber,.notice.warn{background:#FEF3C7;color:#92400E}
+.stem{color:#0F172A;line-height:1.58}
+.option{border-color:var(--stroke);color:#1E293B;background:#FFFFFF}
+@media(hover:hover){.option:not(:disabled):not(.picked):hover{border-color:#7DD3FC;background:#F0F9FF}}
+.option.picked{border-color:var(--accent);background:#F0F9FF;box-shadow:inset 0 0 0 .5px var(--accent)}
+.option.picked b,.option.picked i{background:var(--accent);border-color:var(--accent);color:#fff}
+.option.correct{border-color:var(--emerald);background:#ECFDF5;box-shadow:inset 0 0 0 .5px var(--emerald)}
+.option.correct b,.option.correct i{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.option.incorrect{border-color:var(--red);background:#FFF1F2}
+.option.incorrect b,.option.incorrect i{background:var(--red);border-color:var(--red);color:#fff}
+.feedback{background:#ECFDF5;border:1px solid #A7F3D0;color:#0F172A}
+.feedback strong{color:#047857}
+.feedback.bad{background:#FFF1F2;border-color:#FECDD3}
+.feedback.bad strong{color:#BE123C}
+.explainChoice{background:#FFFFFF;border-color:var(--stroke)}
+.explainRight{border-inline-start:4px solid var(--emerald);background:#F0FDF4}
+.explainWrong{border-inline-start:4px solid var(--red);background:#FFF5F6}
+.priorityBox{background:#FFFBEB;border-color:#FCD34D;color:#78350F}
+.keywordBox{background:#F8FAFC;border-color:var(--stroke);color:#334155}
+.keywordChips span{background:#E0F2FE;border-color:#BAE6FD;color:#0369A1}
+.languageBar{background:#FFFFFF;border-color:var(--stroke)}
+.languageButtons{background:#F1F5F9;border-color:var(--stroke)}
+.langBtn.active{background:var(--navy);color:#fff}
+.langTerms{border-color:var(--stroke);color:var(--navy)}
+.langTerms[aria-pressed="true"]{background:var(--mint);border-color:#7DD3FC}
+.metrics div{background:#F1F5F9;color:#475569}
+.metrics div:first-child{background:#E0F2FE;color:#0369A1}
+.scoreRing{background:conic-gradient(var(--accent) var(--p),#E2E8F0 var(--p))}
+.scoreRing bdi{color:var(--navy)}
+.studyOverview,.conceptHint{background:#F0F9FF;border-color:#BAE6FD}
+.caseCard{background:linear-gradient(155deg,#FFFFFF,#F8FAFC);border-color:var(--stroke)}
+.modeIconSmall{background:#E0F2FE;color:var(--deep)}
+.clinicalBadge{background:#E0F2FE;color:#0369A1}
+.clinicalStep,.clinicalDecision{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalStep span,.clinicalNumber{background:var(--navy)}
+.clinicalClue{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalClue bdi{color:var(--deep)}
+.clinicalTransfer{background:#F8FAFC;border-color:var(--stroke)}
+.clinicalTransfer summary{color:var(--navy)}
+.examBack{background:#E0F2FE;color:var(--navy)}
+.moreMenu{background:#FFFFFF;border-color:var(--stroke);box-shadow:0 14px 36px rgba(15,41,66,.2)}
+.moreItem{background:#F8FAFC;border-color:var(--stroke);color:#1E293B}
+.moreItem.active{background:#E0F2FE;border-color:#7DD3FC;color:var(--navy)}
+#toast{background:var(--navy);color:#F8FAFC}
+@media(max-width:780px){
+  .tab.active{background:#E0F2FE;color:var(--navy)}
+  .tools{gap:6px}
+  .tools .ib{width:38px;height:38px}
+  .tools .primary{padding:0 11px;min-height:38px;font-size:.82rem}
+}
+@media(max-width:420px){
+  .logo{font-size:1.35rem}
+  .logo svg{width:34px;height:34px}
+  .tools .primary{padding:0 9px;font-size:.78rem;gap:4px}
+}
+
+/* Night-Shift Dark Mode (Calm Deep Navy-Slate for Long Clinical Study) */
+html[data-theme="dark"]{
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --stroke:#1E2D42;
+  --bg:#0B1220;
+  --panel:#111B2E;
+  --navy:#38BDF8;
+  --accent:#38BDF8;
+  --deep:#7DD3FC;
+  --mint:#0F2942;
+  --emerald:#34D399;
+  --red:#FB7185;
+  --gold:#FBBF24;
+  --shadow:0 10px 30px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] #header{background:rgba(11,18,32,.95);border-bottom-color:var(--stroke)}
+html[data-theme="dark"] .logo{color:#F8FAFC}
+html[data-theme="dark"] .tab{color:#94A3B8}
+html[data-theme="dark"] .tab.active,html[data-theme="dark"] .tab:hover{color:#38BDF8}
+html[data-theme="dark"] .primary{background:#0284C7;color:#FFFFFF;box-shadow:0 2px 10px rgba(2,132,199,.32)}
+html[data-theme="dark"] .primary:hover:not(:disabled){background:#0EA5E9}
+html[data-theme="dark"] .secondary,html[data-theme="dark"] .ib{background:#16233A;border-color:#263954;color:#E2E8F0}
+html[data-theme="dark"] .secondary:hover:not(:disabled),html[data-theme="dark"] .ib:hover,html[data-theme="dark"] .plain:hover{background:#1E2F4C;border-color:#38537A;color:#FFFFFF}
+html[data-theme="dark"] .ib.on{background:#0C2D4D;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .ib[data-do^="flag"].on{background:#422006;border-color:#B45309;color:#FBBF24}
+html[data-theme="dark"] .plain{color:#CBD5E1}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .languageBar,html[data-theme="dark"] .clinicalPart,html[data-theme="dark"] .questionFigure{background:var(--panel);border-color:var(--stroke);color:var(--ink)}
+html[data-theme="dark"] .banner,html[data-theme="dark"] .clinicalHero{background:radial-gradient(ellipse at 0 95%,rgba(56,189,248,.16) 0%,transparent 72%),linear-gradient(128deg,#0D1E36 0%,#122A48 100%);border:1px solid #1E3A5F}
+html[data-theme="dark"] .qtop,html[data-theme="dark"] .actions{border-color:var(--stroke)}
+html[data-theme="dark"] .stem,html[data-theme="dark"] .entry h3{color:#F8FAFC}
+html[data-theme="dark"] .option{background:#142138;border-color:#243652;color:#E2E8F0}
+@media(hover:hover){html[data-theme="dark"] .option:not(:disabled):not(.picked):hover{background:#1A2B47;border-color:#38BDF8}}
+html[data-theme="dark"] .option b{background:#1D2E4A;color:#CBD5E1}
+html[data-theme="dark"] .option i{border-color:#475569}
+html[data-theme="dark"] .option.picked{background:#0D2742;border-color:#38BDF8;box-shadow:inset 0 0 0 .5px #38BDF8}
+html[data-theme="dark"] .option.picked b,html[data-theme="dark"] .option.picked i{background:#0284C7;border-color:#38BDF8;color:#fff}
+html[data-theme="dark"] .option.correct{background:#062F24;border-color:#10B981;box-shadow:inset 0 0 0 .5px #10B981}
+html[data-theme="dark"] .option.correct b,html[data-theme="dark"] .option.correct i{background:#059669;border-color:#10B981;color:#fff}
+html[data-theme="dark"] .option.incorrect{background:#3B0F1B;border-color:#F43F5E}
+html[data-theme="dark"] .option.incorrect b,html[data-theme="dark"] .option.incorrect i{background:#E11D48;border-color:#F43F5E;color:#fff}
+html[data-theme="dark"] .feedback{background:#082A20;border-color:#065F46;color:#E2E8F0}
+html[data-theme="dark"] .feedback strong{color:#34D399}
+html[data-theme="dark"] .feedback.bad{background:#360F1A;border-color:#881337}
+html[data-theme="dark"] .feedback.bad strong{color:#FDA4AF}
+html[data-theme="dark"] .explainChoice{background:#132036;border-color:#233550;color:#E2E8F0}
+html[data-theme="dark"] .explainRight{background:#072A21;border-inline-start-color:#10B981}
+html[data-theme="dark"] .explainWrong{background:#310E18;border-inline-start-color:#F43F5E}
+html[data-theme="dark"] .priorityBox,html[data-theme="dark"] .clinicalWarnings{background:#2D1E08;border-color:#92400E;color:#FDE68A}
+html[data-theme="dark"] .translationPending{background:#2D1E08;border-color:#92400E;color:#FDE68A}
+html[data-theme="dark"] .keywordBox{background:#0E182A;border-color:var(--stroke);color:#CBD5E1}
+html[data-theme="dark"] .keywordChips span{background:#0F2942;border-color:#1D4E7A;color:#7DD3FC}
+html[data-theme="dark"] .badge{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .badge.rose,html[data-theme="dark"] .rose{background:#4C0519;color:#FDA4AF}
+html[data-theme="dark"] .badge.amber,html[data-theme="dark"] .amber,html[data-theme="dark"] .notice.warn{background:#451A03;color:#FCD34D}
+html[data-theme="dark"] .languageButtons{background:#0D1626;border-color:var(--stroke)}
+html[data-theme="dark"] .langBtn.active{background:#0284C7;color:#fff}
+html[data-theme="dark"] .langTerms{background:#16233A;border-color:#263954;color:#E2E8F0}
+html[data-theme="dark"] .langTerms[aria-pressed="true"]{background:#0F2942;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .progress{background:#1E293B}
+html[data-theme="dark"] .num{background:#152238;border-color:#243652;color:#CBD5E1}
+html[data-theme="dark"] .num.current{background:#0284C7;border-color:#38BDF8;color:#fff}
+html[data-theme="dark"] .num.right{background:#064E3B;border-color:#059669;color:#A7F3D0}
+html[data-theme="dark"] .num.wrong{background:#4C0519;border-color:#E11D48;color:#FDA4AF}
+html[data-theme="dark"] .num.chosen{background:#0F2942;border-color:#0284C7;color:#7DD3FC}
+html[data-theme="dark"] .num.held{background:#451A03;color:#FCD34D}
+html[data-theme="dark"] .metrics div{background:#152238;color:#94A3B8}
+html[data-theme="dark"] .metrics div:first-child{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .metrics bdi{color:#F8FAFC}
+html[data-theme="dark"] .scoreRing{background:conic-gradient(#38BDF8 var(--p),#1E293B var(--p))}
+html[data-theme="dark"] .scoreRing bdi{background:var(--panel);color:#38BDF8}
+html[data-theme="dark"] .caseCard{background:linear-gradient(155deg,#132036,#0E182B);border-color:var(--stroke)}
+html[data-theme="dark"] .clinicalBadge{background:#0F2942;color:#7DD3FC;border:1px solid #1E4976}
+html[data-theme="dark"] .modeIconSmall{background:#0F2942;color:#38BDF8}
+html[data-theme="dark"] .studyOverview,html[data-theme="dark"] .conceptHint,html[data-theme="dark"] .notice{background:#0E2138;border-color:#1D4066;color:#E2E8F0}
+html[data-theme="dark"] .clinicalStep,html[data-theme="dark"] .clinicalDecision,html[data-theme="dark"] .clinicalClue,html[data-theme="dark"] .clinicalTransfer{background:#142138;border-color:#243652}
+html[data-theme="dark"] .clinicalStep span,html[data-theme="dark"] .clinicalNumber{background:#0284C7;color:#fff}
+html[data-theme="dark"] .clinicalClue bdi,html[data-theme="dark"] .clinicalTransfer summary,html[data-theme="dark"] .englishSubtitle{color:#7DD3FC}
+html[data-theme="dark"] .sourceTable{background:#132036;border-color:#243652}
+html[data-theme="dark"] .sourceTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .sourceTable th,html[data-theme="dark"] .sourceTable td{border-color:#263A59}
+html[data-theme="dark"] dialog{background:var(--panel);color:var(--ink);border:1px solid var(--stroke)}
+html[data-theme="dark"] select,html[data-theme="dark"] input:not([type=checkbox],[type=radio]),html[data-theme="dark"] textarea{background:#0D1626;border-color:#263954;color:#F1F5F9}
+html[data-theme="dark"] .drop{background:#0E2138;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .examBack{background:#0F2942;color:#7DD3FC}
+html[data-theme="dark"] .count,html[data-theme="dark"] .mapbox>.secondary{color:#CBD5E1}
+html[data-theme="dark"] .qtop .ib{background:#16233A}
+html[data-theme="dark"] #toast{background:#0284C7;color:#FFFFFF}
+html[data-theme="dark"] .moreMenu{background:#111B2E;border-color:#243652;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+html[data-theme="dark"] .moreItem{background:#16233A;border-color:#243652;color:#E2E8F0}
+html[data-theme="dark"] .moreItem.active{background:#0F2942;border-color:#38BDF8;color:#7DD3FC}
+html[data-theme="dark"] .moreThemeItem{background:#0F2942;border-color:#1D4E7A;color:#7DD3FC}
+@media(max-width:780px){
+  html[data-theme="dark"] nav{background:#0B1220!important;border-top-color:var(--stroke)!important;box-shadow:0 -4px 20px rgba(0,0,0,.45)!important}
+  html[data-theme="dark"] .tab.active{background:#0F2942;color:#38BDF8}
+}
+
+/* UI Milestone 4: Exam-Focus Priority Highlights, Rationale Status Pills & Thumb-Friendly Mobile Controls */
+.priorityCue{background:rgba(217,119,6,.14);color:#92400E;padding:0 5px;border-radius:6px;border-bottom:2px solid rgba(217,119,6,.48);font-weight:800}
+html[data-theme="dark"] .priorityCue{background:rgba(251,191,36,.16);color:#FDE68A;border-bottom-color:rgba(251,191,36,.5)}
+.explainHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.explainHead bdi{margin-bottom:0;flex:1;min-width:180px}
+.explainTag{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.explainTag.ok{background:#D1FAE5;color:#065F46}
+.explainTag.no{background:#FFE4E6;color:#9F1239}
+html[data-theme="dark"] .explainTag.ok{background:#064E3B;color:#A7F3D0}
+html[data-theme="dark"] .explainTag.no{background:#4C0519;color:#FDA4AF}
+.option{transition:transform .1s ease,background .15s ease,border-color .15s ease}
+.option:not(:disabled):active{transform:scale(.99)}
+@media(max-width:640px){
+  .quiz .actions{gap:8px;padding-top:16px}
+  .quiz .actions .primary{min-height:48px;flex:1;font-size:.95rem;border-radius:12px}
+  .quiz .actions .secondary,.quiz .actions .plain{min-height:48px;padding-inline:14px;border-radius:12px}
+}
+
+/* NABD v32 P1–P3: Lab Table, Key Comparison, Verification Tiers, Collapsible Map Drawer, Secondary Delete Menu, 320px Mobile Safety */
+.labTableWrap{margin:14px 0 18px;border:1px solid var(--stroke);border-radius:14px;background:#F8FAFC;padding:12px 14px;max-width:100%}
+.labCaption{font-weight:800;font-size:.88rem;color:var(--navy);margin-bottom:8px}
+.labScroll{direction:ltr;text-align:left;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:10px}
+.labTable{width:100%;border-collapse:collapse;font-size:.86rem;font-family:var(--font);min-width:440px;direction:ltr}
+.labTable th,.labTable td{padding:7px 10px;border:1px solid var(--stroke);text-align:left;vertical-align:top;white-space:nowrap}
+.labTable td:first-child{white-space:normal;min-width:140px}
+.labTable th{background:#E2E8F0;color:#0F2942;font-weight:700;font-size:.82rem}
+.labTable tr.labFlag td{background:#FEF3C7;color:#78350F}
+.labNote{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.6}
+.labCompact{margin:8px 0;font-size:.88rem}
+.labCompact summary{cursor:pointer;color:var(--deep);font-weight:700}
+.rawSourceBox{margin-top:8px;font-size:.82rem;color:var(--muted)}
+.rawSourceBox summary{cursor:pointer;font-weight:600}
+.rawSourceBox p{margin-top:6px;padding:8px 10px;background:#FFFFFF;border:1px dashed var(--stroke);border-radius:8px;font-family:var(--font);line-height:1.5;word-break:break-word}
+.keyCompare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 14px;padding:10px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke)}
+.keyCompare.hasDiff{border-color:#F59E0B;background:#FFFBEB}
+.keyCompare>div{display:flex;flex-direction:column;gap:2px}
+.keyCompare small{font-size:.74rem;color:var(--muted);font-weight:600}
+.keyCompare bdi{font-size:.95rem;font-weight:800;color:var(--navy)}
+.keyCompare bdi span{font-size:.76rem;font-weight:600;color:var(--muted)}
+.tierStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tierStrip>div{padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);background:#F8FAFC;display:flex;flex-direction:column;gap:2px}
+.tierStrip b{font-size:1.25rem;color:var(--navy);line-height:1.2}
+.tierStrip span{font-size:.78rem;color:var(--muted);line-height:1.35}
+.explainStep{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke)}
+.explainStep h3{font-size:.95rem;margin-bottom:6px;color:var(--navy)}
+.evidenceBox{background:#F0F9FF;border-color:#BAE6FD}
+.takeawayBox{background:#ECFDF5;border-color:#A7F3D0}
+.mapDrawer{margin-top:12px;border:1px solid var(--stroke);border-radius:16px;background:var(--panel);overflow:hidden}
+.mapDrawerSummary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:700;color:var(--navy);user-select:none}
+.mapDrawerSummary::-webkit-details-marker{display:none}
+.mapDrawerSummary span{display:inline-flex;align-items:center;gap:8px}
+.mapDrawer .mapbox{border:none;box-shadow:none;margin:0;border-top:1px solid var(--stroke);border-radius:0}
+.entryActions{align-items:center}
+.cardMore{position:relative;margin-inline-start:auto}
+.cardMore summary{list-style:none;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--stroke);border-radius:10px;background:#FFFFFF;color:var(--muted);font-weight:800;font-size:1.1rem;line-height:1}
+.cardMore summary::-webkit-details-marker{display:none}
+.cardMoreMenu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:15;min-width:155px;padding:6px;border-radius:12px;background:#FFFFFF;border:1px solid var(--stroke);box-shadow:0 12px 28px rgba(15,41,66,.16)}
+.cardMoreMenu button{width:100%;justify-content:flex-start}
+.search input[type=search]{padding-inline-start:42px;padding-inline-end:14px}
+html[data-theme="dark"] .labTableWrap,html[data-theme="dark"] .tierStrip>div,html[data-theme="dark"] .explainStep{background:#132036;border-color:#243652;color:#E2E8F0}
+html[data-theme="dark"] .labCaption,html[data-theme="dark"] .tierStrip b,html[data-theme="dark"] .explainStep h3,html[data-theme="dark"] .mapDrawerSummary,html[data-theme="dark"] .keyCompare bdi{color:#7DD3FC}
+html[data-theme="dark"] .labTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .labTable th,html[data-theme="dark"] .labTable td{border-color:#263A59}
+html[data-theme="dark"] .labTable tr.labFlag td{background:#422006;color:#FDE68A}
+html[data-theme="dark"] .rawSourceBox p{background:#0D1626;border-color:#263954;color:#CBD5E1}
+html[data-theme="dark"] .keyCompare{background:#132036;border-color:#243652}
+html[data-theme="dark"] .keyCompare.hasDiff{background:#2D1E08;border-color:#B45309}
+html[data-theme="dark"] .evidenceBox{background:#0E2138;border-color:#1D4066}
+html[data-theme="dark"] .takeawayBox{background:#062F24;border-color:#065F46}
+html[data-theme="dark"] .cardMore summary,html[data-theme="dark"] .cardMoreMenu{background:#16233A;border-color:#263954;color:#E2E8F0}
+@media(max-width:780px){
+  .tierStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .keyCompare{grid-template-columns:1fr}
+  .mapDrawer{display:none}
+}
+@media(max-width:560px){
+  .languageButtons{flex:1 1 100%;min-width:0;max-width:100%}
+  .langBtn{flex:1;min-width:0;padding:7px 8px;font-size:.86rem;white-space:nowrap}
+  .langTerms{flex:1 1 100%;width:100%;min-width:0;padding:7px 10px;font-size:.86rem;justify-content:center}
+}
+@media(max-width:390px){
+  .container{padding-inline:10px}
+  .quiz{padding:16px 14px 20px}
+  .stem{font-size:1.08rem}
+  .option{padding:10px 12px;gap:10px;font-size:.96rem}
+  .topbar{gap:6px}
+  .logo{font-size:1.18rem}
+  .logo svg{width:30px;height:30px}
+  .tools .primary{padding:0 8px;font-size:.74rem;min-height:36px}
+  .tools .ib{width:34px;height:34px}
+  nav .tab{font-size:.66rem;padding-inline:2px;gap:2px}
+  .banner{gap:10px;padding:12px 13px}
+  .bannerInner{min-width:0;flex:1}
+  .mode{white-space:nowrap;display:inline-flex;align-items:center}
+  .banner h1{font-size:1rem;line-height:1.35}
+  .phoneGrid{margin-inline-end:0!important;flex-shrink:0;padding:6px 10px;position:relative;z-index:2}
+  .art{opacity:.25;pointer-events:none}
+}
+
+/* NABD v34: Saudi SNLE & UAE DHA/DOH Mock Exam Simulator, Break Screen & Blueprint Report */
+.mode{flex-wrap:wrap;max-width:100%;row-gap:4px}
+.mode .timer{white-space:nowrap;flex-shrink:0}
+.bannerBtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.bannerBtns .ghost{margin-top:0}
+.presetPromo{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#F0F9FF;border:1px solid #BAE6FD;margin-bottom:14px}
+.presetPromo b{display:block;color:var(--navy);font-size:.95rem}
+.presetPromo p{margin-top:3px;font-size:.82rem}
+.presetGroupTitle{margin:16px 0 8px;font-size:1rem;color:var(--navy)}
+.presetGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.examPresetCard{padding:14px;border-radius:14px;border:1px solid var(--stroke);background:#F8FAFC;display:flex;flex-direction:column;gap:7px}
+.examPresetCard h3{font-size:1rem;margin:6px 0 0;color:var(--ink)}
+.examMetaLine{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink);line-height:1.5}
+.examMetaLine svg{color:var(--accent);flex-shrink:0}
+.domainChips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0}
+.domainChips span{font-size:.76rem;padding:3px 8px;border-radius:999px;background:#FFFFFF;border:1px solid var(--stroke);color:var(--ink)}
+.domainChips b{color:var(--navy)}
+.examNote{font-size:.8rem;line-height:1.6}
+.examPresetCard .row{margin-top:auto;padding-top:4px}
+.criteriaDetails{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--stroke);background:#FFFFFF}
+.criteriaDetails summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.criteriaTable{width:100%;border-collapse:collapse;font-size:.84rem;min-width:560px;margin-top:10px}
+.criteriaTable th,.criteriaTable td{padding:8px 10px;border:1px solid var(--stroke);text-align:right;vertical-align:top;line-height:1.5}
+.criteriaTable th{background:#E2E8F0;color:#0F2942;font-weight:700;white-space:nowrap}
+.breakCard{max-width:740px;width:100%;margin:0 auto;padding:28px 24px;text-align:center;display:grid;gap:14px;overflow:hidden}
+.breakCard>*{min-width:0}
+.breakCard .row button{max-width:100%;white-space:normal;text-align:center}
+.breakCard h1{font-size:1.5rem;color:var(--navy);overflow-wrap:anywhere}
+.breakClock{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:4px auto;padding:12px 24px;border-radius:999px;background:#E0F2FE;color:#0F2942;font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.examVerdict{padding:16px 18px;border-radius:16px;margin-bottom:16px;border:1px solid var(--stroke)}
+.examVerdict.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.examVerdict.no{background:#FFF1F2;border-color:#FECDD3;color:#9F1239}
+.examVerdict strong{display:block;font-size:1.05rem;margin-bottom:4px}
+.examVerdict small{display:block;margin-top:6px;opacity:.88;line-height:1.5}
+.domainReport{display:grid;gap:12px;margin-top:14px}
+.domainRow{display:grid;gap:6px}
+html[data-theme="dark"] .presetPromo,html[data-theme="dark"] .criteriaDetails{background:#0E2138;border-color:#1D4066;color:#E2E8F0}
+html[data-theme="dark"] .examPresetCard{background:#132036;border-color:#243652}
+html[data-theme="dark"] .domainChips span{background:#0D1626;border-color:#243652;color:#CBD5E1}
+html[data-theme="dark"] .criteriaTable th{background:#1B2E4B;color:#F8FAFC}
+html[data-theme="dark"] .criteriaTable th,html[data-theme="dark"] .criteriaTable td{border-color:#263A59}
+html[data-theme="dark"] .breakClock{background:#0F2942;color:#38BDF8}
+html[data-theme="dark"] .examVerdict.ok{background:#062F24;border-color:#065F46;color:#A7F3D0}
+html[data-theme="dark"] .examVerdict.no{background:#3B0F1B;border-color:#881337;color:#FDA4AF}
+@media(max-width:700px){
+  .presetGrid{grid-template-columns:1fr}
+  .breakCard{padding:18px 14px}
+  .breakCard h1{font-size:1.25rem}
+  .breakCard .metrics{margin:8px 0;gap:8px}
+}
+/* M7-PWA: Instant Boot Loading Skeleton */
+@keyframes nabdPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.bootSkeleton{max-width:760px;margin:28px auto;padding:24px;display:grid;gap:14px}
+.skelBrand{display:grid;gap:4px;margin-bottom:4px}
+.skelBrand strong{font-size:1.2rem;color:var(--navy)}
+.skelBrand span{font-size:.9rem;color:var(--muted)}
+.skelBar,.skelOpt{border-radius:10px;background:linear-gradient(90deg,#E2E8F0,#F1F5F9,#E2E8F0);animation:nabdPulse 1.3s ease-in-out infinite}
+.skelBar{height:16px}.skelBar.w60{width:60%}.skelBar.w95{width:95%}.skelBar.w85{width:85%}
+.skelOpt{height:52px;border-radius:12px}
+html[data-theme="dark"] .skelBar,html[data-theme="dark"] .skelOpt{background:linear-gradient(90deg,#16233A,#1E304F,#16233A)}
+
+
+</style>
+</head>
+<body>
+<template id="logo"><svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+<defs><linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153B61"/><stop offset="1" stop-color="#0F2942"/></linearGradient></defs>
+<rect width="48" height="48" rx="13" fill="url(#brand-g)"/>
+<path d="M7 25h8.5l3.5-9.5 5 18.5 5-14 3 5H41" stroke="#38BDF8" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1"/>
+<circle cx="40.5" cy="25" r="2.6" fill="#F43F5E"/>
+</svg>
+</template>
+<template id="hero-art"><svg width="220" height="210" class="art" aria-hidden="true" viewBox="0 0 220 210" fill="none">
+<defs>
+ <linearGradient id="tube" x1=".05" x2="1" y1=".4" y2=".5"><stop stop-color="#38BDF8"/><stop offset=".23" stop-color="#7DD3FC"/><stop offset=".6" stop-color="#0EA5E9"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+ <linearGradient id="silver" x1="0" x2=".83" y1=".23" y2=".83"><stop stop-color="#BAE6FD"/><stop offset=".3" stop-color="white"/><stop offset=".71" stop-color="#CBD5E1"/><stop offset=".98" stop-color="#F0F9FF"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2=".96" y2=".36"><stop stop-color="#335C81"/><stop offset=".23" stop-color="#E0F2FE"/><stop offset=".45" stop-color="#7FA6C4"/><stop offset=".74" stop-color="#F0F9FF"/><stop offset="1" stop-color="#2A4D6E"/></linearGradient>
+ <radialGradient id="pearl" cx=".33" cy=".25" r=".85"><stop stop-color="white"/><stop offset=".72" stop-color="#E0F2FE"/><stop offset="1" stop-color="#94B5CE"/></radialGradient>
+ <filter id="artshadow" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#061626" flood-opacity=".42"/></filter>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 111h23l8-13 9 20 6-7h64l15-1 7-12 10 23 15-57 13 64 10-25 6 8h33" stroke="#7DD3FC" stroke-width="1.6" opacity=".28"/>
+ <g filter="url(#artshadow)" transform="rotate(-18 92 110)">
+ <path d="M84 111v29c0 45 66 69 66 2V113" stroke="#0C3559" stroke-width="14"/>
+ <path d="M84 111v29c0 45 66 69 66 2V113" stroke="url(#tube)" stroke-width="11"/>
+ <path d="M81 119v21c0 45 66 69 66 2V123" stroke="#E0F2FE" opacity=".42" stroke-width="2"/>
+ <path d="M64 26c-27-9-29 15-23 43M104 26c27-9 29 15 23 43" stroke="#476D91" stroke-width="8"/>
+ <path d="M64 25c-27-9-29 15-23 43M104 25c27-9 29 15 23 43" stroke="url(#silver)" stroke-width="6"/>
+ <path d="M57 24l10 3m44-3-10 3" stroke="#0B2540" stroke-width="13"/>
+ <path d="M57 21l10 3m44-3-10 3" stroke="#60A5FA" opacity=".5" stroke-width="3"/>
+ <path d="M40 66C47 132 121 132 128 66" stroke="#0C2D4D" stroke-width="16"/>
+ <path d="M40 66C47 132 121 132 128 66" stroke="url(#tube)" stroke-width="12"/>
+ <path d="M37 68C44 128 118 131 125 68" stroke="#E0F2FE" opacity=".48" stroke-width="2"/>
+ <rect x="76" y="112" width="16" height="20" rx="5" fill="url(#metal)"/>
+ <rect x="142" y="107" width="16" height="20" rx="5" fill="url(#metal)"/>
+ <circle cx="150" cy="96" r="27" fill="#0B2A47"/>
+ <circle cx="150" cy="94" r="25" fill="url(#silver)" stroke="url(#metal)" stroke-width="3"/>
+ <circle cx="150" cy="94" r="20" stroke="#648BB0" stroke-width="1.5" fill="url(#pearl)"/>
+ <circle cx="150" cy="94" r="12" fill="url(#metal)"/>
+ <circle cx="150" cy="93" r="9" fill="#0284C7"/><circle cx="149" cy="92" r="7" fill="url(#tube)"/>
+ </g>
+</g>
+</svg>
+</template>
+<header id="header"></header>
+<div id="status" role="status"></div>
+<main id="app" class="container"><section class="panel bootSkeleton" aria-busy="true" aria-label="جاري تحميل بنك الأسئلة"><div class="skelBrand"><strong>نَبض · برومترك التمريض</strong><span>جاري تجهيز الأسئلة الموثّقة وجلسة التدريب…</span></div><div class="skelBar w60"></div><div class="skelBar w95"></div><div class="skelBar w85"></div><div class="skelOpt"></div><div class="skelOpt"></div><div class="skelOpt"></div></section></main>
+<div id="moreHost"></div>
+<dialog id="sheet" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="payload">null</script>
+<script id="main-js">
+'use strict';
+(()=>{
+const icons={"BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","BookmarkCheck":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/><path d=\"m9 10 2 2 4-4\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","ListRestart":"<path d=\"M21 5H3\"/><path d=\"M7 12H3\"/><path d=\"M7 19H3\"/><path d=\"M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14\"/><path d=\"M11 10v4h4\"/>","BookOpenCheck":"<path d=\"M12 21V7\"/><path d=\"m16 12 2 2 4-4\"/><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","PencilLine":"<path d=\"M13 21h8\"/><path d=\"m15 5 4 4\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","Stethoscope":"<path d=\"M11 2v2\"/><path d=\"M5 2v2\"/><path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\"/><path d=\"M8 15a6 6 0 0 0 12 0v-3\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","FileUp":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>","FileJson":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1\"/><path d=\"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","FilePlus2":"<path d=\"M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M14 19h6\"/><path d=\"M17 16v6\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","OctagonAlert":"<path d=\"M12 16h.01\"/><path d=\"M12 8v4\"/><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","Ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","CheckCircle2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","HeartPulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","MonitorSmartphone":"<path d=\"M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8\"/><path d=\"M10 19v-3.96 3.15\"/><path d=\"M7 19h5\"/><rect width=\"6\" height=\"10\" x=\"16\" y=\"12\" rx=\"2\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","RefreshCcw":"<path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/><path d=\"M16 16h5v5\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","PlusCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","CloudOff":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","CircleStop":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>","Moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>"}
+const topics=['مكافحة العدوى','التواصل التمريضي','العلامات الحيوية']
+const reading=[
+ ['CDC · Infection Control','https://www.cdc.gov/infection-control/hcp/core-practices/index.html'],
+ ['AHRQ · SBAR','https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html'],
+ ['AHRQ · Teach-Back','https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html'],
+ ['MedlinePlus · Vital Signs','https://medlineplus.gov/vitalsigns.html'],
+ ['MedlinePlus · Blood Pressure','https://medlineplus.gov/lab-tests/measuring-blood-pressure/'],
+ ['CDC · Hand Hygiene','https://www.cdc.gov/clean-hands/hcp/clinical-safety/']
+]
+const demo=[
+ [0,'A nurse has just removed gloves after providing patient care. What should the nurse do next?',
+ ['Document the care provided','Perform hand hygiene','Put on a fresh pair of gloves','Prepare supplies for the next patient'],1,
+ 'يجب تنظيف اليدين فور خلع القفازات، حتى لو بدت اليدان نظيفتين. القفازات لا تغني عن نظافة اليدين.',5],
+ [1,'During an SBAR call, the nurse explains why the patient was admitted last week. Which part of SBAR does this represent?',
+ ['Situation','Assessment','Recommendation','Background'],3,
+ 'سبب الدخول السابق جزء من التاريخ المرتبط بالحالة الحالية، لذلك يندرج تحت الخلفية (Background).',1],
+ [2,'The chart shows a blood pressure of 118/74 mmHg. Which value is the diastolic pressure?',
+ ['74 mmHg','118 mmHg','44 mmHg','192 mmHg'],0,
+ 'الضغط الانبساطي هو الرقم الثاني في قراءة ضغط الدم، ويعبّر عن الضغط في الشرايين أثناء راحة القلب بين النبضات.',4],
+ [0,'After assisting a patient, the nurse notices visible dirt on both hands. Which method of hand hygiene is indicated?',
+ ['Use an alcohol hand rub only','Wipe with a dry paper towel','Wash with soap and water','Rinse with water alone'],2,
+ 'توصي مراكز مكافحة الأمراض والوقاية منها باستخدام الماء والصابون عند وجود اتساخ واضح على اليدين.',0],
+ [1,'Which question best uses teach-back after a nurse explains a discharge plan?',
+ ['“Do you understand everything?”','“Do you have a copy of the plan?”','“Can you read this paragraph aloud?”','“How will you follow this plan at home?”'],3,
+ 'وصف المريض للخطوات بكلماته يوضّح ما فهمه من الشرح، ويتيح للممرّض توضيح أي جزء غير واضح.',2],
+ [2,'A nurse counts 16 complete breaths in one minute. Under which heading should this observation be documented?',
+ ['Respiratory rate','Pulse rate','Blood pressure','Body temperature'],0,
+ 'يُسجَّل عدد مرات التنفس في الدقيقة تحت معدل التنفس.',3],
+ [0,'A newly admitted patient has no known infection. Which approach applies to routine care?',
+ ['Wait for culture results before using precautions','Apply standard precautions','Use precautions only for invasive procedures','Use precautions only if a fever develops'],1,
+ 'تُطبّق الاحتياطات القياسية في رعاية كل المرضى حتى في غياب عدوى معروفة أو مشتبه بها.',0],
+ [1,'A nurse tells a colleague, “I think the patient’s condition has changed since this morning.” Which SBAR component expresses this judgment?',
+ ['Situation','Background','Assessment','Recommendation'],2,
+ 'عند التعبير عن تفسير الملاحظات والحكم على الحالة يستخدم الممرّض جزء التقييم (Assessment).',1],
+ [2,'Which observation is normally recorded in beats per minute?',
+ ['Temperature','Arterial pressure','Respiratory rate','Pulse rate'],3,
+ 'النبض يعكس معدل ضربات القلب ويُسجَّل بوحدة نبضة في الدقيقة.',3],
+ [0,'The nurse has adjusted a patient’s bed rail without touching the patient. What is indicated before leaving the bedside?',
+ ['Perform hand hygiene','Wait until the end of the round','Clean hands only if the rail looks dirty','Put on a pair of gloves for the hallway'],0,
+ 'ملامسة البيئة المحيطة بالمريض، مثل حاجز السرير، من دواعي تنظيف اليدين حتى من دون لمس المريض نفسه.',0],
+ [1,'The nurse ends a handoff by asking the clinician to examine the patient now. Which SBAR component is this?',
+ ['Background','Recommendation or request','Assessment','Situation'],1,
+ 'طلب إجراء محدّد وتوضيح توقيته يقع ضمن التوصية أو الطلب في نهاية التواصل المنظّم.',1],
+ [2,'Which unit belongs with a blood pressure reading in a routine vital signs record?',
+ ['Breaths/min','°C','mmHg','Beats/min'],2,
+ 'تُعبّر وحدة المليمتر الزئبقي عن الضغط. تُستخدم لعرض القراءتين الانقباضية والانبساطية.',4]
+].map(([t,text,opts,key,why,ref],i)=>({id:'demo'+i,text,opts,key,why,ref,topic:topics[t],demo:true,src:[],hold:false,fix:null}))
+
+const $=id=>document.getElementById(id)
+const app=$('app'), dlg=$('sheet')
+const shareData=JSON.parse($('payload').textContent)
+const shared=Boolean(shareData)
+const html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icon=(n,w=20)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${icons[n]}</svg>`
+const act=(command,label,style='secondary',ic='',attrs='')=>`<button type="button" class="${style}" data-do="${command}" ${attrs}>${ic?icon(ic,19):''}${label}</button>`
+const ib=(name,cmd,title,on=false)=>act(cmd,icon(name,21),'ib'+(on?' on':''),'',`title="${html(title)}" aria-label="${html(title)}"`)
+const opt=(name,v,selected)=>`<option value="${html(v)}" ${String(v)===String(selected)?'selected':''}>${html(name)}</option>`
+const abc=i=>Number.isInteger(i)?String.fromCharCode(65+i):'—'
+const optionsFrom=(list,sel)=>list.map(a=>opt(a,a,sel)).join('')
+const newId=()=>typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)
+const sig=q=>JSON.stringify([q.text,...q.opts].map(s=>s.normalize('NFKC').trim().replace(/\s+/g,' ')))
+const originalKeyOf=q=>Object.prototype.hasOwnProperty.call(q,'originalKey')?q.originalKey:q.key
+const keyOf=q=>q.fix??(q.reviewStatus==='verified'&&Number.isInteger(q.reviewedKey)?q.reviewedKey:q.key)
+const isArabic=s=>/[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/.test(s)
+const sourceQuestion=q=>!!q&&!q.demo&&(!!q.src?.some(s=>s.file)||(shared&&q.id?.startsWith('copy')))
+const structureIssue=q=>q?.parseIssue||((isArabic((q?.text||'')+' '+(q?.opts||[]).join(' ')))?'نص غير إنجليزي أو تعليق داخل السؤال؛ يحتاج مراجعة المصدر':'')
+const validFigure=q=>!!q?.sourceFigure&&typeof q.sourceFigure.path==='string'&&/^figures\/[0-9a-f-]{36}\.png$/.test(q.sourceFigure.path)&&q.sourceFigure.path==='figures/'+q.id+'.png'
+const figureReady=q=>!q?.figureBlocked&&(!q?.figureRequired||validFigure(q))
+const ready=q=>sourceQuestion(q)&&figureReady(q)&&!q.duplicateOf&&!structureIssue(q)&&!q.hold&&Number.isInteger(keyOf(q))&&keyOf(q)>=0&&keyOf(q)<q.opts.length
+const hasVerifiedKey=q=>ready(q)&&q.reviewStatus==='verified'&&Number.isInteger(q.reviewedKey)&&keyOf(q)===q.reviewedKey&&!q.manualOverride
+const verifiedReady=q=>hasVerifiedKey(q)&&Array.isArray(q.optionWhy)&&q.optionWhy.length===q.opts.length&&q.optionWhy.every(x=>typeof x==='string'&&x.trim())
+const clinicalAudited=q=>verifiedReady(q)&&(q.clinicalReviewed===true||String(q.whyOrigin||'').includes('مراجعة سريرية مستقلة'))
+let noticeTimer
+function toast(s){clearTimeout(noticeTimer);$('toast').textContent=s;$('toast').classList.add('visible');noticeTimer=setTimeout(()=>$('toast').classList.remove('visible'),3800)}
+function modal(title,body,footer='',wide=false,keep=false){
+  let scroll=keep?dlg.querySelector('.dialogBody')?.scrollTop:0
+  dlg.className=wide?'wide':''
+  dlg.innerHTML=`<div class="dialogTop"><h2 id="dt">${html(title)}</h2>${ib('X','close','إغلاق')}</div><div class="dialogBody">${body}</div>${footer?'<div class="dialogFoot">'+footer+'</div>':''}`
+  if(!dlg.open)dlg.showModal()
+  dlg.querySelector('.dialogBody').scrollTop=scroll||0
+}
+function close(){dlg.close();dlg.innerHTML=''}
+function empty(iconName,title,sub='',button=''){
+  return `<div class="empty"><span>${icon(iconName,34)}</span><h3>${title}</h3><p>${sub}</p>${button}</div>`
+}
+let extractionReview=[],conditionsData=[];
+let db,all=new Map(),resources=new Map(),stats={},sess=null,view='quiz',tickId,transient=false,bankMeta={},topicsData=[],deletedIds=new Set()
+const allQ=()=>Array.from(all.values()).filter(sourceQuestion)
+const primary=()=>allQ().filter(q=>!q.duplicateOf)
+const sourceLinks=[] // Public site: original Drive file addresses remain private; retain source filenames/page numbers.
+function fileLink(file){return sourceLinks.find(([tag])=>String(file).includes(tag))?.[1]||''}
+const state=q=>stats[q.id]||{}
+const missed=q=>ready(q)&&state(q).last!=null&&state(q).last!==keyOf(q)
+const answered=s=>Object.keys(s.seen).filter(id=>s.seen[id]&&ready(all.get(id)))
+function volatile(){
+ transient=true
+ $('status').innerHTML='التخزين المحلي غير متاح. احفظ نسخة من الأسئلة قبل مغادرة الصفحة.'
+}
+async function boot(){
+ let init=null,items=[],history=[],materials=[],meta=null,aux=null
+ try{
+  db=await new Promise((resolve,reject)=>{
+    const req=indexedDB.open(shared?'nabd-copy-'+shareData.code:'nabd-study-v1',2)
+    req.onupgradeneeded=()=>{for(let n of ['bank','score','session','resources'])if(!req.result.objectStoreNames.contains(n))req.result.createObjectStore(n)}
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+  })
+  const tx=db.transaction(['bank','score','session','resources'])
+  const read=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})
+  ;[items,history,init,materials,meta,aux]=await Promise.all([read(tx.objectStore('bank').getAll()),read(tx.objectStore('score').getAll()),read(tx.objectStore('session').get('current')),read(tx.objectStore('resources').getAll()),read(tx.objectStore('session').get('bankMeta')),read(tx.objectStore('session').get('bankAux'))])
+ }catch{volatile()}
+ for(let q of shared?shareData.questions:[])if(sourceQuestion(q))all.set(q.id,q)
+ for(let q of items)if(sourceQuestion(q))all.set(q.id,q)
+ for(let item of history)stats[item.id]=item
+ for(let material of materials)resources.set(material.id,material)
+ bankMeta=meta||{};deletedIds=new Set(bankMeta.deleted||[])
+ if(aux){topicsData=aux.topics||[];extractionReview=aux.extractionReview||[];conditionsData=aux.conditions||[]}
+ if(!shared){
+   try{
+     let needBank=!items.length||!aux
+     try{
+       const mr=await fetch('./bank-manifest.json',{cache:'no-store'})
+       if(mr.ok){
+         const manifest=await mr.json()
+         if(manifest?.version&&manifest.version!==bankMeta.version)needBank=true
+       }else needBank=true
+     }catch{needBank=true}
+     if(needBank){
+       const response=await fetch('./bank-data.json',{cache:'no-store'})
+       if(response.ok){
+         const base=await response.json()
+         if(base.type==='nabd-questions-1'&&Array.isArray(base.questions)){
+           bankMeta.report=base.report||{}
+           topicsData=base.topics||[];extractionReview=base.extractionReview||[];conditionsData=base.conditions||[]
+           let noteList=[]
+           try{const nr=await fetch('./source-notes.json',{cache:'no-store'});if(nr.ok){noteList=await nr.json();for(const r of noteList)resources.set(r.id,r)}}catch{}
+           const changed=[]
+           for(const q of base.questions){
+             if(!sourceQuestion(q)||deletedIds.has(q.id))continue
+             let old=all.get(q.id)
+             let next={...old,...q}
+             if(old?.note!==undefined)next.note=old.note
+             if(old?.manualOverride){next.manualOverride=true;next.fix=old.fix;next.hold=!!old.hold}
+             if(old&&Number.isInteger(old.fix)&&old.fix!==q.fix){next.fix=old.fix;if(!q.parseIssue&&!q.duplicateOf)next.hold=!!old.hold}
+             if(old?.note&&old.hold)next.hold=true
+             if(structureIssue(next)||next.duplicateOf||!figureReady(next))next.hold=true
+             all.set(q.id,next);changed.push(next)
+           }
+           bankMeta.version=base.version;bankMeta.deleted=[...deletedIds]
+           await save({questions:changed,materials:noteList,session:false,meta:true,aux:{topics:topicsData,extractionReview,conditions:conditionsData}})
+         }
+       }
+     }else if(!resources.size){
+       try{const nr=await fetch('./source-notes.json');if(nr.ok){const nl=await nr.json();for(const r of nl)resources.set(r.id,r);await save({materials:nl,session:false})}}catch{}
+     }
+   }catch(e){console.warn('Unable to refresh supplied bank',e)}
+ }
+ if(init&&init.ids.length){
+   const ids=init.ids.filter(id=>ready(all.get(id)))
+   if(ids.length)sess={...init,ids,pos:Math.min(init.pos||0,ids.length-1)}
+ }
+ if(!sess)sess=buildSession(primary().filter(verifiedReady).slice(0,50))
+
+ render()
+}
+function save({questions=[],records=[],remove=[],materials=[],session=true,meta=false,aux=null}={}){
+ if(!db||transient)return Promise.resolve(false)
+ return new Promise(resolve=>{
+  try{
+   let tx=db.transaction(['bank','score','session','resources'],'readwrite')
+   tx.oncomplete=()=>resolve(true)
+   tx.onabort=()=>{volatile();resolve(false)}
+   for(const q of questions)tx.objectStore('bank').put(q,q.id)
+   for(const r of records)tx.objectStore('score').put(r,r.id)
+   for(const r of materials)tx.objectStore('resources').put(r,r.id)
+   if(meta)tx.objectStore('session').put({...bankMeta,deleted:[...deletedIds]},'bankMeta')
+   if(aux)tx.objectStore('session').put(aux,'bankAux')
+   for(const id of remove){tx.objectStore('bank').delete(id);tx.objectStore('score').delete(id)}
+   if(session)tx.objectStore('session').put(sess,'current')
+  }catch{volatile();resolve(false)}
+ })
+}
+function modify(q,changes){let r=stats[q.id]={...state(q),id:q.id,...changes};save({records:[r],session:false})}
+function record(q,i){let r=state(q);stats[q.id]={...r,id:q.id,last:i,tries:(r.tries||0)+1,at:Date.now()};return stats[q.id]}
+function buildSession(list,minutes=0,examMeta=null){
+ return {ids:list.map(q=>q.id),pos:0,exam:minutes>0,examMeta,block:0,onBreak:false,breakDeadline:null,deadline:minutes>0?Date.now()+minutes*60000:null,picks:{},seen:{},done:false,page:0}
+}
+function newSession(list,minutes=0,examMeta=null){
+ if(!list.length)return toast('لا توجد أسئلة جاهزة في هذه المجموعة.')
+ sess=buildSession(list,minutes,examMeta);save();view='quiz';close();render();window.scrollTo(0,0)
+}
+function toggleSide(id,what){
+ const q=all.get(id)
+ if(!q)return
+ const flag=what==='flag'
+ modify(q,{[what]:!state(q)[what]})
+ toast(state(q)[what]?(flag?'أُضيف السؤال إلى قائمة المراجعة':'أُضيف السؤال إلى المحفوظات'):(flag?'أُزيلت علامة المراجعة':'أُزيل السؤال من المحفوظات'))
+ render()
+}
+function badge(label,style=''){return `<span class="badge ${style}">${html(label)}</span>`}
+function source(q){
+ if(q.demo)return 'سؤال تجريبي من نبض'
+ if(shared&&q.id.startsWith('copy'))return 'نسخة مشاركة'
+ return q.src?.length?q.src.map(s=>`<bdi>${html(s.file)}</bdi>${s.page?' · ص '+html(s.page):''}`).join('، '):'إضافة يدوية'
+}
+
+const safeReference=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}};
+let notesQuery='',notesPage=0,topicFocus='';
+function englishSubtitle(item){
+ const text=item?.englishTitle||item?.englishName;
+ return typeof text==='string'&&text.trim()?'<span class="englishSubtitle" lang="en" dir="ltr">'+html(text)+'</span>':'';
+}
+// Explanations have independent language fields; raw source text is never rewritten.
+let explanationLanguage='ar',showEnglishTerms=false;
+try{explanationLanguage=localStorage.getItem('nabd-explanation-language')==='en'?'en':'ar';showEnglishTerms=localStorage.getItem('nabd-english-terms')==='true'}catch{}
+const tr=(ar,en)=>explanationLanguage==='en'?en:ar;
+function arabicExplanation(text){
+ const v=String(text||'').replace(/\nمصطلحات Exam keywords:[^\n]*$/,'').trim();
+ // Remove repeated English glosses only when they immediately follow Arabic text.
+ return v.replace(/([\p{Script=Arabic}\p{Mark}])\s+\(([A-Za-z][A-Za-z /–—+,'’.-]{2,90})\)/gu,'$1');
+}
+function bilingualBody(text,item){return arabicExplanation(text)}
+function explainText(text,en,cls=''){
+ const raw=explanationLanguage==='en'?en:arabicExplanation(text);
+ if(!raw)return '<p class="translationPending">English translation pending. اختر العربية لقراءة الشرح المتاح.</p>';
+ return '<p class="'+html(cls)+'" dir="'+(explanationLanguage==='en'?'ltr':'rtl')+'" lang="'+explanationLanguage+'">'+html(raw)+'</p>';
+}
+function languageControls(available=null){
+ return '<div class="languageBar"><div class="langLabel"><b>لغة الشرح</b><small>Explanation language</small></div><div class="languageButtons" role="group" aria-label="لغة الشرح">'+
+ ['ar','en'].map(l=>act('lang:'+l,l==='ar'?'العربية':'English',explanationLanguage===l?'langBtn active':'langBtn','','aria-pressed="'+(explanationLanguage===l)+'"')).join('')+
+ '</div>'+act('terms:toggle',showEnglishTerms?'إخفاء المصطلحات':'المصطلحات الطبية','langTerms','BookOpen','aria-pressed="'+showEnglishTerms+'"')+
+ (available===false?'<small class="langAvailability">الترجمة الإنجليزية لهذا الشرح قيد الإعداد.</small>':available===true?'<small class="langAvailability">الشرح متاح باللغتين.</small>':'')+'</div>';
+}
+function englishKeywords(item,label='مصطلحات الامتحان · Key terms'){
+ if(!showEnglishTerms)return '';
+ const items=Array.isArray(item?.englishKeywords)?[...new Set(item.englishKeywords.filter(x=>typeof x==='string'&&x.trim()&&x.trim().toLowerCase()!==String(item.englishTitle||item.englishName||'').trim().toLowerCase()))].slice(0,14):[];
+ return items.length?'<div class="keywordBox"><b>'+html(label)+'</b><div class="keywordChips" dir="ltr" lang="en">'+items.map(x=>'<span>'+html(x)+'</span>').join('')+'</div></div>':'';
+}
+function setExplanationLanguage(value){
+ if(value==='toggle')showEnglishTerms=!showEnglishTerms;
+ else if(value==='ar'||value==='en')explanationLanguage=value;
+ try{localStorage.setItem('nabd-explanation-language',explanationLanguage);localStorage.setItem('nabd-english-terms',String(showEnglishTerms))}catch{}
+ const review=document.querySelector('[data-explanation-id]');
+ if(dlg.open&&review&&dlg.contains(review)){
+  const q=all.get(review.dataset.explanationId);if(q)review.innerHTML=questionExplanation(q,true);
+ }else{const y=window.scrollY;render();window.scrollTo(0,y)}
+}
+const fullExplanation=(q,suffix='')=>Array.isArray(q['optionWhy'+suffix])&&q['optionWhy'+suffix].length===q.opts.length&&q['optionWhy'+suffix].every(x=>typeof x==='string'&&x.trim());
+function questionTranslationReady(q){return !!q.whyEn&&(!fullExplanation(q)||fullExplanation(q,'En'))&&(!q.priorityOrder||!!q.priorityOrderEn)&&(!(q.reviewReason||q.reason)||!!(q.reviewReasonEn||q.reasonEn))}
+function labTableHTML(q,compact=false){
+ if(!q?.labTable||!Array.isArray(q.labTable.rows)||!q.labTable.rows.length){
+  return !compact&&q?.originalText&&q.originalText!==q.text?`<details class="rawSourceBox"><summary>النص الأصلي من المصدر (محفوظ للمطابقة)</summary><p dir="ltr">${html(q.originalText)}</p></details>`:'';
+ }
+ const note=explanationLanguage==='en'?(q.labTable.noteEn||q.labTable.note):q.labTable.note;
+ const table=`<div class="labTableWrap"><div class="labCaption">${html(q.labTable.caption||'Lab Results')}</div><div class="labScroll" dir="ltr"><table class="labTable" dir="ltr"><thead><tr><th>Test</th><th>Result</th><th>Normal range</th><th>Unit</th></tr></thead><tbody>${q.labTable.rows.map(r=>`<tr class="${r.flagged?'labFlag':''}"><td>${html(r.test)}</td><td><b>${html(r.result)}</b></td><td>${html(r.normal)}</td><td>${html(r.unit)}</td></tr>`).join('')}</tbody></table></div>${!compact&&note?`<p class="labNote">${html(note)}</p>`:''}${!compact&&q.originalText?`<details class="rawSourceBox"><summary>النص الأصلي من المصدر (محفوظ للمطابقة)</summary><p dir="ltr">${html(q.originalText)}</p></details>`:''}</div>`;
+ return compact?`<details class="labCompact"><summary>عرض جدول القيم المخبرية (${q.labTable.rows.length} قياسات)</summary>${table}</details>`:table;
+}
+function keyComparison(q){
+ const orig=originalKeyOf(q),rev=Number.isInteger(q.reviewedKey)?q.reviewedKey:null,used=keyOf(q);
+ const differs=orig!=null&&used!=null&&orig!==used;
+ const usedNote=q.manualOverride||q.fix!=null?'تعديل محلي':hasVerifiedKey(q)?'مفتاح سريري مراجع':'مفتاح المصدر';
+ return `<div class="keyCompare${differs?' hasDiff':''}" role="region" aria-label="مقارنة مفاتيح الإجابة"><div><small>مفتاح المصدر</small><bdi>${abc(orig)}</bdi></div><div><small>المفتاح السريري</small><bdi>${rev!=null?abc(rev):'قيد المراجعة'}</bdi></div><div><small>المستخدم فعليًا</small><bdi>${abc(used)} · <span>${usedNote}</span></bdi></div></div>`;
+}
+function questionExplanation(q,review=false){
+ const status=q.reviewStatus;
+ const hAttr=explanationLanguage==='en'?' dir="ltr" class="enHeading"':'';
+ const step1=q.why?`<section class="explainStep"><h3${hAttr}>${tr('١. سبب الإجابة','1. Answer Rationale')}</h3>${explainText(q.why,q.whyEn)}</section>`:`<p class="muted">${tr('لم يُكتب شرح دقيق لهذا السؤال بعد. المفتاح من الملف وليس تحققًا طبيًا مستقلًا.','A question-specific reviewed explanation is not available yet. The source key is not independent medical verification.')}</p>`;
+ const optPending=explanationLanguage==='en'&&fullExplanation(q)&&!fullExplanation(q,'En')&&!q.optionWhyEn?'<p class="translationPending">Translation of individual choices is being prepared. اختر العربية لقراءة تفسيرها.</p>':'';
+ const step2=fullExplanation(q)?`<section class="explainStep optionReview"><h3${hAttr}>${tr('٢. تفسير كل بديل','2. Option-by-Option Analysis')}</h3>${optPending}${q.opts.map((o,i)=>{
+  const verifiedKey=Number.isInteger(q.reviewedKey)&&q.reviewStatus==='verified';
+  const isRight=verifiedKey&&i===q.reviewedKey;
+  const tag=verifiedKey?`<span class="explainTag ${isRight?'ok':'no'}">${isRight?icon('Check',14)+' '+tr('الإجابة الصحيحة','Correct'):icon('X',14)+' '+tr('غير صحيح','Incorrect')}</span>`:'';
+  return '<article class="explainChoice '+(verifiedKey?isRight?'explainRight':'explainWrong':'')+'"><div class="explainHead">'+tag+'<bdi>'+abc(i)+'. '+html(o)+'</bdi></div>'+explainText(q.optionWhy[i],q.optionWhyEn?.[i])+'</article>';
+ }).join('')}</section>`:`<p class="muted">${tr('٢. تفسير كل بديل ما زال قيد المراجعة.','2. Option-by-option explanation is still under review.')}</p>`;
+ const refUrl=safeReference(q.referenceUrl);
+ const step3=refUrl?`<section class="explainStep evidenceBox"><h3${hAttr}>${tr('٣. الدليل السريري والمرجع','3. Clinical Evidence & Reference')}</h3><a href="${html(refUrl)}" target="_blank" rel="noopener noreferrer" dir="ltr">${html(q.referenceLabel||tr('مرجع الشرح السريري','Clinical Reference'))}</a></section>`:'';
+ const step4=q.priorityOrder?`<section class="explainStep priorityBox"><h3${hAttr}>${tr('٤. الأولويات التمريضية','4. Nursing Priorities')}</h3>${explainText(q.priorityOrder,q.priorityOrderEn)}</section>`:'';
+ const tkText=q.takeaway||(q.why?arabicExplanation(q.why).split(/[.،؛\n]/)[0].trim():'');
+ const tkEn=q.takeawayEn||(q.whyEn?String(q.whyEn).split(/[.!?\n]/)[0].trim():'');
+ const step5=(tkText||tkEn||q.englishKeywords?.length)?`<section class="explainStep takeawayBox"><h3${hAttr}>${tr('٥. خلاصة للحفظ','5. Key Takeaway')}</h3>${(tkText||tkEn)?explainText(tkText,tkEn):''}${englishKeywords(q)}</section>`:'';
+ const warning=status==='needs_review'&&(q.reviewReason||q.reason)?'<div class="notice warn"><div><b>'+tr('تفسير مبدئي؛ لا يوجد مفتاح طبي مؤكد.','Provisional interpretation; no confirmed medical answer key.')+'</b>'+explainText(q.reviewReason||q.reason,q.reviewReasonEn||q.reasonEn)+'</div></div>':'';
+ return languageControls(q.why?questionTranslationReady(q):null)+warning+step1+step2+step3+step4+step5;
+}
+function reviewLabel(q){
+ if(clinicalAudited(q))return badge('مراجعة سريرية مستقلة','');
+ if(verifiedReady(q))return badge('شرح كل الاختيارات + مرجع','blue');
+ if(q.manualOverride||Number.isInteger(q.reviewedKey)&&keyOf(q)!==q.reviewedKey)return badge('مفتاح محلي مختلف عن المراجعة','amber');
+ if(hasVerifiedKey(q))return badge('مفتاح مراجع (شرح مختصر)','blue');
+ if(q.reviewStatus==='needs_review')return badge('يحتاج تحققًا','amber');
+ if(q.whyOrigin==='pdf'&&q.why)return badge('شرح من الملف','blue');
+ return badge('مفتاح المصدر فقط','');
+}
+function personalNote(id){
+ const q=all.get(id);if(!q)return;
+ modal('ملاحظتي على السؤال',`<h3 dir="ltr">${html(q.text)}</h3><label>ملاحظتك الخاصة<textarea id="personalNote" rows="5" dir="auto" maxlength="8000" placeholder="اكتب الفكرة أو نقطة تراجعها…">${html(state(q).personalNote||'')}</textarea></label><small>تُحفظ على هذا المتصفح، ولا تظهر في نسخة الأسئلة المشتركة.</small>`,act('close','إلغاء')+act('savePersonal:'+id,'حفظ الملاحظة','primary','Save'));
+}
+function savePersonal(id){
+ const q=all.get(id);if(!q)return;
+ modify(q,{personalNote:$('personalNote').value.trim()});close();render();toast('تم حفظ ملاحظتك.');
+}
+function relatedSourceNotes(q){
+ const matched=(q.relatedNotes||[]).map(id=>resources.get(id)).filter(Boolean);if(!matched.length)return '';
+ return '<div class="conceptHint"><b>صفحات ذات صلة من ملفاتك</b><p class="muted">اقتراح تلقائي بتشابه الكلمات؛ قد لا يكون شرحًا مباشرًا للسؤال.</p>'+matched.map(r=>act('material:'+encodeURIComponent(r.id),html(r.title||'صفحة من المصدر')+' · ص '+r.page,'link','BookOpen')).join(' ')+'</div>'
+}
+function conceptGuide(q){
+ const t=topicsData.find(x=>x.topic===q.topic),c=t?.concepts?.find(x=>x.name===q.concept);
+ return c?'<div class="conceptHint"><b>فكرة السؤال • '+html(c.name)+'</b>'+englishSubtitle(c)+explainText(c.explanation,c.explanationEn)+englishKeywords(c)+act('insight:'+encodeURIComponent(q.topic),'افتح شرح الموضوع','link','BookOpen')+'</div>':'';
+}
+function topicList(){
+ const groups=new Map();
+ for(const q of primary()){
+  const name=q.topic||'غير مصنّف',c=q.concept||'أفكار تحتاج تصنيفًا';
+  if(!groups.has(name))groups.set(name,{name,total:0,ready:0,verified:0,concepts:new Map()});
+  const g=groups.get(name);g.total++;if(ready(q))g.ready++;if(q.reviewStatus==='verified')g.verified++;
+  g.concepts.set(c,(g.concepts.get(c)||0)+1);
+ }
+ return [...groups.values()].sort((a,b)=>b.total-a.total);
+}
+function insightsView(){
+ const groups=topicList(),total=groups.reduce((n,g)=>n+g.total,0),focus=groups.find(g=>g.name===topicFocus);
+ if(focus){
+  const guide=topicsData.find(t=>t.topic===focus.name);
+  const concepts=[...focus.concepts].sort((a,b)=>b[1]-a[1]);
+  const related=new Map();for(const q of primary().filter(q=>q.topic===focus.name))for(const id of q.relatedNotes||[])related.set(id,(related.get(id)||0)+1);
+  const pages=[...related].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id])=>resources.get(id)).filter(Boolean);
+  return `<section class="panel list"><div class="spread wrap"><div>${act('backInsights','كل المواضيع','link')}<h1>${html(focus.name)}</h1>${englishSubtitle(guide)}<p class="muted">${focus.total} سؤالًا فريدًا بعد التنظيف · ${focus.ready} جاهزًا بمفتاح · ${focus.verified} شرحًا مدعومًا</p></div>${act('topic:'+encodeURIComponent(focus.name),'تدرّب على الموضوع','primary','BookOpen',focus.ready?'':'disabled')}</div>
+  ${languageControls(!!guide?.overviewEn)}<div class="studyOverview"><h2>${tr('الموضوع إجمالًا','Topic overview')}</h2>${explainText(guide?.overview||'هذا التصنيف يحتاج مراجعة؛ لا يوجد ملخص طبي معتمد بعد.',guide?.overviewEn)}${englishKeywords(guide)}</div>
+ ${guide?.sections?.length?'<div class="lessonContent"><h2>درس مركز خطوة بخطوة</h2>'+guide.sections.map(sec=>'<article class="topicStudy"><h3>'+html(sec.title)+'</h3>'+englishSubtitle(sec)+explainText(sec.text,sec.textEn,'sourceText')+englishKeywords(sec)+'</article>').join('')+'</div>':''}
+ ${guide?.examples?.length?'<div class="lessonContent"><h2>أمثلة محلولة من بنكك</h2>'+guide.examples.filter(ex=>all.has(ex.questionId)).map(ex=>{const q=all.get(ex.questionId);return '<article class="topicStudy"><h3 dir="ltr">'+html(q.text)+'</h3>'+explainText(ex.explanation,ex.explanationEn)+act('practice:'+q.id,'جرّب السؤال الأصلي','link','BookOpen',ready(q)?'':'disabled')+'</article>'}).join('')+'</div>':''}
+  <h2>أفكار الأسئلة الموجودة في بنكك</h2><p class="muted">الأعداد محسوبة من نصوص أسئلتك، وقد يتطلب التصنيف اليدوي تعديلًا.</p>
+  ${concepts.map(([name,n])=>{const c=guide?.concepts?.find(x=>x.name===name);return `<article class="topicStudy"><div class="spread"><div><h3>${html(name)}</h3>${englishSubtitle(c)}</div>${badge(n+' سؤال')}</div>${explainText(c?.explanation||'لم تُراجع فكرة هذه المجموعة بعد.',c?.explanationEn)}${englishKeywords(c)}${act('conceptBank:'+encodeURIComponent(focus.name)+'|'+encodeURIComponent(name),'عرض أسئلة الفكرة','link','Search')}</article>`}).join('')}
+  ${pages.length?'<div class="studyOverview"><h2>ملخصات مرتبطة من ملفاتك</h2><p class="muted">صفحات مقترحة من تشابه الكلمات، اقرأ المصدر الأصلي.</p>'+pages.map(r=>act('material:'+encodeURIComponent(r.id),html(r.title||'صفحة')+' · ص '+r.page,'link','BookOpen')).join(' ')+'</div>':''}
+  ${guide?.references?.length?`<h2>مراجع للمراجعة</h2><ul class="refs">${guide.references.filter(r=>safeReference(r.url)).map(r=>`<li><a href="${html(safeReference(r.url))}" target="_blank" rel="noopener noreferrer" dir="auto">${html(r.label)}</a></li>`).join('')}</ul>`:''}
+  <div class="notice"><span>الملخصات تعليمية وليست بديلًا لمرجع سريري حديث. مفاتيح الملفات ليست كلها مُتحقَّقة.</span></div></section>`;
+ }
+ return `<section class="panel list"><div class="spread wrap"><div><h1>خريطة الموضوعات الأكثر تكرارًا</h1><p class="muted">تحليل بنكك فقط، دون تكرار الأسئلة المطابقة أو أسئلة تجريبية.</p></div>${badge(total+' سؤالًا فريدًا')}</div>
+ <div class="notice"><span>التصنيف آلي مبدئي من نص السؤال، وليس وزنًا رسميًا لامتحان البرومترك. غير المصنّف يحتاج مراجعة.</span></div>
+ ${groups.map((g,i)=>`<article class="topicStudy"><div class="spread wrap"><div><h3>${html(g.name)}</h3>${englishSubtitle(topicsData.find(t=>t.topic===g.name))}</div><span class="count"><bdi>${g.total}</bdi> سؤال • ${Math.round(g.total/Math.max(total,1)*100)}%</span></div><div class="progress"><div style="width:${100*g.total/Math.max(groups[0]?.total||1,1)}%"></div></div><p class="muted">${g.ready} جاهزًا · ${g.verified} شرحًا مدعومًا · ${g.concepts.size} فكرة مصنّفة</p><div class="row">${act('insight:'+encodeURIComponent(g.name),'الشرح والأفكار','primary','BookOpen')}${act('topic:'+encodeURIComponent(g.name),'تدريب','secondary','Play',g.ready?'':'disabled')}</div></article>`).join('')||empty('BookOpen','لا أسئلة للتحليل','أضف ملفاتك أولًا.')}</section>`;
+}
+function notesView(){
+ const materials=[...resources.values()].sort((a,b)=>a.file.localeCompare(b.file)||(a.page||0)-(b.page||0));
+ return `<section class="panel list"><div class="spread wrap"><div><h1>ملخصات ومعلومات</h1><p class="muted">محتوى ملفاتك الأصلي، منفصل عن الأسئلة. ${materials.length} صفحة أو مقتطف.</p></div>${act('add','إضافة ملفات','secondary','FileUp')}</div><div class="notice"><span>الصور من الصفحات الأصلية كما هي. مراجع المذاكرة المجمعة قد تحتوي معلومات قديمة أو خاطئة؛ لا تُعد مراجعة طبية معتمدة.</span></div><div class="search">${icon('Search')}<input id="notesSearch" type="search" aria-label="البحث في الملخصات" placeholder="ابحث مثل ABG أو CPR أو Infection" value="${html(notesQuery)}"></div><div id="noteRows"></div></section>`;
+}
+function renderNotes(){
+ const term=notesQuery.trim().toLowerCase();
+ let materials=[...resources.values()].filter(r=>!term||[r.file,r.title,r.text,r.topic].join(' ').toLowerCase().includes(term)).sort((a,b)=>a.file.localeCompare(b.file)||(a.page||0)-(b.page||0));
+ let pages=Math.ceil(materials.length/12);notesPage=Math.max(0,Math.min(notesPage,pages-1));
+ $('noteRows').innerHTML=materials.length?`<p class="muted">${materials.length} نتيجة</p><div class="materialsGrid">${materials.slice(notesPage*12,notesPage*12+12).map(r=>`<article class="materialCard">${r.image&&/^notes\/[\w-]+\.webp$/.test(r.image)?`<button data-do="material:${encodeURIComponent(r.id)}" class="thumb"><img src="${html(r.image)}" alt="صفحة ${r.page} من الملف" loading="lazy"></button>`:''}<h3>${html(r.title||'محتوى مستخرج')}</h3><small dir="auto">${html(r.file)} · ص ${html(r.page||'—')}</small><p dir="auto">${r.image?'عرض الصفحة الأصلية؛ ابحث بالكلمات الإنجليزية داخلها.':html((r.text||'').slice(0,135))}${!r.image&&(r.text||'').length>135?'…':''}</p>${act('material:'+encodeURIComponent(r.id),'افتح المحتوى','secondary','BookOpen')}</article>`).join('')}</div>${paginate(notesPage,pages,'notespage')}`:empty('BookOpen','لا توجد معلومات مطابقة','ارفع ملف PDF أو غيّر البحث.');
+}
+function openMaterial(id){
+ const r=resources.get(id);if(!r)return;
+ modal(r.title||'معلومات من الملف',`<p class="muted" dir="auto">${html(r.file)} • صفحة ${html(r.page||'—')}</p>${fileLink(r.file)?'<a href="'+html(fileLink(r.file))+'" target="_blank" rel="noopener noreferrer">الملف الأصلي على Drive</a>':''}${r.image&&/^notes\/[\w-]+\.webp$/.test(r.image)?`<a href="${html(r.image)}" target="_blank" rel="noopener"><img class="sourcePage" src="${html(r.image)}" alt="صورة الصفحة الأصلية"></a><small>اضغط الصورة لفتحها بحجم كامل.</small>`:`<pre class="sourceText" dir="auto">${html(r.text)}</pre>`}<small>معلومات المصدر كما وردت، وليست شرحًا طبيًا مُتحقَّقًا.</small>`,act('close','إغلاق'),true);
+}
+function personalNotesView(){
+ const list=allQ().filter(q=>state(q).personalNote);
+ return `<section class="panel list"><div class="spread"><h1>ملاحظاتي</h1>${badge(list.length+' ملاحظة')}</div><p class="muted">خاصة بك على هذا المتصفح فقط.</p>${list.map(q=>`<article class="entry"><h3 dir="ltr">${html(q.text)}</h3><p class="sourceText" dir="auto">${html(state(q).personalNote)}</p><div class="row">${act('personal:'+q.id,'تعديل الملاحظة','secondary','PencilLine')}${act('practice:'+q.id,'حل السؤال','link','BookOpen',ready(q)?'':'disabled')}</div></article>`).join('')||empty('PencilLine','لا ملاحظات بعد','أضف ملاحظة من شاشة السؤال.')}</section>`;
+}
+
+let extractionPage=0;
+function showExtractionReview(){
+ const pages=Math.ceil(extractionReview.length/8);
+ extractionPage=Math.max(0,Math.min(extractionPage,pages-1));
+ modal('مراجعة حالات الاستخراج',`<p class="notice warn">هذه ${extractionReview.length} حالة من إعادة قراءة PDF لم تتطابق بشكل دقيق مع البنك بعد التنظيف. قد تكون نسخة مكررة، أو سؤالًا ناقصًا، أو خيارًا اختلط بشرح. لا تدخل في الاختبارات أو الإحصائيات قبل التحقق.</p>${extractionReview.slice(extractionPage*8,extractionPage*8+8).map(q=>`<article class="entry"><small dir="auto">${html(q.file)} • ص ${q.page}</small><h3 dir="auto">${html(q.text)}</h3><ol dir="ltr" type="A">${q.opts.map(x=>'<li>'+html(x)+'</li>').join('')}</ol><p class="muted">مفتاح المصدر المقترح: ${abc(q.key)}</p>${fileLink(q.file)?'<a href="'+html(fileLink(q.file))+'" target="_blank" rel="noopener noreferrer">راجع الملف الأصلي</a>':''}</article>`).join('')}${paginate(extractionPage,pages,'extractPage')}`,act('close','إغلاق'),true,true)
+}
+let conditionQuery='',conditionKind='',conditionFocus='';
+function conditionQuestionIds(group){return [...new Set(group?.questionIds||[])].filter(id=>all.has(id)&&!all.get(id).duplicateOf&&sourceQuestion(all.get(id)))}
+function conditionCounts(g){
+ const ids=conditionQuestionIds(g),idSet=new Set(ids);
+ const eligible=ids.map(id=>all.get(id)).filter(verifiedReady);
+ const sourceReady=ids.map(id=>all.get(id)).filter(ready).length;
+ let srcHits=0;for(const id of ids)srcHits+=Math.max(1,(all.get(id)?.src||[]).length);
+ let dupRecords=0;for(const q of allQ())if(q.duplicateOf&&idSet.has(q.duplicateOf))dupRecords++;
+ const recurrences=Math.max(0,srcHits-ids.length)+dupRecords;
+ return{ids,eligible,reviewed:eligible.length,sourceReady,recurrences};
+}
+function clinicalLesson(g){
+ const original=g.clinicalLesson;
+ if(!original)return '<div class="notice warn"><span>'+tr('هذا شرح تمهيدي، وليس درس حالة متكاملًا بعد. يجري إثراؤه من المراجع.','This is an introductory explanation, not a complete clinical lesson yet.')+'</span></div>';
+ const L=explanationLanguage==='en'?g.clinicalLessonEn:original;
+ if(!L)return '<div class="translationPending">Full English clinical lesson translation is being prepared. اختر العربية لقراءة الدرس الكامل.</div>';
+ const ct=t=>html(explanationLanguage==='ar'?arabicExplanation(t):t);
+ const body=(t)=>'<p dir="'+(explanationLanguage==='en'?'ltr':'rtl')+'" lang="'+explanationLanguage+'">'+ct(t)+'</p>';
+ const steps=(L.mechanism||[]).map((text,i)=>'<div class="clinicalStep"><span aria-hidden="true">'+(i+1)+'</span>'+body(text)+'</div>').join('');
+ const clues=(L.clues||[]).map(x=>'<div class="clinicalClue"><strong dir="'+(explanationLanguage==='en'?'ltr':'auto')+'">'+ct(x.sign)+'</strong>'+body(x.meaning)+'</div>').join('');
+ const decisions=(L.decisions||[]).map((x,i)=>'<article class="clinicalDecision"><div class="clinicalNumber">'+(i+1)+'</div><div><h3>'+ct(x.action)+'</h3>'+body(x.why)+'</div></article>').join('');
+ return `<div class="clinicalLesson" dir="${explanationLanguage==='en'?'ltr':'rtl'}" lang="${explanationLanguage}"><div class="clinicalHero"><div class="clinicalEyebrow">${tr('التفكير السريري','CLINICAL REASONING')}</div><h2>${tr('افهم الحالة قبل ما تحل','Understand the case before answering')}</h2>${body(L.goal)}<span class="clinicalBadge">${tr('شرح بالعربية','English explanation')}</span></div>
+ <div class="clinicalPart"><h2>${tr('لماذا تحدث الحالة؟','Pathophysiology')}</h2><div class="clinicalFlow">${steps}</div></div>
+ <div class="clinicalPart"><h2>${tr('افهم العلامات','Clinical clues')}</h2><p class="muted">${tr('اربط العلامة بما يحدث داخل الجسم، مش بالكلمة وحدها.','Connect clinical findings with the underlying mechanism.')}</p><div class="clinicalClues">${clues}</div></div>
+ <div class="clinicalPart"><h2>${tr('ماذا تقيّم؟','Assessment')}</h2><ul class="clinicalList">${(L.assessment||[]).map(t=>'<li>'+ct(t)+'</li>').join('')}</ul></div>
+ <div class="clinicalPart"><h2>${tr('التدخل ولماذا؟','Nursing priorities')}</h2><p class="muted">${tr('ترتيب تعليمي مشروط بحالة المريض؛ خطوات قد تتم بالتوازي.','Educational priorities depend on patient condition; interventions may be simultaneous.')}</p><div class="clinicalDecisions">${decisions}</div></div>
+ <div class="clinicalPart"><h2>${tr('لو اتغيرت المعطيات','What changes the priority?')}</h2><p class="muted">${tr('فكّر أولًا ثم افتح السبب. دي مقارنات مفاهيم وليست أسئلة جديدة من خارج بنكك.','Consider the changed context before opening the explanation. These are concept comparisons, not new questions.')}</p>${(L.transfer||[]).map(x=>'<details class="clinicalTransfer"><summary>'+ct(x.change)+'</summary>'+body(x.reason)+'</details>').join('')}</div>
+ <div class="clinicalWarnings"><h2>${tr('أخطاء شائعة','Common traps')}</h2><ul>${(L.pitfalls||[]).map(t=>'<li>'+ct(t)+'</li>').join('')}</ul></div>
+ <div class="clinicalRefs"><b>${tr('المراجع الطبية لهذا الشرح','Clinical references')}</b><ul>${(original.references||[]).filter(r=>safeReference(r.url)).map(r=>'<li><a href="'+html(safeReference(r.url))+'" target="_blank" rel="noopener noreferrer" dir="ltr">'+html(r.label)+'</a></li>').join('')}</ul></div></div>`;
+}
+function conditionView(){
+ const selected=conditionsData.find(g=>g.id===conditionFocus);
+ if(selected){
+   const c=conditionCounts(selected);
+   const patterns=(selected.patterns||[]).map(p=>({...p,ids:[...new Set(p.questionIds||[])].filter(id=>c.ids.includes(id)),eligibleIds:[...new Set(p.questionIds||[])].filter(id=>all.has(id)&&verifiedReady(all.get(id)))}));
+   return `<section class="panel list"><div class="spread wrap"><div>${act('casesBack','كل الحالات والإجراءات','link')}<h1>${html(selected.label)}</h1>${englishSubtitle(selected)}<p class="muted">${c.eligible.length} سؤال مؤهّل للتدريب · ${c.ids.length} سجل فريد بالمصادر${c.recurrences?' · '+c.recurrences+' تكرار في الملفات (محسوب دون دمج عشوائي)':''}</p></div><div class="row">${act('caseSession:'+encodeURIComponent(selected.id),'تدريب على '+Math.min(50,c.eligible.length)+' مؤهّل','primary','Play',c.eligible.length?'':'disabled')}${act('caseBank:'+encodeURIComponent(selected.id),'عرض الأسئلة المؤهّلة','secondary','Layers',c.eligible.length?'':'disabled')}</div></div>
+   ${languageControls((!selected.clinicalLesson||!!selected.clinicalLessonEn)&&!!selected.overviewEn&&(!selected.priorities||!!selected.prioritiesEn)&&patterns.every(p=>!!p.explanationEn))}${clinicalLesson(selected)}${selected.clinicalLessonEn&&(!selected.overviewEn||selected.priorities&&!selected.prioritiesEn||patterns.some(p=>!p.explanationEn))?'<div class="notice">'+tr('الدرس السريري متاح بالإنجليزية؛ ترجمة بعض الملخصات والأولويات والأنماط قيد الإعداد.','The clinical lesson is translated; some overview, priority and question-pattern sections are pending.')+'</div>':''}<div class="studyOverview"><h2>${selected.clinicalLesson?tr('ملخص الأفكار المرتبطة بالبنك','Question-bank overview'):tr('مدخل الحالة أو الإجراء','Case or procedure overview')}</h2>${explainText(selected.overview||'لم يُراجع شرح هذه المجموعة بعد.',selected.overviewEn,'sourceText')}${englishKeywords(selected)}</div>
+   ${selected.priorities?'<div class="priorityBox"><h3>'+tr('الأولويات ومتى تختلف','How priorities change')+'</h3>'+explainText(selected.priorities,selected.prioritiesEn)+'</div>':''}
+   <h2>أنماط الأسئلة في ملفاتك</h2>${patterns.map((p,i)=>`<article class="topicStudy"><div class="spread"><div><h3>${html(p.name)}</h3>${englishSubtitle(p)}</div>${badge(p.eligibleIds.length+' مؤهّل / '+p.ids.length)}</div>${explainText(p.explanation,p.explanationEn,'sourceText')}${englishKeywords(p)}${p.eligibleIds.length?act('patternBank:'+encodeURIComponent(selected.id)+'|'+i,'عرض الأسئلة المؤهّلة','link','BookOpen'):'<span class="muted">لا توجد أسئلة مؤهّلة لهذا النمط بعد.</span>'}</article>`).join('')||'<p class="muted">التفصيل تحت المراجعة.</p>'}
+   ${selected.references?.length?`<h2>المراجع</h2><ul class="refs">${selected.references.filter(r=>safeReference(r.url)).map(r=>`<li><a href="${html(safeReference(r.url))}" target="_blank" rel="noopener noreferrer" dir="auto">${html(r.label)}</a></li>`).join('')}</ul>`:''}
+   <div class="notice"><span>التدريب مرتبط بالأسئلة المؤهّلة والموثّقة فقط. يتم إظهار عدد التكرارات في الملفات بشفافية دون دمج السجلات المختلفة عشوائيًا.</span></div></section>`
+ }
+ return `<section class="panel list"><div class="spread wrap"><div><h1>الحالات والإجراءات المتكررة</h1><p class="muted">تخصص أدق من الموضوعات العامة. الربط في التدريب للأسئلة المؤهّلة فقط.</p></div>${badge(conditionsData.filter(g=>g.clinicalLesson).length+' شرح موسع · '+conditionsData.length+' مجموعة')}</div>
+ <div class="notice"><span>ابدأ بـ«شرح موسّع» لتتعلّم السبب، العلامات، التقييم، القرار السريري، وما يغيّر الأولوية. يتم عرض عدد الأسئلة المؤهّلة للتدريب منفصلًا عن إجمالي تكرارات المصدر دون دمج سجلات عشوائي.</span></div>
+ <div class="filters"><div class="search">${icon('Search')}<input id="caseSearch" type="search" dir="auto" aria-label="ابحث عن حالة أو إجراء" placeholder="DKA، diabetes، CPR…" value="${html(conditionQuery)}"></div><select id="caseKind" aria-label="نوع المجموعة">${[['الكل',''],['شرح موسّع','deep'],['حالات مرضية','condition'],['إجراءات تمريضية','procedure'],['مفاهيم متكررة','concept']].map(([t,v])=>opt(t,v,conditionKind)).join('')}</select></div><div id="caseRows"></div></section>`
+}
+function renderConditionRows(){
+ const term=conditionQuery.toLowerCase().trim();
+ const groups=conditionsData.map(g=>({g,c:conditionCounts(g)})).filter(({g,c})=>c.ids.length&&(!conditionKind||(conditionKind==='deep'?!!g.clinicalLesson:g.kind===conditionKind))&&(!term||[g.label,g.englishTitle,g.id,g.overview,...(g.englishKeywords||[]),...(g.patterns||[]).flatMap(p=>[p.name,p.englishTitle,...(p.englishKeywords||[])])].join(' ').toLowerCase().includes(term))).sort((a,b)=>Number(!!b.g.clinicalLesson)-Number(!!a.g.clinicalLesson)||b.c.eligible.length-a.c.eligible.length||b.c.ids.length-a.c.ids.length);
+ $('caseRows').innerHTML=groups.length?`<div class="casesGrid">${groups.map(({g,c})=>`<article class="caseCard"><div class="spread"><span class="modeIconSmall">${icon(g.kind==='procedure'?'ClipboardList':g.kind==='condition'?'HeartPulse':'Lightbulb',22)}</span>${badge(c.eligible.length+' مؤهّل',c.eligible.length?'':'amber')}</div>${g.clinicalLesson?'<span class="clinicalBadge">شرح موسّع · Clinical reasoning</span>':'<span class="muted">ملخص تمهيدي</span>'}<h3 dir="auto">${html(g.label)}</h3>${englishSubtitle(g)}<p class="muted">${c.ids.length} فريد${c.recurrences?' · '+c.recurrences+' تكرار مصدر':''} · ${c.sourceReady} بمفتاح مصدر</p><div class="row">${act('case:'+encodeURIComponent(g.id),'الشرح والأفكار','primary','BookOpen')}${act('caseSession:'+encodeURIComponent(g.id),'تدريب','secondary','Play',c.eligible.length?'':'disabled')}</div></article>`).join('')}</div>`:empty('Search','لا توجد حالات مطابقة','اكتب اسمًا بالإنجليزي أو العربي.');
+}
+function caseLinks(q){
+ if(!verifiedReady(q))return '';
+ const list=conditionsData.filter(g=>g.questionIds?.includes(q.id)&&conditionCounts(g).eligible.length);if(!list.length)return '';
+ return '<div class="conceptHint"><b>حالات وإجراءات مرتبطة بالسؤال</b><div class="row">'+list.map(g=>act('case:'+encodeURIComponent(g.id),html(g.label)+(g.clinicalLesson?' · شرح موسّع':''),'link','BookOpen')).join(' ')+'</div></div>'
+}
+function caseSession(id){
+ if(editingLocked())return;
+ const g=conditionsData.find(x=>x.id===id);if(!g)return;
+ const list=conditionCounts(g).eligible;
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ newSession(list.slice(0,50));
+}
+
+function sourceContext(q){return Array.isArray(q.sourceContext)&&q.sourceContext.length?'<div class="sourceTable"><b>الجدول الأصلي من الملف · ص '+html(q.sourceContextPage||'')+'</b><table dir="ltr"><tbody>'+q.sourceContext.map(row=>'<tr><th scope="row">'+html(row[0])+'</th><td>'+html(row[1])+'</td></tr>').join('')+'</tbody></table></div>':''}
+
+function sourceFigure(q){
+ const f=q?.sourceFigure,path=f?.path;
+ if(!validFigure(q))return q?.figureRequired?'<div class="notice warn"><span>الصورة الأصلية غير متاحة أو غير صالحة لهذا السؤال. السؤال معلّق حتى تُراجع الصورة، ولن يتم عرضه في الاختبار.</span></div>':'';
+ return `<figure class="questionFigure"><figcaption><strong>${html(f.kind||'شكل أصلي')} · من المصدر · صفحة ${html(f.page||'—')}</strong><span>اضغط الصورة لتكبيرها</span></figcaption><a class="figureLink" href="${html(path)}" target="_blank" rel="noopener noreferrer" aria-label="تكبير الصورة الأصلية"><img src="${html(path)}" alt="صورة السؤال الأصلية من صفحة ${html(f.page||'—')}" loading="eager"></a>${q.figureBlocked?'<p class="muted">ارتباط الصورة أو صحة السؤال يحتاج مراجعة.</p>':''}</figure>`
+}
+
+// Official Saudi (SCFHS SNLE) & UAE (DHA / DOH-HAAD) Licensing Exam Simulator
+const SNLE_DOMAINS=[
+ {id:'adult',label:'تمريض البالغين (Adult Nursing)',weight:40,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الطوارئ والعناية الحرجة','الجراحة والجروح والحروق','الجهاز التنفسي','الصحة النفسية','الغدد الصماء والسكر','الأورام والمناعة','غازات الدم وتوازن الحمض والقاعدة (ABG)','القلب والأوعية والدم','الأعصاب والعظام والحواس']},
+ {id:'maternal_child',label:'الأمومة والطفولة (Maternal-Child)',weight:30,topics:['الأمومة والولادة','تمريض الأطفال وحديثي الولادة']},
+ {id:'fundamentals',label:'أساسيات التمريض والأدوية والعدوى (Fundamentals)',weight:20,topics:['الأساسيات وسلامة المريض','الأدوية والحسابات','مكافحة العدوى والصحة العامة']},
+ {id:'management',label:'الإدارة والقيادة والأخلاقيات (Management & Leadership)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const DHA_DOMAINS=[
+ {id:'adult_medsurg',label:'البالغين الباطني والجراحي (Adult Med-Surg)',weight:30,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الجراحة والجروح والحروق','الجهاز التنفسي','الغدد الصماء والسكر','الأورام والمناعة','القلب والأوعية والدم','الأعصاب والعظام والحواس','الصحة النفسية']},
+ {id:'critical',label:'الطوارئ والعناية الحرجة وABG (Critical & Emergency)',weight:20,topics:['الطوارئ والعناية الحرجة','غازات الدم وتوازن الحمض والقاعدة (ABG)']},
+ {id:'maternal',label:'الأمومة والولادة (Maternal & Newborn)',weight:15,topics:['الأمومة والولادة']},
+ {id:'peds',label:'تمريض الأطفال (Pediatric Nursing)',weight:15,topics:['تمريض الأطفال وحديثي الولادة']},
+ {id:'pharm_fund',label:'الأدوية والأساسيات والعدوى (Pharmacology & Safety)',weight:10,topics:['الأدوية والحسابات','الأساسيات وسلامة المريض','مكافحة العدوى والصحة العامة']},
+ {id:'ethics_mgmt',label:'الإدارة والأخلاقيات (Leadership & Governance)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const DOH_DOMAINS=[
+ {id:'adult_medsurg',label:'البالغين الباطني والجراحي (Adult Med-Surg)',weight:30,topics:['الجهاز الهضمي والتغذية','الكلى والسوائل والشوارد','الجراحة والجروح والحروق','الجهاز التنفسي','الغدد الصماء والسكر','الأورام والمناعة','القلب والأوعية والدم','الأعصاب والعظام والحواس','الصحة النفسية']},
+ {id:'critical',label:'الطوارئ والعناية الحرجة وABG (Critical Care)',weight:20,topics:['الطوارئ والعناية الحرجة','غازات الدم وتوازن الحمض والقاعدة (ABG)']},
+ {id:'maternal_child',label:'الأمومة والطفولة (Maternal & Pediatric)',weight:25,topics:['الأمومة والولادة','تمريض الأطفال وحديثي الولادة']},
+ {id:'pharm_fund',label:'الأدوية والأساسيات والعدوى (Pharmacology & Fundamentals)',weight:15,topics:['الأدوية والحسابات','الأساسيات وسلامة المريض','مكافحة العدوى والصحة العامة']},
+ {id:'ethics_mgmt',label:'الإدارة والأخلاقيات (Professional Practice)',weight:10,topics:['الإدارة والقيادة والبحث والأخلاقيات']}
+];
+const EXAM_PRESETS=[
+ {
+  id:'snle-full',country:'SA',badge:'السعودية · SCFHS',
+  title:'SNLE الكامل — محاكاة رسمية (جزآن)',
+  shortTitle:'SNLE السعودية (200 سؤال)',
+  code:'SNLE · SCFHS',
+  total:200,blocks:2,blockSize:100,blockMinutes:120,breakMinutes:30,
+  passPercent:50,scaledPass:500,scaledMin:200,scaledMax:800,
+  passLabel:'500 / 800 (مقياس سيكومتري رسمي)',
+  timingLabel:'200 سؤال · جزآن × 120 دقيقة + استراحة 30 دقيقة (~72 ثانية/سؤال)',
+  sourceNote:'مطابق لدليل المتقدم الرسمي لاختبار رخصة التمريض السعودي (SCFHS SNLE): 4 محاور (±5%)، ودرجة النجاح 500 على مقياس 200–800، مع إمكانية وجود حتى 10% أسئلة تجريبية غير محسوبة في الاختبار الحقيقي.',
+  domains:SNLE_DOMAINS
+ },
+ {
+  id:'snle-half',country:'SA',badge:'السعودية · SCFHS',
+  title:'SNLE بلوك واحد — محاكاة مركّزة',
+  shortTitle:'SNLE بلوك واحد (100 سؤال)',
+  code:'SNLE Block · SCFHS',
+  total:100,blocks:1,blockSize:100,blockMinutes:120,breakMinutes:0,
+  passPercent:50,scaledPass:500,scaledMin:200,scaledMax:800,
+  passLabel:'500 / 800 (نفس توقيت البلوك الرسمي)',
+  timingLabel:'100 سؤال · 120 دقيقة متصلة (نفس إيقاع البلوك الأول في SNLE)',
+  sourceNote:'مثالي للتدريب اليومي بنفس أوزان البلوبرنت السعودي الرسمي (40% بالغين · 30% أمومة وطفولة · 20% أساسيات · 10% إدارة وقيادة) وبنفس الزمن لكل سؤال.',
+  domains:SNLE_DOMAINS
+ },
+ {
+  id:'dha-rn',country:'AE',badge:'الإمارات · DHA دبي',
+  title:'DHA دبي — Registered Nurse',
+  shortTitle:'DHA دبي (150 سؤال)',
+  code:'DHA · RNT0312',
+  total:150,blocks:1,blockSize:150,blockMinutes:180,breakMinutes:0,
+  passPercent:50,safeTarget:60,scaledPass:null,
+  passLabel:'50% رسمي (هدف أمان تدريبي 60%+)',
+  timingLabel:'150 سؤال · 180 دقيقة متصلة (~72 ثانية/سؤال)',
+  sourceNote:'مطابق لدليل DHA CBT الرسمي للممرض المسجل (RNT0312): 150 سؤالًا في 3 ساعات ودرجة النجاح الرسمية 50% (تُعرض رسميًا كـ PASS/FAIL).',
+  domains:DHA_DOMAINS
+ },
+ {
+  id:'doh-rn',country:'AE',badge:'الإمارات · DOH أبوظبي',
+  title:'DOH / HAAD أبوظبي — Pearson VUE',
+  shortTitle:'DOH أبوظبي (150 سؤال)',
+  code:'DOH / HAAD · RN',
+  total:150,blocks:1,blockSize:150,blockMinutes:180,breakMinutes:0,
+  passPercent:60,scaledPass:null,
+  passLabel:'Pass/Fail (عتبة أمان تدريبية 60%)',
+  timingLabel:'150 سؤال · 180 دقيقة متصلة (تركيز حالات سريرية وأدوية)',
+  sourceNote:'محاكاة لاختبار دائرة الصحة بأبوظبي (DOH / HAAD سابقًا عبر Pearson VUE): 150 سؤالًا في 3 ساعات، مع ملاحظة أن DOH لا تنشر نسبة نجاح ثابتة وتعلن النتيجة Pass/Fail فقط.',
+  domains:DOH_DOMAINS
+ },
+ {
+  id:'quick-shift',country:'QUICK',badge:'تدريب سريع',
+  title:'وضع الشيفت السريع (Quick Shift)',
+  shortTitle:'شيفت سريع (5 أسئلة)',
+  code:'Quick Shift',
+  total:5,blocks:1,blockSize:5,blockMinutes:5,breakMinutes:0,
+  passPercent:60,scaledPass:null,
+  passLabel:'60% (3/5 فأكثر)',
+  timingLabel:'5 أسئلة موثّقة · 5 دقائق (مناسب للاستراحات السريعة)',
+  sourceNote:'جلسة سريعة ومكثفة من الأسئلة الموثّقة فقط للمراجعة أثناء المناوبة أو المواصلات.',
+  domains:SNLE_DOMAINS
+ }
+];
+const getPreset=id=>EXAM_PRESETS.find(p=>p.id===id)||null;
+function shuffleList(arr){
+ const a=[...arr];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function domainOfQuestion(q,domains){
+ if(!q||!Array.isArray(domains))return null;
+ return domains.find(d=>d.topics.includes(q.topic))||domains[0]||null;
+}
+function selectBlueprintQuestions(preset){
+ const eligible=primary().filter(verifiedReady);
+ const used=new Set(), picked=[], summary=[];
+ const totalWanted=Math.min(preset.total,eligible.length);
+ let allocated=0;
+ const targets=preset.domains.map((d,idx)=>{
+  const t=idx===preset.domains.length-1?Math.max(0,totalWanted-allocated):Math.round(totalWanted*d.weight/100);
+  allocated+=t;
+  return {domain:d,target:t};
+ });
+ for(const {domain,target} of targets){
+  const pool=shuffleList(eligible.filter(q=>!used.has(q.id)&&domain.topics.includes(q.topic)));
+  const take=pool.slice(0,target);
+  for(const q of take){used.add(q.id);picked.push(q)}
+  summary.push({id:domain.id,label:domain.label,weight:domain.weight,target,actual:take.length,available:pool.length});
+ }
+ if(picked.length<totalWanted){
+  const extra=shuffleList(eligible.filter(q=>!used.has(q.id))).slice(0,totalWanted-picked.length);
+  for(const q of extra){used.add(q.id);picked.push(q)}
+ }
+ return {questions:shuffleList(picked),summary,totalEligible:eligible.length};
+}
+function startPresetExam(presetId){
+ const preset=getPreset(presetId);
+ if(!preset)return;
+ const {questions,summary}=selectBlueprintQuestions(preset);
+ if(!questions.length)return toast('لا توجد أسئلة موثّقة متاحة لبدء المحاكاة.');
+ const actualBlocks=preset.blocks>1&&questions.length>preset.blockSize?preset.blocks:1;
+ const meta={
+  id:preset.id,country:preset.country,badge:preset.badge,title:preset.title,shortTitle:preset.shortTitle,code:preset.code,
+  passPercent:preset.passPercent,safeTarget:preset.safeTarget||null,scaledPass:preset.scaledPass,
+  scaledMin:preset.scaledMin||200,scaledMax:preset.scaledMax||800,passLabel:preset.passLabel,
+  blocks:actualBlocks,blockSize:actualBlocks>1?Math.ceil(questions.length/actualBlocks):questions.length,
+  blockMinutes:preset.blockMinutes,breakMinutes:preset.breakMinutes,
+  domains:preset.domains.map(d=>({id:d.id,label:d.label,weight:d.weight,topics:d.topics})),
+  blueprintSummary:summary
+ };
+ sess=buildSession(questions,preset.blockMinutes,meta);
+ save();view='quiz';close();render();window.scrollTo(0,0);
+ toast('بدأت محاكاة '+preset.shortTitle+' · '+questions.length+' سؤال موثّق');
+}
+function blockBounds(s=sess){
+ const len=s?.ids?.length||0;
+ if(!s?.examMeta||!(s.examMeta.blocks>1))return {start:0,end:len,block:0,blocks:1};
+ const b=Math.min(s.block||0,s.examMeta.blocks-1);
+ const size=s.examMeta.blockSize||Math.ceil(len/s.examMeta.blocks);
+ const start=b*size;
+ const end=b===s.examMeta.blocks-1?len:Math.min(len,start+size);
+ return {start,end,block:b,blocks:s.examMeta.blocks};
+}
+function activeBlockIds(s=sess){
+ const {start,end}=blockBounds(s);
+ return (s?.ids||[]).slice(start,end);
+}
+function enterBreak(timedOut=false){
+ if(!sess||sess.done||sess.onBreak)return;
+ const m=sess.examMeta;
+ if(!m||!(m.blocks>1)||(sess.block||0)>=m.blocks-1)return finish(timedOut);
+ sess.onBreak=true;
+ sess.block1TimedOut=timedOut;
+ sess.breakDeadline=Date.now()+(m.breakMinutes||30)*60000;
+ save();close();render();window.scrollTo(0,0);
+}
+function startNextBlock(){
+ if(!sess||!sess.onBreak||!sess.examMeta)return;
+ const m=sess.examMeta;
+ sess.onBreak=false;
+ sess.breakDeadline=null;
+ sess.block=(sess.block||0)+1;
+ const {start}=blockBounds(sess);
+ sess.pos=start;
+ sess.deadline=Date.now()+(m.blockMinutes||120)*60000;
+ save();close();render();window.scrollTo(0,0);
+ toast('بدأ الجزء '+(sess.block+1)+' من '+m.blocks+' · '+m.blockMinutes+' دقيقة');
+}
+function breakRemaining(){
+ const sec=Math.max(0,Math.ceil(((sess?.breakDeadline||0)-Date.now())/1000));
+ return Math.floor(sec/60).toString().padStart(2,'0')+':'+(sec%60).toString().padStart(2,'0');
+}
+function breakScreen(){
+ const m=sess.examMeta, b1Ids=sess.ids.slice(0,m.blockSize), b1Ans=b1Ids.filter(id=>sess.picks[id]!=null).length;
+ return `<section class="panel breakCard">
+  ${badge('استراحة مجدولة · '+m.code,'blue')}
+  <h1>استراحة بين الجزأين (SNLE)</h1>
+  <p class="muted">${sess.block1TimedOut?'انتهى وقت الجزء الأول تلقائيًا وتم حفظ إجاباتك.':'أنهيت الجزء الأول بنجاح وتم قفل إجاباته تمامًا مثل نظام برومترك الرسمي.'}</p>
+  <div class="breakClock" aria-live="polite">${icon('Timer',22)} <bdi class="timer">${breakRemaining()}</bdi></div>
+  <div class="metrics"><div>أجبت في الجزء الأول<bdi>${b1Ans} / ${b1Ids.length}</bdi></div><div>المتبقي في الجزء الثاني<bdi>${sess.ids.length-b1Ids.length} سؤال</bdi></div><div>مدة الجزء الثاني<bdi>${m.blockMinutes} دقيقة</bdi></div><div>نوع الأسئلة<bdi>موثّقة 100%</bdi></div></div>
+  <div class="notice"><span>في اختبار SNLE الرسمي لدى SCFHS، لديك استراحة اختيارية حتى 30 دقيقة بين البلوك الأول والثاني، ولا يمكن الرجوع لأسئلة البلوك الأول بعد إنهائه. يمكنك بدء الجزء الثاني في أي لحظة.</span></div>
+  <div class="row center">${act('startBlock2','ابدأ الجزء الثاني الآن (الأسئلة '+(m.blockSize+1)+'–'+sess.ids.length+')','primary','Play')}${act('submit','إنهاء الاختبار وعرض النتيجة الآن','secondary','CircleStop')}</div>
+ </section>`;
+}
+function examHubModal(){
+ const vrCount=primary().filter(verifiedReady).length;
+ const card=p=>{
+  const avail=Math.min(p.total,vrCount);
+  const domainsList=p.domains.map(d=>`<span>${html(d.label.split(' (')[0])} <b>${d.weight}%</b></span>`).join('');
+  return `<article class="examPresetCard">
+   <div class="spread"><div>${badge(p.badge,p.country==='SA'?'':'blue')} <h3>${html(p.title)}</h3></div><span class="muted"><bdi>${avail} سؤال</bdi></span></div>
+   <p class="examMetaLine">${icon('Timer',15)} ${html(p.timingLabel)}</p>
+   <p class="examMetaLine">${icon('CircleCheck',15)} درجة النجاح: <b>${html(p.passLabel)}</b></p>
+   <div class="domainChips">${domainsList}</div>
+   <p class="muted examNote">${html(p.sourceNote)}</p>
+   <div class="row">${act('preset:'+p.id,'ابدأ المحاكاة الآن','primary','Play',avail?'':'disabled')}</div>
+  </article>`;
+ };
+ const compareTable=`<details class="criteriaDetails"><summary>مقارنة المعايير الرسمية: السعودية (SCFHS SNLE) مقابل الإمارات (DHA · DOH)</summary>
+  <div class="labScroll" dir="rtl"><table class="criteriaTable"><thead><tr><th>المعيار</th><th>السعودية (SCFHS SNLE)</th><th>دبي (DHA · RNT0312)</th><th>أبوظبي (DOH / HAAD)</th></tr></thead><tbody>
+   <tr><td><b>عدد الأسئلة</b></td><td>200 MCQ (حتى 10% تجريبية)</td><td>150 MCQ</td><td>150 MCQ</td></tr>
+   <tr><td><b>الوقت والنظام</b></td><td>جزآن × 100 سؤال (120 د لكل جزء + 30 د استراحة)</td><td>جلسة متصلة 180 دقيقة (3 ساعات)</td><td>جلسة متصلة 180 دقيقة (3 ساعات)</td></tr>
+   <tr><td><b>الزمن لكل سؤال</b></td><td>~72 ثانية</td><td>~72 ثانية</td><td>~72 ثانية</td></tr>
+   <tr><td><b>درجة النجاح</b></td><td>500 على مقياس 200–800 (سيكومتري)</td><td>50% رسمي (يُنصح بـ 60%+ للتدريب)</td><td>Pass/Fail غير منشورة (يُنصح بـ 60%+)</td></tr>
+   <tr><td><b>المحاور الرسمية (Blueprint)</b></td><td>بالغين 40% · أمومة وطفولة 30% · أساسيات 20% · إدارة وقيادة 10% (±5%)</td><td>بالغين 30% · حرجة وطوارئ 20% · أمومة 15% · أطفال 15% · أدوية 10% · إدارة 10%</td><td>سيناريوهات سريرية مركّبة: بالغين 30% · حرجة 20% · أمومة وطفولة 25% · أدوية 15% · إدارة 10%</td></tr>
+   <tr><td><b>المحاولات والجهة</b></td><td>Prometric · حتى 4 محاولات سنويًا</td><td>Prometric · حتى 3 محاولات في الإمارات</td><td>Pearson VUE · حتى 3 محاولات في الإمارات</td></tr>
+  </tbody></table></div>
+  <p class="muted" style="margin-top:8px">المصادر المرجعية: دليل المتقدم الرسمي لاختبار SNLE (هيئة التخصصات الصحية SCFHS)، ودليل التقييم الإلكتروني الرسمي لهيئة الصحة بدبي (DHA CBT Guideline)، ودليل Pearson VUE لدائرة الصحة بأبوظبي (DOH).</p>
+ </details>`;
+ modal('الامتحانات التجريبية الرسمية (السعودية والإمارات)',`
+  <div class="notice"><span>تُسحب أسئلة المحاكاة <b>حصريًا من البنك الموثّق المشروح (${vrCount} سؤالًا)</b> بدون أي أسئلة معلّقة أو مشوّهة، وبدون إظهار الإجابات أثناء الحل حتى التسليم النهائي.</span></div>
+  ${compareTable}
+  <h3 class="presetGroupTitle">🇸🇦 امتحانات السعودية — هيئة التخصصات الصحية (SCFHS · SNLE)</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='SA').map(card).join('')}</div>
+  <h3 class="presetGroupTitle">🇦🇪 امتحانات الإمارات — دبي (DHA) وأبوظبي (DOH / HAAD)</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='AE').map(card).join('')}</div>
+  <h3 class="presetGroupTitle">⚡ تدريب سريع بين المناوبات</h3>
+  <div class="presetGrid">${EXAM_PRESETS.filter(p=>p.country==='QUICK').map(card).join('')}</div>
+ `,act('close','إغلاق')+act('setup','إعداد جلسة مخصّصة','secondary','SlidersHorizontal'),true);
+}
+function domainBreakdownHTML(s){
+ const m=s?.examMeta;
+ const domains=m?.domains||SNLE_DOMAINS;
+ const verifiedIds=(s?.ids||[]).filter(id=>verifiedReady(all.get(id)));
+ if(!verifiedIds.length)return '';
+ const rows=domains.map(d=>{
+  const dIds=verifiedIds.filter(id=>d.topics.includes(all.get(id)?.topic));
+  if(!dIds.length)return null;
+  const right=dIds.filter(id=>s.seen[id]&&s.picks[id]===keyOf(all.get(id))).length;
+  const pct=Math.round(right/dIds.length*100);
+  return {id:d.id,label:d.label,weight:d.weight,total:dIds.length,right,pct,topics:d.topics};
+ }).filter(Boolean);
+ if(!rows.length)return '';
+ const weakest=[...rows].sort((a,b)=>a.pct-b.pct)[0];
+ const overallRight=verifiedIds.filter(id=>s.seen[id]&&s.picks[id]===keyOf(all.get(id))).length;
+ const overallPct=Math.round(overallRight/verifiedIds.length*100);
+ let statusBanner='';
+ if(m){
+  if(m.scaledPass){
+   const scaled=Math.round(m.scaledMin+(overallRight/verifiedIds.length)*(m.scaledMax-m.scaledMin));
+   const passed=scaled>=m.scaledPass;
+   statusBanner=`<div class="examVerdict ${passed?'ok':'no'}"><strong>${passed?'اجتياز تقديري لمعيار SNLE':'دون عتبة النجاح التقديرية لـ SNLE'}</strong><p>الدرجة التقديرية على مقياس SNLE: <bdi><b>${scaled} / ${m.scaledMax}</b></bdi> (عتبة النجاح الرسمية: <bdi>${m.scaledPass}</bdi> · نسبتك الخام: <bdi>${overallPct}%</bdi>)</p><small>ملاحظة شفافة: درجة SNLE الفعلية لدى SCFHS تخضع للمعادلة السيكومترية ووزن الأسئلة التجريبية؛ هذا المقياس للتقريب التدريبي فقط.</small></div>`;
+  }else{
+   const passed=overallPct>=m.passPercent;
+   const safeOk=!m.safeTarget||overallPct>=m.safeTarget;
+   statusBanner=`<div class="examVerdict ${passed?'ok':'no'}"><strong>${passed?(safeOk?'اجتياز قوي لمعيار '+m.code:'اجتياز الحد الأدنى لـ '+m.code+' (استهدف '+m.safeTarget+'%+ للأمان)'):'دون عتبة الاجتياز لمعيار '+m.code}</strong><p>نتيجتك: <bdi><b>${overallPct}%</b></bdi> · المعيار: <bdi>${html(m.passLabel)}</bdi></p></div>`;
+  }
+ }
+ return `${statusBanner}<section class="panel list">
+  <div class="spread wrap"><div><h2>تقرير الأداء حسب محاور الامتحان (Blueprint)</h2><p class="muted">${m?html(m.title):'توزيع أدائك على المحاور الأربعة الأساسية'}</p></div>${weakest?act('weakDomain:'+weakest.id,'تدرّب على أضعف محور ('+weakest.pct+'%)','primary','Target'):''}</div>
+  <div class="domainReport">${rows.map(r=>`<div class="domainRow"><div class="spread"><b>${html(r.label)}</b><span class="muted"><bdi>${r.right} / ${r.total} (${r.pct}%)</bdi>${m?' · وزن البلوبرنت '+r.weight+'%':''}</span></div><div class="progress"><div style="width:${r.pct}%;background:${r.pct>=70?'var(--emerald)':r.pct>=50?'var(--accent)':'var(--red)'}"></div></div></div>`).join('')}</div>
+ </section>`;
+}
+function practiceWeakDomain(domainId){
+ const domains=sess?.examMeta?.domains||SNLE_DOMAINS;
+ const d=domains.find(x=>x.id===domainId);
+ if(!d)return;
+ const pool=shuffleList(primary().filter(q=>verifiedReady(q)&&d.topics.includes(q.topic)));
+ if(!pool.length)return toast('لا توجد أسئلة موثّقة إضافية في هذا المحور حاليًا.');
+ newSession(pool.slice(0,25),0);
+ toast('بدأت جلسة مركّزة على محور: '+d.label);
+}
+
+function banner(){
+ const m=sess.examMeta
+ let title=m?m.shortTitle+(m.blocks>1?' · جزء '+((sess.block||0)+1)+'/'+m.blocks:''):(sess.exam?'اختبار بوقت':'تدريب حر')
+ return `<section class="banner">${$('hero-art').innerHTML}<div class="bannerInner">
+ <div class="mode">${icon(sess.exam?'Timer':'BookOpen',17)} ${html(title)}${sess.exam&&!sess.done&&!sess.onBreak?' <bdi class="timer">'+remaining()+'</bdi>':''}</div>
+ <h1>برومترك التمريض</h1>
+ <p>${sess.ids.some(id=>!verifiedReady(all.get(id)))?'جلسة تشمل مفاتيح مصدرية أو معدّلة؛ النتيجة الموثوقة منفصلة عنها.':'جلسة موثوقة · شرح كل الاختيارات'}</p>
+ <div class="bannerBtns">${act('examHub','امتحانات السعودية والإمارات','ghost','GraduationCap')}${act('setup','جلسة مخصّصة','ghost','SlidersHorizontal')}</div>
+ </div>${act('grid','الأسئلة','phoneGrid','LayoutGrid')}</section>`
+}
+const doneCount=()=>{const ids=activeBlockIds();return ids.filter(id=>ready(all.get(id))&&(sess.exam?sess.picks[id]!=null:sess.seen[id])).length}
+const solved=id=>sess.seen[id]&&ready(all.get(id))
+function mapPanel(){
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const ids=sess.ids.slice(bStart,bEnd), relPos=Math.max(0,sess.pos-bStart), count=doneCount(), pageStart=Math.floor(relPos/30)*30
+ const isMidBlock=blocks>1&&block<blocks-1
+ return `<section class="panel mapbox">
+ <div class="spread"><h3>خريطة الأسئلة${blocks>1?' · الجزء '+(block+1)+' من '+blocks:''}</h3><span class="count"><bdi>${count} / ${ids.length}</bdi></span></div>
+ <div class="progress"><div style="width:${ids.length?count/ids.length*100:0}%"></div></div>
+ <div class="map">${ids.slice(pageStart,pageStart+30).map((id,i)=>{
+   const absIdx=bStart+pageStart+i, q=all.get(id), style=!ready(q)?'held':solved(id)?(sess.picks[id]===keyOf(q)?'right':'wrong'):sess.exam&&sess.picks[id]!=null?'chosen':''
+   const now=absIdx===sess.pos
+   return act('goto:'+absIdx,absIdx+1,'num '+style+(now?' current':'')+(state(q).flag?' flagged':''),'','aria-label="السؤال '+(absIdx+1)+'" '+(now?'aria-current="step"':''))
+ }).join('')}</div>
+ ${ids.length>30?`<div class="spread">${pageStart>0?act('goto:'+(bStart+pageStart-1),'السابق','link'):'<span></span>'}<bdi class="muted">${bStart+pageStart+1} – ${bStart+Math.min(ids.length,pageStart+30)}</bdi>${ids.length>pageStart+30?act('goto:'+(bStart+pageStart+30),'التالي','link'):'<span></span>'}</div>`:''}
+ <div class="legend">${sess.exam?'<span class="blueDot">تمت الإجابة</span>':'<span class="goodDot">صحيحة</span><span class="redDot">خاطئة</span>'}<span class="emptyDot">بلا إجابة</span></div>
+ ${act('finish',isMidBlock?'إنهاء الجزء الأول وبدء الاستراحة':'إنهاء '+(sess.exam?'الاختبار':'الجلسة'),'secondary full','CircleStop')}
+ </section>`
+}
+function remaining(){
+ const seconds=Math.max(0,Math.ceil((sess.deadline-Date.now())/1000))
+ return Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0')
+}
+function feedback(q,choice){
+ const key=keyOf(q),ok=choice===key;
+ const status=q.reviewStatus,verified=hasVerifiedKey(q);
+ const label=verified?'إجابة مدعومة بمرجع':q.manualOverride||q.fix!=null?'حسب المفتاح المحلي، وليس تحققًا طبيًا':'حسب مفتاح المصدر، غير مؤكّد طبيًا';
+ return `<section class="feedback ${ok?'good':'bad'}"><strong>${icon(ok?'CircleCheck':'CircleX')}${ok?'إجابة مطابقة للمفتاح':'المفتاح المستخدم: '+abc(key)} · ${label}</strong>
+ <p dir="ltr"><b>${html(q.opts[key]||'')}</b></p>
+ ${keyComparison(q)}
+ ${questionExplanation(q)}
+ ${q.sourceComments?.length?'<details class="sourceComments"><summary>تعليق من ملفك الأصلي (غير مُتحقَّق)</summary><p class="muted">تم فصله من نص الاختيار حتى لا يكشف الإجابة في التدريب. لا تعتمد محتواه كإجراء طبي مؤكد.</p>'+q.sourceComments.map(c=>'<p dir="auto">'+html(c.text)+'</p>').join('')+'</details>':''}
+ ${q.note?'<p class="note" dir="auto">سبب تعديل المفتاح: '+html(q.note)+'</p>':''}
+  ${q.sourceDisagreesWithReview?'<div class="notice warn">المفتاح الطبي المراجع يختلف عن علامة المصدر. تم الاحتفاظ بالعلامة الأصلية للمقارنة.</div>':''}
+ ${Number.isInteger(q.reviewedKey)&&q.reviewedKey!==key?'<div class="notice warn">المراجعة تقترح الاختيار '+abc(q.reviewedKey)+'، وهو مختلف عن مفتاح المصدر.</div>':''}
+ ${conceptGuide(q)}${caseLinks(q)}${relatedSourceNotes(q)}
+ <p class="muted">${q.fix!=null?'حسب تعديلك · المفتاح الأصلي '+abc(originalKeyOf(q)):html(q.keyOrigin||'مفتاح المصدر')} · ${source(q)}</p>
+ ${state(q).personalNote?'<p class="note" dir="auto"><b>ملاحظتي:</b> '+html(state(q).personalNote)+'</p>':''}
+ <div class="row">${act('personal:'+q.id,state(q).personalNote?'تعديل ملاحظتي':'أضف ملاحظة','secondary','PencilLine')}${act('edit:'+q.id,'مراجعة مفتاح الإجابة','link','SquarePen')}</div></section>`
+}
+
+function highlightStem(text){
+ return html(text).replace(/\b(FIRST|PRIORITY|INITIAL|EXCEPT|BEST|MOST IMPORTANT|MOST LIKELY|MOST APPROPRIATE|IMMEDIATELY|PRIMARY|CONTRAINDICATED|LEAST|NOT)\b/gi,'<mark class="priorityCue">$1</mark>')
+}
+function quiz(){
+ if(sess.done&&sess.ids.length)return results()
+ if(sess.onBreak&&sess.examMeta)return breakScreen()
+ if(!sess.ids.length)return '<section class="panel">'+empty('BookOpen','ابدأ تدريبك','اختر محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)، أو ابدأ جلسة مخصّصة.',act('examHub','امتحانات السعودية والإمارات','primary','GraduationCap')+act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')+act('view:bank','بنك الأسئلة'))+'</section>'
+ const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+ const i=Math.max(bStart,Math.min(sess.pos,bEnd-1)), id=sess.ids[i], q=all.get(id), st=state(q), seen=solved(id), choice=sess.picks[id], key=keyOf(q), len=sess.ids.length
+ const blockIds=sess.ids.slice(bStart,bEnd), isLast=i===bEnd-1, isMidBlock=blocks>1&&block<blocks-1
+ const missing=blockIds.find(x=>ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+ const finishLabel=isMidBlock?'إنهاء الجزء 1 وبدء الاستراحة':(sess.exam?'تسليم الاختبار':'عرض النتيجة')
+ const nextText=(!missing&&isLast)?finishLabel:isLast?(missing===id?finishLabel:'مراجعة المتبقي'):'السؤال التالي'
+ return `<div class="layout">
+ <aside>${banner()}<details class="mapDrawer"><summary class="mapDrawerSummary"><span>${icon('LayoutGrid',17)} خريطة الأسئلة</span><bdi class="count">${doneCount()} / ${blockIds.length}</bdi></summary>${mapPanel()}</details></aside>
+ <div class="stage">
+ <article class="panel quiz">
+ <div class="qtop spread">
+ <div class="qtitle"><h2>السؤال <b>${i+1}</b> <span>من ${len}${blocks>1?' · جزء '+(block+1)+'/'+blocks:''}</span></h2>${badge(q.topic)}</div>
+ <div class="group">${ib('Flag','flag:'+id,st.flag?'إلغاء علامة المراجعة':'تحديد للمراجعة',st.flag)}${ib(st.star?'BookmarkCheck':'Bookmark','star:'+id,st.star?'إلغاء الحفظ':'حفظ السؤال',st.star)}${ib('PencilLine','personal:'+id,'ملاحظة شخصية',!!st.personalNote)}</div>
+ </div>
+ ${sess.exam?'<div class="phoneTimer">'+icon('Timer',17)+' <bdi class="timer">'+remaining()+'</bdi>'+(blocks>1?' · <small>الجزء '+(block+1)+' من '+blocks+'</small>':'')+'</div>':''}
+ ${ready(q)&&!verifiedReady(q)?'<div class="notice warn">هذا السؤال خارج المجموعة الموثوقة ذات الشرح الكامل. المطابقة مع المفتاح المتاح ليست حكمًا طبيًا مستقلًا.</div>':''}
+ <h2 class="stem" dir="auto">${highlightStem(q.text)}</h2>${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
+ ${ready(q)?`<div class="answers">${q.opts.map((o,j)=>{
+   const style=seen?(key===j?'correct':j===choice?'incorrect':''):j===choice?'picked':''
+   return `<button class="option ${style}" dir="auto" data-do="pick:${j}" aria-pressed="${choice===j}" ${seen?'disabled':''}><b>${abc(j)}</b><span>${html(o)}</span><i>${seen&&(j===key||j===choice)?icon(key===j?'Check':'X',15):''}</i></button>`
+ }).join('')}</div>${seen?feedback(q,choice):''}`:`<div class="notice warn">السؤال معلّق للمراجعة ولا يدخل في النتيجة. ${act('edit:'+id,'مراجعة المفتاح','link')}</div>`}
+ <div class="actions">
+ <div class="group">${i>bStart?act('goto:'+(i-1),'السابق','secondary'):''}${!seen&&!sess.exam&&ready(q)&&blockIds.length>1?act('skip','تخطّي','plain'):''}</div>
+ ${!seen&&!sess.exam&&ready(q)?act('verify','تحقّق من الإجابة','primary','CircleCheck'):act('next',nextText,'primary',(!missing&&isLast)?'CheckCheck':'')}
+ </div>
+ </article>
+ <div class="footnote">${icon('Info',17)} <span>${q.demo?'أسئلة تجريبية أصلية للتدريب، غير تابعة لبرومترك.':source(q)} ${!shared&&q.demo?act('add','أضف أسئلتك من PDF','link'):''}</span></div>
+ </div></div>`
+}
+function move(n){
+ const {start,end}=blockBounds()
+ if(n<start||n>=end)return
+ sess.pos=n;save();close();render();window.scrollTo(0,0)
+}
+function handleQuiz(a,v){
+ if(a==='setup')return setup()
+ if(a==='start')return begin()
+ if(a==='retake')return sess.examMeta?startPresetExam(sess.examMeta.id):newSession(sess.ids.map(id=>all.get(id)).filter(ready))
+ if(a==='again')return newSession(sess.ids.filter(id=>solved(id)&&sess.picks[id]!==keyOf(all.get(id))).map(id=>all.get(id)))
+ if(a==='finish')return confirmFinish()
+ if(a==='submit')return finish()
+ if(a==='grid')return modal('تقدّم الجلسة',mapPanel())
+ if(a==='goto')return move(+v)
+ let id=sess.ids[sess.pos],q=all.get(id)
+ if(a==='pick'&&ready(q)&&!sess.seen[id]&&q.opts[+v]!=null){
+   sess.picks[id]=+v;save()
+   app.querySelectorAll('.option').forEach((b,j)=>{b.classList.toggle('picked',j===+v);b.setAttribute('aria-pressed',String(j===+v))})
+   if(sess.exam){
+    const mb=app.querySelector('.mapbox');if(mb)mb.outerHTML=mapPanel()
+    const {start:bStart,end:bEnd,block,blocks}=blockBounds()
+    const isMid=blocks>1&&block<blocks-1
+    if(sess.pos===bEnd-1)app.querySelector('[data-do=next]').textContent=sess.ids.slice(bStart,bEnd).some(i=>ready(all.get(i))&&sess.picks[i]==null)?'مراجعة المتبقي':(isMid?'إنهاء الجزء 1 وبدء الاستراحة':'تسليم الاختبار')
+   }
+ }
+ if(a==='verify'&&!sess.exam&&!sess.seen[id]&&ready(q)){
+   let choice=sess.picks[id]
+   if(choice==null)return toast('اختار إجابة الأول.')
+   sess.seen[id]=true;save({records:[record(q,choice)]});render()
+   app.querySelector('.actions')?.scrollIntoView({behavior:'smooth',block:'nearest'})
+ }
+ if(a==='next'||a==='skip'){
+   const {start:bStart,end:bEnd}=blockBounds()
+   if(a==='skip'){delete sess.picks[id];save()}
+   if(sess.pos+1<bEnd)return move(sess.pos+1)
+   const rel=sess.ids.slice(bStart,bEnd).findIndex((x,idx)=>(bStart+idx)!==sess.pos&&ready(all.get(x))&&(sess.exam?sess.picks[x]==null:!sess.seen[x]))
+   if(rel>=0)return move(bStart+rel)
+   if(sess.exam||a==='skip')return confirmFinish()
+   finish()
+ }
+}
+function confirmFinish(){
+ const {start,end,block,blocks}=blockBounds()
+ const bIds=sess.ids.slice(start,end)
+ const isMidBlock=blocks>1&&block<blocks-1
+ let count=bIds.filter(id=>ready(all.get(id))).length-doneCount()
+ if(isMidBlock){
+  const body=count?('تبقّى '+count+' سؤالًا دون إجابة في الجزء الأول. بعد الانتقال للاستراحة المجدولة (30 دقيقة) لن يمكنك الرجوع لأسئلة الجزء الأول تمامًا مثل اختبار SNLE الرسمي.'):'أجبت عن جميع أسئلة الجزء الأول (100 سؤال). هل تريد بدء الاستراحة المجدولة (30 دقيقة) قبل الجزء الثاني؟'
+  return modal('إنهاء الجزء الأول وبدء الاستراحة؟',`<p>${body}</p>`,act('close','متابعة الجزء الأول')+act('enterBreak','بدء الاستراحة (30 دقيقة)','primary','Timer'))
+ }
+ const body=count?('عدد الأسئلة المتبقية دون إجابة مؤكدة هو '+count+'. '+(sess.exam?'ستُحسب الأسئلة التي تركتها ضمن إجمالي الاختبار.':'ستظهر نتيجتك في الأسئلة التي تحقّقت من إجاباتها.')):(sess.exam?'أجبت عن جميع أسئلة الاختبار. هل تريد التسليم وعرض النتيجة؟':'أنهيت جميع الأسئلة. هل تريد عرض النتيجة؟')
+ modal(sess.exam?'تسليم الاختبار؟':'إنهاء الجلسة؟',`<p>${body}</p>`,act('close','متابعة')+act('submit','عرض النتيجة','primary','Check'))
+}
+function finish(timedOut=false){
+ if(sess.done)return
+ let records=[]
+ if(sess.exam)for(let id of sess.ids){
+   if(ready(all.get(id))&&sess.picks[id]!=null){sess.seen[id]=true;records.push(record(all.get(id),sess.picks[id]))}
+ }
+ sess.onBreak=false;sess.breakDeadline=null
+ sess.done=true;sess.timedOut=timedOut;view='quiz';save({records});close();render();window.scrollTo(0,0)
+}
+function results(){
+ let allIds=answered(sess),ids=allIds.filter(id=>verifiedReady(all.get(id))),right=ids.filter(id=>keyOf(all.get(id))===sess.picks[id]).length,total=sess.ids.filter(id=>verifiedReady(all.get(id))).length,provisional=allIds.filter(id=>ready(all.get(id))&&!verifiedReady(all.get(id))),matched=provisional.filter(id=>keyOf(all.get(id))===sess.picks[id]).length
+ let den=sess.exam?total:ids.length,percent=den?Math.round(right/den*100)+'%':'—'
+ const examTitle=sess.examMeta?sess.examMeta.shortTitle:(sess.exam?'نتيجة الاختبار':'نتيجة التدريب')
+ return `<div class="result"><section class="panel score">
+ <div class="scoreRing" style="--p:${den?percent:'0%'}"><bdi>${percent}</bdi></div>
+ <h2>${html(examTitle)}${sess.timedOut?' · انتهى الوقت':''}</h2>
+ <p>${right} صحيحة · ${ids.length-right} خاطئة · ${total-ids.length} بلا إجابة</p>
+ <p>الدرجة تشمل الأسئلة ذات الشرح الكامل والمفتاح الطبي المراجع فقط.</p>
+ ${sess.ids.some(id=>ready(all.get(id))&&!verifiedReady(all.get(id)))?'<div class="notice warn">مطابقة المفتاح خارج المجموعة الموثوقة: '+matched+' من '+provisional.length+' إجابة؛ لا تدخل في النتيجة الموثوقة.</div>':''}
+ ${sess.ids.some(id=>!ready(all.get(id)))?'<p>تم استبعاد الأسئلة المعلّقة للمراجعة.</p>':''}
+ <div class="row center">${act('examHub','امتحان تجريبي جديد','primary','GraduationCap')}${allIds.some(id=>sess.picks[id]!==keyOf(all.get(id)))?act('again','راجع أخطاءك','secondary','RotateCcw'):act('retake','إعادة المحاكاة','secondary','RefreshCcw')}${act('setup','جلسة مخصّصة','secondary','SlidersHorizontal')}</div></section>
+ ${domainBreakdownHTML(sess)}
+ <section class="panel list"><h2>مراجعة الجلسة</h2>${sess.ids.map((id,i)=>{
+   const q=all.get(id),pick=sess.picks[id],ok=solved(id)&&pick===keyOf(q)
+   return `<details><summary><bdi>${i+1}</bdi><span dir="auto">${html(q.text)}</span>${icon(!solved(id)?'CircleHelp':ok?'CircleCheck':'CircleX')}</summary>${sourceFigure(q)}${solved(id)?'<p>إجابتك <bdi>'+abc(pick)+'. '+html(q.opts[pick])+'</bdi></p>':''}${ready(q)?'<p>المفتاح <bdi>'+abc(keyOf(q))+'. '+html(q.opts[keyOf(q)])+'</bdi></p>'+feedback(q,solved(id)?pick:null):act('edit:'+id,'مراجعة السؤال','link')}</details>`
+ }).join('')}</section></div>`
+}
+let mode='free'
+function setup(group='',fixedTopic=''){
+ mode='free'
+ const mine=primary().length>0,demoOn=false
+ const sourceSelect=opt('المراجعة الموثوقة فقط (موصى بها)','verified','verified')+opt('كل مفاتيح ملفاتي المتاحة (تدريب مصدر غير مؤكّد)','source','verified')
+ modal('جلسة جديدة',`
+ <div class="presetPromo"><div><b>هل تريد محاكاة رسمية للسعودية (SNLE) أو الإمارات (DHA / DOH)؟</b><p class="muted">توزيع موزون بالبلوبرنت الرسمي، وقت حقيقي، واستراحة SNLE المجدولة.</p></div>${act('examHub','افتح مركز الامتحانات','primary','GraduationCap')}</div>
+ <div class="modes"><button class="modeBox selected" data-do="mode:free">${icon('BookOpen',23)}<b>تدريب حر</b><span>تصحيح بعد كل سؤال</span></button><button class="modeBox" data-do="mode:exam">${icon('Timer',23)}<b>اختبار بوقت</b><span>النتيجة بعد التسليم</span></button></div>
+ <div class="pair"><label>المصدر<select id="sourcePick">${sourceSelect}</select></label><label>الموضوع<select id="topicPick"></select></label></div>
+ <label>مجموعة الأسئلة<select id="kindPick">${[['كل الأسئلة ضمن المصدر المختار',''],['مفتاح طبي مراجع','reviewed'],['شرح كل الاختيارات الموثوق','fullreview'],['لم أحلّها','new'],['أخطائي','errors'],['المحفوظات','stars'],['محدّدة للمراجعة','flags']].map(([s,v])=>opt(s,v,group)).join('')}</select></label>
+ <div class="pair"><label>عدد الأسئلة<input id="amount" type="number" min="1" value="12" inputmode="numeric"></label><label id="minutesWrap" hidden>المدة بالدقائق<input id="minutes" type="number" min="1" max="600" value="15" inputmode="numeric"></label></div>
+ <label class="check"><input type="checkbox" id="mix" checked>ترتيب عشوائي للأسئلة</label>
+ <div class="muted" id="availability"></div>
+ ${!sess.done&&sess.ids.length?'<small>الجلسة الجديدة هتحل مكان الحالية، وهنحتفظ بأداء التدريب المسجّل.</small>':''}
+ `,act('close','إلغاء')+act('start','ابدأ الآن','primary','Play'))
+ if((group||fixedTopic)&&mine&&demoOn)$('sourcePick').value='all'
+ syncSetup(true,fixedTopic)
+}
+function candidates(){
+ let src=$('sourcePick').value
+ return primary().filter(src==='source'?ready:verifiedReady)
+}
+function matching(list,kind){
+ return list.filter(q=>kind==='clinical'?clinicalAudited(q):kind==='fullreview'?verifiedReady(q):kind==='reviewed'?hasVerifiedKey(q):kind==='unreviewed'?q.reviewStatus!=='verified':kind==='new'?!state(q).tries:kind==='errors'?missed(q):kind==='stars'?state(q).star:kind==='flags'?state(q).flag:kind==='held'?!ready(q):kind==='mine'?!q.demo:true)
+}
+function pool(){return matching(candidates().filter(q=>!$('topicPick').value||q.topic===$('topicPick').value),$('kindPick').value)}
+function syncSetup(reset=false,pick=''){
+ if(reset)$('topicPick').innerHTML=opt('كل الموضوعات','','')+optionsFrom([...new Set(candidates().map(q=>q.topic))],pick)
+ let n=pool().length
+ $('availability').textContent=n?'عدد الأسئلة المتاحة '+n+'، والحد الأقصى للجلسة 200.'+($('sourcePick').value==='source'?' تنبيه: قد تعتمد هذه الجلسة على مفاتيح غير مؤكدة؛ لن تدخل في الدرجة الموثوقة.':''):'مفيش أسئلة متاحة بالاختيارات دي.'
+ $('amount').max=Math.min(200,n);$('amount').value=Math.min(20,n)
+ dlg.querySelector('[data-do=start]').disabled=!n
+}
+function begin(){
+ let list=pool(), n=+$('amount').value,m=mode==='free'?0:+$('minutes').value
+ if(!Number.isInteger(n)||n<1||n>Math.min(200,list.length)||!Number.isInteger(m)||m>600||(mode==='exam'&&m<1))return formError('راجع عدد الأسئلة ومدة الاختبار.')
+ if($('mix').checked)for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ newSession(list.slice(0,n),m)
+}
+
+let filter='fullreview',query='',topic='',concept='',caseIds=null,caseLabel='',pageNo=0
+function bank(){
+ const stars=view==='stars',held=primary().filter(q=>!ready(q)).length
+ const current=stars?primary().filter(q=>state(q).star):primary()
+ const cClinical=primary().filter(clinicalAudited).length,cFull=primary().filter(verifiedReady).length,cSource=primary().filter(ready).length
+ return `<section class="panel list">
+ <div class="spread wrap"><div><h1>${stars?'المحفوظات':'بنك الأسئلة'}</h1><p class="muted">${current.length} سؤال${held&&!stars?' · معلّق للمراجعة '+held:''}</p></div>
+ <div class="row">${stars?act('setup:stars','تدرّب على المحفوظات','primary','BookOpen',current.some(verifiedReady)?'':'disabled'):act('add','إضافة أسئلة','primary','Plus')}</div></div>
+ ${held&&!stars?`<div class="notice warn">الأسئلة المعلّقة (${held}) مستبعدة تمامًا من الدرجات وتصدير الاختبارات الصالحة. ${act('held','مراجعة الأسئلة المعلّقة','link')}</div>`:''}
+ ${!stars?`<div class="tierStrip" role="region" aria-label="مستويات التحقق"><div><b>${cClinical}</b><span>مراجعة سريرية مستقلة</span></div><div><b>${cFull}</b><span>مكتمل شرح الاختيارات + مرجع</span></div><div><b>${cSource}</b><span>قابل للحل بمفتاح مصدر</span></div><div><b>${held}</b><span>معلّق / يحتاج تدقيق</span></div></div>`:''}
+ ${!stars&&extractionReview.length?act('extractReview','مراجعة '+extractionReview.length+' حالة استخراج إضافية','secondary','FileText'):''}
+ <div class="filters"><div class="search">${icon('Search')}<input type="search" dir="auto" placeholder="ابحث في الأسئلة والاختيارات" id="search" aria-label="بحث" value="${html(query)}"></div>
+ <select id="scope" aria-label="مجموعة الأسئلة">${[['شرح كل الاختيارات الموثوق','fullreview'],['مراجعة سريرية مستقلة فقط','clinical'],['كل أسئلة الملفات (تشمل مفاتيح غير مؤكدة)',''],['أسئلتي','mine'],['بانتظار التصحيح','held'],['شرح مدعوم بالمراجع','reviewed'],['شرح لم يُراجع','unreviewed'],['أخطائي','errors'],['محدّدة للمراجعة','flags'],['لم أحلّها','new']].map(([t,v])=>opt(t,v,filter)).join('')}</select>
+ <select id="byTopic" aria-label="الموضوع">${opt('كل الموضوعات','','')+optionsFrom([...new Set(current.map(q=>q.topic))],topic)}</select></div>
+ ${concept?'<div class="notice">فكرة محددة: '+html(concept)+'</div>':''}${caseLabel?'<div class="notice">حالة أو إجراء: '+html(caseLabel)+' '+act('view:bank','إظهار البنك كاملًا','link')+'</div>':''}<div id="rows"></div></section>`
+}
+function paginate(page,pages,prefix){
+ return pages<=1?'':`<div class="spread pages">${act(prefix+':'+(page-1),'السابق','secondary','',page?'':'disabled')} <bdi>${page+1} / ${pages}</bdi> ${act(prefix+':'+(page+1),'التالي','secondary','',page+1<pages?'':'disabled')}</div>`
+}
+function rows(){
+ let list=matching(primary(),filter).filter(q=>(!caseIds||caseIds.has(q.id))&&(!concept||q.concept===concept)&&(view!=='stars'||state(q).star)&&(!topic||q.topic===topic)&&(!query||[q.text,q.originalText||'',...q.opts,...q.src.map(s=>s.file)].join(' ').toLowerCase().includes(query.toLowerCase().trim())))
+ if(!list.length)return $('rows').innerHTML=empty('Bookmark',view==='stars'&&!query&&!filter&&!topic?'لا توجد أسئلة محفوظة بعد':'لا توجد نتائج',view==='stars'?'اضغط على علامة الحفظ بجوار السؤال للرجوع إليه لاحقًا.':'جرّب تغيير البحث أو اختيار مجموعة أخرى.')
+ const pages=Math.ceil(list.length/20)
+ pageNo=Math.min(pageNo,pages-1)
+ 
+ $('rows').innerHTML=`<div class="muted">${list.length} نتيجة</div>`+list.slice(pageNo*20,(pageNo+1)*20).map(q=>`<article class="entry">
+ <div class="spread"><div class="row">${badge(q.topic)}${reviewLabel(q)}${!ready(q)?badge('معلّق','amber'):q.fix!=null?badge('مفتاح مُعدّل','blue'):missed(q)?badge('إجابة خاطئة','rose'):state(q).last!=null?badge('إجابة صحيحة'):''}</div><div class="group">${ib('Flag','flag:'+q.id,'تحديد للمراجعة',state(q).flag)}${ib(state(q).star?'BookmarkCheck':'Bookmark','star:'+q.id,'حفظ السؤال',state(q).star)}</div></div>
+ <h3 dir="auto">${html(q.text)}</h3>${labTableHTML(q,true)}<p class="muted">${source(q)} ${q.sourceFigure?'· صورة أصلية مرفقة':q.figureRequired?'· صورة غائبة أو غير صالحة':''}</p>
+ <div class="row entryActions">${ready(q)?act('practice:'+q.id,verifiedReady(q)?'حل السؤال':'تدريب مصدر (غير مؤكد)','secondary','BookOpen'):''}${act('personal:'+q.id,state(q).personalNote?'ملاحظتي':'أضف ملاحظة','link','PencilLine')}${act('edit:'+q.id,'مراجعة المفتاح','link','SquarePen')}${!q.demo?`<details class="cardMore"><summary title="خيارات إضافية" aria-label="خيارات إضافية">⋯</summary><div class="cardMoreMenu">${act('delete:'+q.id,'حذف السؤال','danger','Trash2')}</div></details>`:''}</div>
+ </article>`).join('')+paginate(pageNo,pages,'page')
+}
+function editingLocked(){
+ if(sess.exam&&!sess.done){toast('أنهِ الاختبار أولًا لمراجعة مفاتيح الإجابة أو تغيير الأسئلة.');return true}
+ return false
+}
+function formError(text){
+ const el=dlg.querySelector('.dialogFoot')
+ if(!el)return toast(text)
+ let box=dlg.querySelector('.error')
+ if(!box){box=document.createElement('span');box.className='error';el.prepend(box)}
+ box.textContent=text
+}
+function editQuestion(id){
+ if(editingLocked())return
+ let q=all.get(id)
+ if(!q)return
+ modal('مراجعة مفتاح الإجابة',`<div class="muted">${source(q)}</div>
+ <h3 dir="auto">${html(q.text)}</h3>
+ ${labTableHTML(q)}${sourceContext(q)}${sourceFigure(q)}
+ ${structureIssue(q)?'<div class="notice warn">'+html(structureIssue(q))+'</div>':''}
+ ${keyComparison(q)}
+ <div data-explanation-id="${html(id)}">${questionExplanation(q,true)}</div>
+ <p class="helper">اختر الإجابة بعد المراجعة، أو علّق السؤال لو محتاج تتأكد.</p>
+ ${q.conflict?'<p class="notice warn">المصادر اختلفت في الإجابة. راجعها قبل اعتماد أي اختيار.</p>':''}
+ ${q.sourceEvidence?.length?`<details><summary>نتيجة إعادة قراءة ملفات PDF الأصلية</summary>${q.sourceEvidence.map(s=>`<p class="muted" dir="auto">${html(s.file)} · ص ${s.page} · ${abc(s.key)} · ${html(s.method)}</p>`).join('')}</details>`:''}
+ ${q.src?.length?`<details><summary>مصادر الإجابات</summary>${q.src.map(s=>`<p class="muted">${fileLink(s.file)?'<a href="'+html(fileLink(s.file))+'" target="_blank" rel="noopener noreferrer" dir="auto">'+html(s.file)+'</a>':'<bdi>'+html(s.file)+'</bdi>'} · ص ${html(s.page)||'—'} · <bdi>${abc(s.key)}</bdi></p>`).join('')}</details>`:''}
+ <div class="radios">${q.opts.map((s,i)=>`<label dir="auto"><input type="radio" name="key" value="${i}" ${keyOf(q)===i?'checked':''}><bdi>${abc(i)}.</bdi> <span dir="auto">${html(s)}</span></label>`).join('')}</div>
+ <label>سبب التصحيح أو المرجع (اختياري)<textarea id="note" maxlength="3000" dir="auto">${html(q.note)}</textarea></label>
+ ${q.fix!=null||q.hold?act('revert:'+id,'استرجاع المفتاح الأصلي','link','RotateCcw'):''}
+ <small>يظل المفتاح الأصلي محفوظًا دون تغيير صامت. اعتماد مفتاح يدوي مختلف قرار محلي للتدريب، لا تحقق طبي مستقل؛ لا يدخل في المجموعة الموثوقة. تعود الإجابات المجهولة أو المتعارضة إلى المراجعة عند الاسترجاع.</small>`,
+ act('hold:'+id,'تعليق السؤال','secondary','Flag')+act('correct:'+id,'اعتماد الإجابة','primary','Check'))
+}
+function updateKey(a,id){
+ const q=all.get(id)
+ if(a==='correct'){
+  if(structureIssue(q)||q.duplicateOf)return formError('راجع نص السؤال الأصلي أولًا؛ لا نعتمد سؤالًا ملتبسًا.')
+  const r=dlg.querySelector('input[name=key]:checked')
+  if(!r)return formError('اختر إجابة لاعتمادها.')
+  const chosen=+r.value;q.fix=chosen===q.key&&!q.conflict&&!(q.reviewStatus==='verified'&&q.reviewedKey!==chosen)?null:chosen;q.manualOverride=q.reviewStatus!=='verified'||chosen!==q.reviewedKey;q.hold=!figureReady(q)
+ }
+ if(a==='hold')q.hold=true
+ if(a==='revert'){q.fix=null;q.manualOverride=false;q.hold=q.key==null||!!q.conflict||q.reviewStatus==='needs_review'||!figureReady(q)}
+ q.note=a==='revert'?'':$('note').value.trim()
+ save({questions:[q]});close();render();toast(q.hold?'تم تعليق السؤال واستبعاده من الدرجات.':'تم تحديث المفتاح المحلي مع الاحتفاظ بالأصل؛ التعديل ليس تحققًا طبيًا مستقلًا.')
+}
+function progressView(){
+ const qs=primary().filter(verifiedReady),attempts=qs.filter(q=>state(q).last!=null),correct=attempts.filter(q=>!missed(q)),wrong=attempts.length-correct.length
+ const ratio=attempts.length?Math.round(100*correct.length/attempts.length)+'%':'—'
+ const data=new Map()
+ for(let q of qs){if(!data.has(q.topic))data.set(q.topic,[0,0,0]);let it=data.get(q.topic);it[0]++;if(state(q).last!=null){it[1]++;if(!missed(q))it[2]++}}
+ return `<section class="panel list"><div class="spread wrap"><h1>تقدّمي</h1>${act('setup:errors','تدرّب على أخطائك','secondary','RotateCcw',wrong?'':'disabled')}</div>
+ <p class="muted">الحساب للأسئلة الموثوقة ذات الشرح الكامل حسب آخر إجابة ومفتاحها الطبي الحالي. المحاولات الأخرى محفوظة ولا تدخل في النسبة: ${primary().filter(q=>!verifiedReady(q)&&state(q).last!=null).length}.</p>
+ <div class="metrics">${[['أسئلة حلّيتها',attempts.length],['إجابات صحيحة',correct.length],['أخطاء للمراجعة',wrong],['نسبة الصح',ratio]].map(([n,v])=>`<div><span>${n}</span><bdi>${v}</bdi></div>`).join('')}</div>
+ <h2>الأداء حسب الموضوع</h2>
+ ${[...data].map(([name,[total,count,ok]])=>`<div class="topic"><div class="spread"><b>${html(name)}</b>${act('topic:'+encodeURIComponent(name),'تدرّب','link','BookOpen')}</div><div class="progress"><div style="width:${100*count/total}%"></div></div><div class="spread muted"><span>أجبت عن ${count} من ${total}</span><span>${ok} صحيحة</span></div></div>`).join('')}
+ <div class="notice">${icon('Info')} <span>تقدّمك وملاحظاتك محفوظة في هذا المتصفح. احتفظ بنسخة احتياطية كاملة لاستعادتها على أي جهاز آخر أو بعد مسح البيانات.</span></div>
+ <div class="backupRow">${act('exportProgress','تصدير التقدم والملاحظات (JSON)','secondary','Download')}<label class="secondary fileBtn">${icon('Upload')}<span>استيراد نسخة التقدم</span><input id="progressFile" type="file" accept=".json,application/json" hidden></label></div></section>`
+}
+
+let batch=null,batchPage=0,reviewOnly=false,job=0,infer=null,batchTheme='تمريض',customInk='auto'
+function add(){
+ if(editingLocked())return
+ job++
+ const file=shared?'ملف بنك أسئلة من نبض':'ملفات PDF أو بنك أسئلة من نبض'
+ modal('إضافة أسئلة',`
+ <label>موضوع الأسئلة الجديدة<input id="fileTopic" maxlength="100" value="تمريض" dir="auto"></label>
+ <label class="drop">${icon('FileUp',34)}<strong>${file}</strong><span>${shared?'استيراد ملف JSON':'اختار ملف أو أكتر من جهازك'}</span><input id="file" type="file" multiple accept="${shared?'':'.pdf,application/pdf,'}.json,application/json"></label>
+ ${!shared?`<div class="notice"><div>${icon('Info')}</div><span>جرّب ملف PDF نصّي فيه اختيارات A وB وC وD. نكتشف لون الخط المختلف ونعرِض النتيجة قبل الحفظ. الصفحات المصوّرة والأسئلة متعددة الإجابات تحتاج مراجعة منفصلة.</span></div>`:''}
+ 
+ <small>الملفات تُقرأ على جهازك. نحتفظ بالأسئلة واسم الملف ورقم الصفحة داخل المتصفح.</small>`)
+}
+function sanitize(q){
+ const txt=(s,len)=>typeof s==='string'?s.trim().slice(0,len):''
+ const text=txt(q?.text,15000),opts=Array.isArray(q?.opts)?q.opts.map(a=>txt(a,5000)):[]
+ if(!text||opts.length<2||opts.length>6||opts.some(s=>!s))return null
+ const num=n=>Number.isInteger(n)&&n>=0&&n<opts.length?n:null
+ const sources=Array.isArray(q.src)?q.src.slice(0,100).map(s=>({file:txt(s?.file,255),key:num(s?.key),page:Number.isInteger(s?.page)?s.page:null})):[]
+ return {text,opts,topic:txt(q.topic,100)||batchTheme,key:num(q.key),fix:num(q.fix),src:sources,conflict:!!q.conflict,note:txt(q.note,3000),hold:!!q.hold||num(q.fix??q.key)===null,why:txt(q.why,9000),whyEn:txt(q.whyEn,9000),reasonEn:txt(q.reasonEn,5000),optionWhyEn:Array.isArray(q.optionWhyEn)&&q.optionWhyEn.length===opts.length?q.optionWhyEn.map(s=>txt(s,5000)):[],priorityOrderEn:txt(q.priorityOrderEn,5000),whyOrigin:txt(q.whyOrigin,200),referenceUrl:safeReference(q.referenceUrl),referenceLabel:txt(q.referenceLabel,200),reviewStatus:txt(q.reviewStatus,40),reviewedKey:num(q.reviewedKey),optionWhy:Array.isArray(q.optionWhy)&&q.optionWhy.length===opts.length?q.optionWhy.map(s=>txt(s,5000)):[],priorityOrder:txt(q.priorityOrder,5000),englishKeywords:Array.isArray(q.englishKeywords)?q.englishKeywords.slice(0,14).map(s=>txt(s,120)).filter(Boolean):[],sourceContext:Array.isArray(q.sourceContext)?q.sourceContext.slice(0,40).filter(r=>Array.isArray(r)&&r.length===2).map(r=>[txt(r[0],80),txt(r[1],2000)]):[],sourceContextPage:Number.isInteger(q.sourceContextPage)?q.sourceContextPage:null,sourceComments:Array.isArray(q.sourceComments)?q.sourceComments.slice(0,6).map(c=>({option:Number.isInteger(c.option)?c.option:null,text:txt(c.text,9000)})).filter(c=>c.text):[],parseIssue:txt(q.parseIssue,300),concept:txt(q.concept,150),duplicateOf:txt(q.duplicateOf,100),originalKey:num(q.originalKey),keyOrigin:txt(q.keyOrigin,100),ref:Number.isInteger(q.ref)&&reading[q.ref]?q.ref:null}
+}
+async function loadFiles(files){
+ if(!files.length)return
+ batchTheme=$('fileTopic').value.trim()||'تمريض'
+ let token=++job,qs=[],reports=[],materials=[]
+ modal('قراءة الملفات',`<div id="loadName" dir="auto"></div><progress id="work" max="100"></progress><p class="muted" id="loadProgress"></p>`,act('close','إلغاء'))
+ for(const [index,f] of files.entries()){
+  if(token!==job)return
+  $('loadName').textContent=f.name
+  const update=(n,total)=>{if(token===job){$('work').value=100*(index+n/total)/files.length;$('loadProgress').textContent='ملف '+(index+1)+' من '+files.length+' · صفحة '+n+' من '+total}}
+  try{
+    if(!shared&&/\.pdf$/i.test(f.name)){
+      let reader=await import('./reader.mjs');infer=reader.inferInk
+      let {result,scan,issues,failed,pages,resources:notes}=await reader.readPdf(f,batchTheme,update,()=>token!==job)
+      for(let q of result)qs.push(q)
+      for(let note of notes||[])materials.push(note)
+      let problems=[['بدون نص',scan],['تعذّرت قراءة الصفحات',failed],['أسئلة غير مكتملة بصفحات',issues]].filter(a=>a[1].length).map(([label,p])=>label+' '+p.slice(0,10).join('، ')+(p.length>10?' …':'')).join(' · ')
+      reports.push(f.name+' · '+pages+' صفحة · '+result.length+' سؤال · '+(notes||[]).length+' صفحة معلومات'+(problems?' · '+problems:''))
+    }else{
+      let json=JSON.parse(await f.text())
+      if(json.type!=='nabd-questions-1'||!Array.isArray(json.questions))throw Error('type')
+      let list=json.questions.map(sanitize).filter(q=>q&&sourceQuestion(q))
+      if(Array.isArray(json.resources))for(const r of json.resources)if(r&&typeof r.text==='string'&&typeof r.file==='string')materials.push({file:r.file.slice(0,255),page:Number.isInteger(r.page)?r.page:null,text:r.text.slice(0,15000),title:String(r.title||'معلومات من ملف').slice(0,150),topic:String(r.topic||'ملخصات المصدر').slice(0,100)})
+      for(let q of list)qs.push(q)
+      reports.push(f.name+' · '+list.length+' سؤال · تم تجاهل '+(json.questions.length-list.length))
+    }
+  }catch(err){
+    if(token!==job)return
+    reports.push(f.name+' · '+(err.name==='PasswordException'?'الملف محمي بكلمة مرور':'تعذّرت القراءة. اختار ملف PDF نصّي أو JSON صادر من نبض.'))
+  }
+ }
+ if(token!==job)return
+ batch={qs,reports,materials};batchPage=0;reviewOnly=false;customInk='auto'
+ if(!qs.length&&materials.length)return modal('معلومات وملاحظات من الملف',`<p>تم استخراج نصوص تعليمية من ${materials.length} صفحة مع المصدر. لا توجد أسئلة سليمة جاهزة.</p>${fileReport()}`,act('add','رجوع')+act('commitNotes','حفظ المعلومات','primary','Save'))
+ if(!qs.length)return modal('لم نعثر على أسئلة',`<p>جرّب ملفًا آخر بأسئلة مرقمة واختيارات كل منها على سطر منفصل. ممكن كمان تضيف السؤال يدويًا.</p>${fileReport()}`,act('add','ملف آخر'))
+ preview()
+}
+function fileReport(){
+ return '<details class="report" '+(batch.qs.length?'':'open')+'><summary>تقرير الملفات ('+batch.reports.length+')</summary>'+batch.reports.map(s=>'<p class="muted" dir="auto">'+html(s)+'</p>').join('')+'</details>'
+}
+function prepare(){
+ const index=new Map(allQ().map(q=>[sig(q),q])),changes=new Map(),inks=new Set()
+ let dupe=0
+ for(let inQ of batch.qs){
+   const s=sig(inQ)
+   let q={...inQ};if(!q.src?.length)continue
+   if(q.inks){
+    for(const c of q.inks.flat())inks.add(c)
+    const colorKey=q.risk?null:infer(q.inks,customInk)
+    const symbol=Number.isInteger(q.symbolKey)?q.symbolKey:null
+    const explicit=Number.isInteger(q.explicitKey)?q.explicitKey:null
+    const keys=[...new Set([symbol,colorKey,explicit].filter(x=>x!==null))]
+    const conflict=keys.length>1||!!q.conflict
+    q.key=q.risk||conflict?null:(explicit??symbol??colorKey)
+    q.hold=q.key===null;q.conflict=!!q.conflict||conflict;q.src=q.src.map(r=>({...r,key:q.key}));q.keyOrigin=explicit!=null?'مفتاح مكتوب في الملف':symbol!=null?'علامة صريحة في الاختيار':'لون الخط في المصدر'
+   }
+   const old=changes.get(s)||index.get(s)
+   if(old){
+    dupe++
+    const src=[...old.src]
+    for(let ref of q.src)if(!src.some(e=>e.file===ref.file&&e.page===ref.page&&e.key===ref.key))src.push(ref)
+    const diff=old.key!=null&&q.key!=null&&old.key!==q.key&&!old.src.some(e=>e.key===q.key)&&old.fix!==q.key
+    const conflict=old.conflict||q.conflict||diff
+    if(old.demo)continue
+    q={...old,src,hold:old.hold||diff||q.conflict,conflict}
+    if(!Number.isInteger(old.key)&&Number.isInteger(inQ.key)&&!conflict&&!structureIssue(old)){q.key=inQ.key;q.hold=false}
+    if(!old.why&&inQ.why){q.why=inQ.why;q.whyOrigin=inQ.whyOrigin;q.whyPage=inQ.whyPage}
+   }
+   changes.set(s,q)
+ }
+ batch.list=Array.from(changes.values())
+ batch.newCount=batch.list.filter(q=>!q.id).length
+ batch.held=batch.list.filter(q=>!ready(q))
+ batch.dup=dupe;batch.colors=Array.from(inks)
+}
+function preview(recalc=true){
+ if(recalc)prepare()
+ const active=reviewOnly?batch.held:batch.list
+ let pages=Math.ceil(active.length/8)
+ batchPage=Math.max(0,Math.min(batchPage,pages-1))
+ modal('مراجعة الأسئلة قبل الحفظ',`
+ <div class="summary"><b>${batch.newCount} جديد</b><span>${batch.dup} مكرّر</span><span>${batch.held.length} معلّق</span><span>${batch.materials.length} صفحات معلومات</span></div>
+ ${fileReport()}
+ ${batch.colors.length?`<label>لون خط الإجابة في ملفات PDF<select id="colorPick">${opt('تلقائي · اختيار واحد مختلف','auto',customInk)}${batch.colors.map(c=>opt(colorName(c)+' '+c,c,customInk)).join('')}</select></label>`:''}
+ <p class="helper">راجع النص والمفتاح مقابل الملف. اللون يبيّن الإجابة المعلّمة فقط. يُحفظ أي سؤال غامض أو متعارض للمراجعة دون احتسابه.</p>
+ <label class="check"><input type="checkbox" id="reviewOnly" ${reviewOnly?'checked':''}>عرض المعلّق فقط</label>
+ ${active.slice(batchPage*8,batchPage*8+8).map((q,i)=>`<div class="previewQ"><div class="spread"><span class="muted">${source(q)}</span>${badge(ready(q)?'المفتاح '+abc(keyOf(q)):q.conflict?'تعارض':'معلّق',ready(q)?'':'amber')}</div>
+ <h4 dir="auto">${html(q.text)}</h4>
+ ${q.opts.map((o,j)=>`<div dir="auto" class="readopt ${ready(q)&&keyOf(q)===j?'detected':''}"><bdi>${abc(j)}.</bdi> ${html(o)} ${(q.inks?.[j]||[]).map(c=>`<i title="${c}" style="background:${c}"></i>`).join('')}</div>`).join('')}
+ ${!q.id?act('exclude:'+(batchPage*8+i),'استبعاد السؤال','link'):''}</div>`).join('')||'<p>لا توجد أسئلة هنا.</p>'}
+ ${paginate(batchPage,pages,'batchpage')}`,
+ act('add','رجوع')+act('commit','حفظ في البنك','primary','Save',batch.list.length?'':'disabled'),true)
+}
+function colorName(c){const a=parseInt(c.slice(1,3),16),b=parseInt(c.slice(3,5),16),d=parseInt(c.slice(5,7),16);return Math.max(a,b,d)-Math.min(a,b,d)<25?(a<50?'أسود':'رمادي'):a>b&&a>d?'مائل للأحمر':b>d?'مائل للأخضر':'مائل للأزرق'}
+function saveMaterials(list){
+ const changed=[]
+ for(const item of list){const id='src-'+item.file+'-'+item.page+'-'+item.text.slice(0,70);if(!resources.has(id)){const r={...item,id,kind:'text',title:item.title||'معلومات مستخرجة من الملف'};resources.set(id,r);changed.push(r)}}
+ if(changed.length)save({materials:changed,session:false});return changed.length
+}
+function commitNotes(){const n=saveMaterials(batch.materials);batch=null;close();navigate('notes');toast('تم حفظ '+n+' صفحة معلومات.')}
+function commit(){
+ const list=batch.list.map(q=>{const {inks,risk,...rest}=q;return {...rest,id:q.id||newId()}})
+ for(let q of list)all.set(q.id,q)
+ save({questions:list})
+ const eligible=list.filter(ready)
+ const addedNotes=saveMaterials(batch.materials)
+ let msg=`اتضاف ${batch.newCount} سؤال جديد، واتدمج ${batch.dup} تكرار. عدد الأسئلة المعلّقة في الدفعة ${batch.held.length}. اتضاف ${addedNotes} صفحة معلومات.`
+ close();navigate('bank');batch=null
+ modal('تم تحديث البنك','<p>'+msg+'</p>',act('close','عرض البنك')+(eligible.length?act('setup','ابدأ التدريب','primary','Play'):act('held','مراجعة المعلّق','primary')))
+}
+function showShare(){
+ if(editingLocked())return
+ const hasMine=allQ().some(q=>!q.demo)
+ modal('مشاركة الأسئلة',`
+ <p>حمّل نسخة تفاعلية وابعتها لأصحابك. يفتحوا الملف في المتصفح ويحلّوا الأسئلة على جهازهم من غير حساب.</p>
+ <label>اختار المجموعة<select id="shareSet">${opt('المراجعة الموثوقة فقط (موصى بها)','fullreview','fullreview')}${opt('الجلسة الحالية (المؤهلة فقط)','session','')}${opt('المحفوظات (المؤهلة فقط)','stars','')}${opt('كل الأسئلة الجاهزة بمفتاح صالح','all','')}</select></label>
+ <div class="notice">${icon('ShieldCheck')}<span>يتم استبعاد الأسئلة المعلّقة أو المشوّهة أو ذات الصور المفقودة تلقائيًا من التصدير كاختبار صالح. لا يتضمن الملف نتائجك أو ملاحظاتك.</span></div>
+ ${act('htmlshare','تنزيل نسخة تفاعلية HTML','primary full','Download')}
+ <hr><h3>نسخة من بنك الأسئلة</h3><p class="helper">للاستيراد من «إضافة أسئلة» على جهاز آخر. تشمل أسئلة ملفاتك ومصادرها وتعديلات المفاتيح والنص الأصلي، دون سجل الأداء أو الملاحظات الشخصية.</p>
+ ${act('jsonshare','تصدير البنك بصيغة JSON','secondary full','FileJson',hasMine?'':'disabled')}
+ <hr><h3>نسخة احتياطية لتقدّمك وملاحظاتك وموضع السؤال</h3><p class="helper">تشمل سجل إجاباتك، المحفوظات، علامات المراجعة، ملاحظاتك الشخصية، وموضع سؤالك الحالي لاستعادتها من شاشة «تقدّمي».</p>
+ ${act('exportProgress','تصدير التقدم والملاحظات','secondary full','Download')}`)
+}
+function exportProgress(){
+ const customNotes={},customFixes={}
+ for(const q of all.values()){
+  if(q.note)customNotes[q.id]=q.note
+  if(q.manualOverride&&Number.isInteger(q.fix))customFixes[q.id]={fix:q.fix,hold:!!q.hold}
+ }
+ const sessionSnapshot=sess&&Array.isArray(sess.ids)&&sess.ids.length?{ids:sess.ids,pos:sess.pos,currentId:sess.ids[sess.pos]||null,picks:sess.picks||{},seen:sess.seen||{},exam:!!sess.exam,done:!!sess.done}:null
+ download(JSON.stringify({type:'nabd-progress-1',exportedAt:new Date().toISOString(),stats,customNotes,customFixes,sessionSnapshot},null,2),'application/json','Nabd-Progress-Backup.json')
+ close();toast('تم تنزيل نسخة التقدّم والملاحظات وموضع سؤالك الحالي.')
+}
+async function importProgress(file){
+ if(!file)return
+ try{
+  const data=JSON.parse(await file.text())
+  if(data?.type!=='nabd-progress-1'||!data.stats||typeof data.stats!=='object')throw Error('format')
+  const records=[],questions=[]
+  let restoredStats=0,restoredNotes=0,restoredSession=false
+  for(const [id,rec] of Object.entries(data.stats)){
+   if(!rec||typeof rec!=='object')continue
+   const clean={id}
+   if(Number.isInteger(rec.last))clean.last=rec.last
+   if(Number.isInteger(rec.tries))clean.tries=rec.tries
+   if(Number.isFinite(rec.at))clean.at=rec.at
+   if(typeof rec.star==='boolean')clean.star=rec.star
+   if(typeof rec.flag==='boolean')clean.flag=rec.flag
+   if(typeof rec.personalNote==='string'&&rec.personalNote.trim()){clean.personalNote=rec.personalNote.trim().slice(0,8000);restoredNotes++}
+   stats[id]={...stats[id],...clean};records.push(stats[id]);restoredStats++
+  }
+  if(data.customNotes&&typeof data.customNotes==='object'){
+   for(const [id,note] of Object.entries(data.customNotes)){
+    const q=all.get(id);if(q&&typeof note==='string'){q.note=note.slice(0,3000);questions.push(q)}
+   }
+  }
+  if(data.sessionSnapshot&&Array.isArray(data.sessionSnapshot.ids)){
+   const validIds=data.sessionSnapshot.ids.filter(id=>all.has(id)&&ready(all.get(id)))
+   if(validIds.length){
+    const targetPos=data.sessionSnapshot.currentId?validIds.indexOf(data.sessionSnapshot.currentId):data.sessionSnapshot.pos
+    const picks={},seen={}
+    for(const id of validIds){
+     if(Number.isInteger(data.sessionSnapshot.picks?.[id]))picks[id]=data.sessionSnapshot.picks[id]
+     if(data.sessionSnapshot.seen?.[id])seen[id]=true
+    }
+    sess={ids:validIds,pos:targetPos>=0&&targetPos<validIds.length?targetPos:0,exam:false,deadline:null,picks,seen,done:!!data.sessionSnapshot.done,page:0}
+    restoredSession=true
+   }
+  }
+  await save({records,questions,session:restoredSession})
+  render();toast('تم استعادة تقدّم '+restoredStats+' سؤالاً و'+restoredNotes+' ملاحظة'+(restoredSession?' والرجوع لنفس السؤال.':'.'))
+ }catch{toast('ملف النسخة الاحتياطية غير صالح. اختر ملف Nabd-Progress-Backup.json.')}
+}
+function download(data,mime,name){
+ let url=URL.createObjectURL(new Blob([data],{type:mime}))
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function exportData(kind){
+ if(kind==='jsonshare'){
+   download(JSON.stringify({type:'nabd-questions-1',questions:allQ().map(q=>{const {note,...rest}=q;return rest}),resources:[...resources.values()].filter(r=>r.kind==='text')}),'application/json','Nabd-Bank.json')
+ }else{
+   const scope=$('shareSet').value
+   const base=scope==='session'?sess.ids.map(id=>all.get(id)):matching(primary(),scope)
+   const list=base.filter(q=>ready(q)&&!q.figureRequired&&(scope==='fullreview'?verifiedReady(q):true))
+   if(!list.length){let warn=dlg.querySelector('.notice');warn.textContent='مفيش أسئلة مؤهلة للتصدير في المجموعة دي. اختار مجموعة تانية.';return}
+   const questions=list.map((q,i)=>({id:'copy'+i,topic:q.topic,text:q.text,originalText:q.originalText||'',labTable:q.labTable||null,opts:q.opts,key:q.key,originalKey:originalKeyOf(q),fix:q.fix,src:[],hold:false,why:q.why||'',whyEn:q.whyEn||'',reasonEn:q.reasonEn||'',optionWhyEn:q.optionWhyEn||[],priorityOrderEn:q.priorityOrderEn||'',takeaway:q.takeaway||'',takeawayEn:q.takeawayEn||'',clinicalReviewed:!!q.clinicalReviewed,whyOrigin:q.whyOrigin||'',referenceUrl:q.referenceUrl||'',referenceLabel:q.referenceLabel||'',reviewStatus:q.reviewStatus||'',reviewedKey:q.reviewedKey??null,optionWhy:q.optionWhy||[],priorityOrder:q.priorityOrder||'',englishKeywords:q.englishKeywords||[],sourceContext:q.sourceContext||[],sourceContextPage:q.sourceContextPage||null,concept:q.concept||'',demo:false}))
+   const doc=document.createElement('html')
+   doc.lang='ar';doc.dir='rtl'
+   const head=document.createElement('head')
+   for(let node of document.head.querySelectorAll('title,meta,link[rel=icon],style:not([id])'))if(node.tagName!=='STYLE'||node===document.querySelector('head > style:not([id])'))head.append(node.cloneNode(true))
+   doc.append(head)
+   const body=document.createElement('body')
+   for(const id of ['logo','hero-art','header','status','app','sheet','toast','payload','main-js']){
+      let n=$(id).cloneNode(['logo','hero-art','main-js'].includes(id))
+      if(id==='payload')n.textContent=JSON.stringify({code:newId(),questions}).replaceAll('<','\\u003c')
+      if(id==='sheet')n.removeAttribute('open')
+      if(id==='toast')n.className=''
+      body.append(n)
+   }
+   doc.append(body)
+   const license=Array.from(document.body.childNodes).filter(n=>n.nodeType===8&&n.textContent.includes('Lucide')).map(n=>'<!--'+n.textContent+'-->').join('')
+   download('<!DOCTYPE html>'+doc.outerHTML+license,'text/html;charset=utf-8','Nabd-Study.html')
+ }
+ close();toast('تم تجهيز النسخة للتنزيل.')
+}
+
+const tabs=[['quiz','التدريب','BookOpen'],['bank','البنك','Layers'],['stars','المحفوظات','Bookmark'],['stats','تقدّمي','ChartNoAxesColumn'],['insights','الموضوعات','Lightbulb'],['cases','الحالات','HeartPulse'],['notes','الملخصات','LibraryBig'],['personalnotes','ملاحظاتي','PencilLine']]
+const mobilePrimary=new Set(['quiz','bank','stars','stats'])
+const NABD_THEME_KEY='nabd-theme'
+let moreNavOpen=false
+function applyNabdTheme(t){
+ const dark=t==='dark'
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ const m=document.querySelector('meta[name="theme-color"]')
+ if(m)m.content=dark?'#0B1220':'#0F2942'
+ try{localStorage.setItem(NABD_THEME_KEY,dark?'dark':'light')}catch{}
+}
+try{applyNabdTheme(localStorage.getItem(NABD_THEME_KEY)==='dark'?'dark':'light')}catch{}
+function render(){
+ const dark=document.documentElement.dataset.theme==='dark'
+ const secondaryActive=!mobilePrimary.has(view)
+ const secondaryTabs=tabs.filter(([id])=>!mobilePrimary.has(id))
+ const themeLbl=dark?'الوضع النهاري':'وضع المناوبة الليلي'
+ $('header').innerHTML=`<div class="container topbar">
+ <button class="logo" data-do="view:quiz">${$('logo').innerHTML}<span>نَبض</span></button>
+ <nav>${tabs.map(([id,title,ic])=>act('view:'+id,title,(view===id?'tab active':'tab')+(mobilePrimary.has(id)?'':' tabExtra'),ic,view===id?'aria-current="page"':'')).join('')}${act('moreNav','المزيد','tab tabMore'+(secondaryActive||moreNavOpen?' active':''),'LayoutGrid','aria-expanded="'+moreNavOpen+'"')}</nav>
+ <div class="tools">${act('toggleTheme',icon(dark?'Sun':'Moon',20),'ib themeToggleBtn'+(dark?' on':''),'','id="themeToggle" aria-pressed="'+dark+'" title="'+themeLbl+'" aria-label="'+themeLbl+'"')}${ib('Share2','share','مشاركة الأسئلة')}${act('add','إضافة أسئلة','primary','Plus')}</div>
+ </div>`
+ if($('moreHost'))$('moreHost').innerHTML=moreNavOpen?`<div class="moreMenuBackdrop" data-do="closeMore"></div><div class="moreMenu" role="menu" aria-label="أقسام إضافية">${secondaryTabs.map(([id,title,ic])=>act('view:'+id,title,'moreItem'+(view===id?' active':''),ic,view===id?'aria-current="page"':'')).join('')}${act('toggleTheme',dark?'تفعيل الوضع النهاري':'تفعيل الوضع الليلي','moreItem moreThemeItem',dark?'Sun':'Moon','aria-pressed="'+dark+'"')}</div>`:''
+ app.className='container'
+ app.innerHTML=view==='quiz'?quiz():view==='stats'?progressView():view==='insights'?insightsView():view==='cases'?conditionView():view==='notes'?notesView():view==='personalnotes'?personalNotesView():bank()
+ if($('rows'))rows()
+ if($('noteRows'))renderNotes()
+ if($('caseRows'))renderConditionRows()
+ if(sess.exam&&!sess.done&&view!=='quiz')app.insertAdjacentHTML('afterbegin',act('view:quiz',(sess.onBreak?'استراحة SNLE ':'العودة للاختبار ')+'<bdi class="timer">'+(sess.onBreak?breakRemaining():remaining())+'</bdi>','examBack','Timer'))
+ clearInterval(tickId)
+ if(sess.exam&&!sess.done){
+   tickId=setInterval(()=>{
+    if(sess.onBreak){
+     if(Date.now()>=sess.breakDeadline){clearInterval(tickId);startNextBlock()}
+     else document.querySelectorAll('.timer').forEach(n=>n.textContent=breakRemaining())
+    }else if(Date.now()>=sess.deadline){
+     clearInterval(tickId)
+     const {block,blocks}=blockBounds()
+     if(blocks>1&&block<blocks-1)enterBreak(true)
+     else finish(true)
+    }else document.querySelectorAll('.timer').forEach(n=>n.textContent=remaining())
+   },500)
+ }
+}
+function navigate(where){
+ moreNavOpen=false;close();query='';topic='';concept='';caseIds=null;caseLabel='';pageNo=0;filter=where==='bank'?'fullreview':'';view=where;render();window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.moreMenuBackdrop')){moreNavOpen=false;return render()}
+ const btn=e.target.closest('button[data-do]')
+ if(!btn||btn.disabled)return
+ if(sess.exam&&!sess.done&&!sess.onBreak&&Date.now()>=sess.deadline){
+  const {block,blocks}=blockBounds()
+  return blocks>1&&block<blocks-1?enterBreak(true):finish(true)
+ }
+ const [a,v]=btn.dataset.do.split(':')
+ switch(a){
+  case 'examHub':return examHubModal()
+  case 'preset':return startPresetExam(v)
+  case 'enterBreak':return enterBreak(false)
+  case 'startBlock2':return startNextBlock()
+  case 'weakDomain':return practiceWeakDomain(v)
+  case 'toggleTheme':applyNabdTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');return render()
+  case 'moreNav':moreNavOpen=!moreNavOpen;return render()
+  case 'closeMore':moreNavOpen=false;return render()
+  case 'lang':return setExplanationLanguage(v)
+  case 'terms':return setExplanationLanguage('toggle')
+  case 'view':if(v==='insights')topicFocus='';if(v==='cases'){conditionFocus='';conditionQuery='';conditionKind=''};if(v==='notes'){notesQuery='';notesPage=0};return navigate(v)
+  case 'insight':topicFocus=decodeURIComponent(v);return navigate('insights')
+  case 'backInsights':topicFocus='';return navigate('insights')
+  case 'case':conditionFocus=decodeURIComponent(v);return navigate('cases')
+  case 'casesBack':conditionFocus='';return navigate('cases')
+  case 'caseSession':return caseSession(decodeURIComponent(v))
+  case 'caseBank':{const g=conditionsData.find(x=>x.id===decodeURIComponent(v));navigate('bank');caseIds=new Set(conditionQuestionIds(g));caseLabel=g.label;render();return}
+  case 'patternBank':{const [id,i]=v.split('|');const g=conditionsData.find(x=>x.id===decodeURIComponent(id));const pat=g.patterns[+i];navigate('bank');caseIds=new Set(pat.questionIds||[]);caseLabel=g.label+' / '+pat.name;render();return}
+  case 'material':return openMaterial(decodeURIComponent(v))
+  case 'notespage':notesPage=+v;renderNotes();return window.scrollTo(0,0)
+  case 'personal':return personalNote(v)
+  case 'savePersonal':return savePersonal(v)
+  case 'conceptBank':{const [t,c]=v.split('|').map(decodeURIComponent);navigate('bank');topic=t;concept=c;render();return}
+  case 'commitNotes':return commitNotes()
+  case 'extractReview':extractionPage=0;return showExtractionReview()
+  case 'extractPage':extractionPage=+v;return showExtractionReview()
+  case 'close':job++;batch=null;return close()
+  case 'mode':mode=v;$('minutesWrap').hidden=mode==='free';dlg.querySelectorAll('.modeBox').forEach(b=>b.classList.toggle('selected',b.dataset.do==='mode:'+mode));return
+  case 'flag':case 'star':return toggleSide(v,a)
+  case 'edit':return editQuestion(v)
+  case 'hold':case 'correct':case 'revert':return updateKey(a,v)
+  case 'delete':if(!editingLocked())modal('حذف السؤال؟','<p>هيتم حذف السؤال من البنك ومن الجلسة الحالية ومَسح تقدّمه على جهازك.</p>',act('close','إلغاء')+act('remove:'+v,'حذف','danger','Trash2'));return
+  case 'remove':if(!all.get(v)?.demo){
+    all.delete(v);delete stats[v];delete sess.picks[v];delete sess.seen[v];sess.ids=sess.ids.filter(id=>id!==v);sess.pos=Math.max(0,Math.min(sess.pos,sess.ids.length-1));deletedIds.add(v);save({remove:[v],meta:true});close();render()
+  }return
+  case 'practice':if(!editingLocked())newSession([all.get(v)]);return
+  case 'topic':return setup('',decodeURIComponent(v))
+  case 'share':return showShare()
+  case 'htmlshare':case 'jsonshare':return exportData(a)
+  case 'exportProgress':return exportProgress()
+  case 'page':pageNo=+v;rows();window.scrollTo(0,0);return
+  case 'held':navigate('bank');filter='held';render();return
+  case 'setup':return setup(v||'')
+  case 'add':return add()
+  case 'batchpage':batchPage=+v;return preview(false)
+  case 'exclude':{
+    const t=(reviewOnly?batch.held:batch.list)[+v]
+    batch.qs=batch.qs.filter(q=>sig(q)!==sig(t));return preview()
+  }
+  case 'commit':return commit()
+  default:return handleQuiz(a,v)
+ }
+})
+dlg.addEventListener('cancel',()=>{job++;batch=null})
+document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;pageNo=0;rows()}if(e.target.id==='notesSearch'){notesQuery=e.target.value;notesPage=0;renderNotes()}if(e.target.id==='caseSearch'){conditionQuery=e.target.value;renderConditionRows()}})
+document.addEventListener('change',e=>{
+ const el=e.target
+ switch(el.id){
+   case 'sourcePick':return syncSetup(true)
+   case 'topicPick':case 'kindPick':return syncSetup()
+   case 'scope':filter=el.value;pageNo=0;return rows()
+   case 'byTopic':topic=el.value;concept='';pageNo=0;return rows()
+   case 'caseKind':conditionKind=el.value;return renderConditionRows()
+   case 'file':return loadFiles([...el.files])
+   case 'progressFile':return importProgress(el.files?.[0])
+   case 'colorPick':customInk=el.value;batchPage=0;return preview()
+   case 'reviewOnly':reviewOnly=el.checked;batchPage=0;return preview(false)
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(dlg.open||view!=='quiz'||sess.done||e.ctrlKey||e.metaKey||e.altKey)return
+ if(/^[a-f1-6]$/i.test(e.key)){let idx=e.key>='1'&&e.key<='6'?+e.key-1:e.key.toUpperCase().charCodeAt(0)-65;app.querySelectorAll('.option')[idx]?.click()}
+})
+boot().catch(e=>{console.error(e);app.innerHTML='<p>تعذّر فتح الجلسة المحفوظة. جرّب إعادة تحميل الصفحة.</p>'})
+
+if(!shared&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
+})()
+</script>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+</body>
+</html>

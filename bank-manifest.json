@@ -1,0 +1,17 @@
+{
+  "type": "nabd-manifest-1",
+  "version": "nabd-language-v35-20270102-neuro-audit",
+  "updatedAt": "2027-01-02T18:14:30.508Z",
+  "unique": 2961,
+  "ready": 2069,
+  "verifiedReady": 1155,
+  "clinicalAuditedReady": 296,
+  "bilingualExplanations": 417,
+  "total": 3258,
+  "held": 1189,
+  "heldUnique": 892,
+  "verified": 1220,
+  "sourceVerifiedReady": 2069,
+  "optionExplainedReady": 1155,
+  "fullEnglishExplanations": 417
+}
